@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FK-2000 — АРМ боевого управления (Симулятор)</title>
+<style>
+  :root{
+    --bg:#011E10; --bg2:#012A16; --panel:#012818; --header:#082E18;
+    --screen:#000A02; --cell:#012818; --cell2:#013820;
+    --btn:#013A20; --btn-hi:#025030; --tab-on:#015030; --tab-off:#011A0C;
+    --grid:#0C3E1E; --ring:#0E4222; --rtext:#1E6034; --sweep:#10C04C;
+    --target:#30FF50; --sector:rgba(20,120,40,.18);
+    --green:#00FF41; --g2:#80D890; --g3:#50A868; --g4:#307848;
+    --yellow:#E0D020; --amber:#FFB000; --white:#D8F0E0; --cyan:#40D0C0;
+    --red:#FF3030; --gray:#506858; --hdr:#88B898; --dim:#385848;
+    --b:#0C4828; --b2:#14703E; --bred:#802020;
+    --ind-green:#30E848; --ind-yellow:#E8D830; --ind-red:#FF3030; --ind-gray:#3A4E40;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%;}
+  body{
+    background:var(--bg); color:var(--green);
+    font-family:"Consolas","Courier New",monospace; font-size:12px;
+    overflow:hidden; user-select:none;
+  }
+  .app{display:flex; flex-direction:column; height:100vh;}
+
+  /* ── HEADER (zona 8) ── */
+  .header{
+    display:flex; align-items:center; gap:6px; height:30px; flex:0 0 30px;
+    background:var(--header); border-bottom:1px solid var(--b); padding:0 6px;
+  }
+  .menu-btn{
+    background:var(--btn); border:1px solid var(--b); color:var(--hdr);
+    padding:3px 8px; font-size:11px; cursor:pointer; white-space:nowrap;
+  }
+  .menu-btn:hover{background:var(--btn-hi)}
+  .menu-btn.red{background:#3A1818; border-color:#702020}
+  .hdr-mid{color:var(--g2); margin-left:14px; white-space:nowrap}
+  .hdr-clock{background:#306018; color:var(--green); font-weight:bold;
+    padding:3px 8px; margin-left:auto}
+  .hdr-right{color:var(--yellow); margin-left:14px; white-space:nowrap; display:flex; gap:10px}
+  .hdr-right b{color:var(--white)}
+  .led{display:inline-block; width:9px; height:9px; border-radius:50%; vertical-align:middle}
+
+  /* ── BODY GRID ── */
+  .body{flex:1; display:grid; grid-template-columns:30% 45% 25%;
+        grid-template-rows:1fr; min-height:0;}
+  .col{display:flex; flex-direction:column; min-width:0; min-height:0;}
+  .panel{border:1px solid var(--b); background:var(--panel); margin:2px;
+         display:flex; flex-direction:column; min-height:0; overflow:hidden;}
+  .panel.scroll{overflow:auto;}
+  .ptitle{font-size:10px; color:var(--hdr); padding:2px 6px; letter-spacing:1px;
+          border-bottom:1px solid var(--b); background:var(--header);}
+
+  /* tabs */
+  .tabs{display:flex; gap:1px; padding:3px; flex-wrap:nowrap; overflow:hidden}
+  .tab{flex:1; text-align:center; font-size:10px; padding:3px 2px; cursor:pointer;
+       background:var(--tab-off); color:var(--dim); border:1px solid var(--b); white-space:nowrap}
+  .tab.on{background:var(--tab-on); color:var(--green)}
+
+  /* settings rows */
+  .settings{padding:4px 6px; font-size:11px;}
+  .srow{display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:4px; align-items:center; margin-bottom:3px}
+  .slabel{color:var(--g2)}
+  .sval{background:#001A0D; border:1px solid var(--b); color:var(--green);
+        padding:2px 4px; cursor:pointer; display:flex; justify-content:space-between}
+  .sval:hover{border-color:var(--b2)}
+  .sval .ar{color:var(--dim)}
+
+  /* AZ block */
+  .azblock{display:flex; gap:8px; padding:6px; border-top:1px solid var(--b); align-items:flex-start}
+  .azbig{font-size:24px; font-weight:bold; color:var(--white); line-height:1}
+  .mgrid{display:grid; grid-template-columns:1fr 1fr; gap:2px}
+  .mbtn{background:var(--btn); border:1px solid var(--b); color:var(--g3);
+        text-align:center; padding:2px 6px; font-size:10px; cursor:pointer}
+  .mbtn:hover{background:var(--btn-hi)}
+  .azinfo{flex:1; font-size:10px; color:var(--green); line-height:1.5}
+  .azinfo .h{color:var(--g3); font-weight:bold}
+
+  /* message log */
+  .log{flex:1; overflow:auto; padding:4px 6px; font-size:11px; line-height:1.5}
+  .log .ts{color:var(--g3)}
+  .log .m{color:var(--green)}
+  .log .m.warn{color:var(--yellow)}
+  .log .m.fire{color:var(--amber)}
+  .log .m.hit{color:var(--red)}
+
+  /* radar */
+  .radarwrap{flex:1; position:relative; background:var(--screen); border:1px solid var(--b); margin:2px; min-height:0}
+  #radar{display:block; width:100%; height:100%}
+  .rinfo{position:absolute; bottom:6px; font-size:10px; color:var(--g3); line-height:1.45}
+  .rinfo.left{left:8px} .rinfo.right{right:8px; text-align:right}
+
+  /* target table */
+  .ttable{flex:0 0 auto; max-height:150px; overflow:auto; border:1px solid var(--b); margin:2px}
+  table{border-collapse:collapse; width:100%; font-size:10px}
+  th{background:var(--cell); color:var(--g3); border:1px solid var(--b); padding:2px; font-weight:normal; position:sticky; top:0}
+  td{border:1px solid var(--b); padding:2px 3px; text-align:center; color:var(--green)}
+  tr.sel td{background:#024830}
+  tr:hover td{background:#023824; cursor:pointer}
+  td.last{color:var(--yellow)}
+
+  /* target cards (zone 6) */
+  .tgtcards{flex:1; overflow:auto; padding:2px}
+  .tcard{border:1px solid var(--b); background:var(--cell); margin-bottom:4px; display:grid;
+         grid-template-columns:0.5fr 1.2fr 0.8fr; font-size:10px}
+  .tcard>div{padding:4px; border-right:1px solid var(--b)}
+  .tcard .lbl{color:var(--green); font-weight:bold; font-size:13px}
+  .tcard .numbox{display:inline-block; border:1px solid var(--b); background:var(--btn);
+                 padding:0 6px; margin-top:4px}
+  .tcard .pdata{color:var(--green); line-height:1.6}
+  .tcard . status{color:var(--yellow); line-height:1.5}
+  .tcard .status .perm{color:var(--ind-green); font-weight:bold}
+  .tcard .status .noperm{color:var(--amber)}
+
+  /* launchers (zone 7) */
+  .launchers{flex:1; display:flex; flex-direction:column; min-height:0}
+  .lpu-area{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px}
+  .lpu-col .lhdr{text-align:center; color:var(--green); font-weight:bold; margin-bottom:3px}
+  .rkt-grid{display:grid; grid-template-columns:1fr 1fr; gap:3px}
+  .rkt{display:flex; align-items:center; justify-content:space-between;
+       border:1px solid var(--b); background:var(--btn); padding:3px 5px; font-size:10px; color:var(--white); cursor:pointer}
+  .rkt .dot{width:12px; height:12px; border-radius:50%; border:1px solid var(--b)}
+  .dot.empty{background:var(--ind-gray)}
+  .dot.loaded{background:#1a3a22}
+  .dot.preparing{background:var(--ind-green); box-shadow:0 0 5px var(--ind-green)}
+  .dot.ready{background:var(--ind-yellow); box-shadow:0 0 5px var(--ind-yellow)}
+  .dot.fault{background:var(--ind-red)}
+
+  /* control buttons */
+  .controls{border-top:1px solid var(--b); padding:5px; display:flex; flex-wrap:wrap; gap:4px; align-items:center}
+  .cbtn{background:var(--btn); border:1px solid var(--b); color:var(--dim);
+        padding:5px 8px; font-size:10px; cursor:pointer; min-width:64px; text-align:center}
+  .cbtn.on{background:var(--btn-hi); color:var(--white); border-color:var(--b2)}
+  .cbtn:hover{border-color:var(--b2)}
+  .pusk{background:#3a0e0e; border:1px solid #b03030; color:#ff8080; font-weight:bold;
+        padding:8px 10px; font-size:11px; cursor:pointer; text-align:center; min-width:78px}
+  .pusk.armed{background:#7a1010; color:#fff; box-shadow:0 0 8px #ff3030}
+  .pusk.gun{background:#3a2400; border-color:#c8780f; color:#ffcf70}
+  .pusk.gun:hover{box-shadow:0 0 8px #ffa030}
+  .pusk.gun.armed{background:#7a4a00; color:#fff; box-shadow:0 0 8px #ffa030}
+  .pusk:disabled{opacity:.4; cursor:not-allowed}
+  .ammo{color:var(--green); font-size:11px; margin-left:auto}
+
+  /* ── ТРЕНИРОВКА modal ── */
+  .modal{position:fixed; inset:0; background:rgba(0,8,2,.88); display:none; z-index:100; align-items:center; justify-content:center}
+  .modal.show{display:flex}
+  .mbox{background:var(--bg2); border:1px solid var(--b2); width:min(1000px,95vw); max-height:92vh; overflow:auto; padding:16px}
+  .mbox h2{color:var(--green); font-size:16px; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center}
+  .mbox .sub{color:var(--g3); font-size:11px; margin-bottom:10px}
+  .mbox table{width:100%}
+  .mbox th{font-size:10px; padding:4px}
+  .mbox td{padding:2px}
+  .mbox input,.mbox select{background:#001A0D; border:1px solid var(--b); color:var(--green);
+        font-family:inherit; font-size:11px; width:100%; padding:3px; text-align:center}
+  .mbox input:focus,.mbox select:focus{outline:none; border-color:var(--b2)}
+  .mbox .x{cursor:pointer; color:var(--red); font-weight:bold; text-align:center}
+  .mrow-btns{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center}
+  .bigbtn{background:var(--btn); border:1px solid var(--b2); color:var(--white); padding:8px 14px; cursor:pointer; font-size:12px}
+  .bigbtn:hover{background:var(--btn-hi)}
+  .bigbtn.go{background:#0a5a28; border-color:#30D040; font-weight:bold}
+  .bigbtn.go:hover{background:#0d7a35}
+  .bigbtn.cl{color:var(--g3)}
+  .seg{display:flex; border:1px solid var(--b)}
+  .seg div{padding:6px 14px; cursor:pointer; color:var(--dim); font-size:11px}
+  .seg div.on{background:var(--tab-on); color:var(--green)}
+  .closex{cursor:pointer; color:var(--g3); font-size:18px; padding:0 6px}
+  .closex:hover{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <div class="menu-btn">Уст ТП ▼</div>
+    <div class="menu-btn">УстПарам ▼</div>
+    <div class="menu-btn red">УстИнд ▼</div>
+    <div class="menu-btn">УстРеж ▼</div>
+    <div class="menu-btn">Запись данных ▼</div>
+    <div class="menu-btn" id="btnTrain" style="background:#0a4a24;border-color:#30D040;color:#80ffa0">🎯 ТРЕНИРОВКА</div>
+    <span class="hdr-mid">№ маш: 1 &nbsp; ID БМ: ВедуБМ &nbsp; РежРабот: <b id="hMode" style="color:var(--yellow)">ТО</b></span>
+    <span class="hdr-clock" id="hClock">00:00:00</span>
+    <span class="hdr-right">
+      <span>Аз <b id="hAz">40.0°</b></span>
+      <span>ЛПУ <b id="hLpu">27.7°</b></span>
+      <span>ППУ <b id="hPpu">27.7°</b></span>
+      <span>Пушка <b id="hGun">0.0°</b></span>
+    </span>
+  </div>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="body">
+
+    <!-- ── LEFT COLUMN ── -->
+    <div class="col">
+      <!-- zona 2: settings + AZ -->
+      <div class="panel" style="flex:0 0 auto">
+        <div class="tabs">
+          <div class="tab on">Маш</div><div class="tab">БМ2</div><div class="tab">БМ3</div>
+          <div class="tab">БМ4</div><div class="tab">БМ5</div><div class="tab">БМ6</div>
+          <div class="tab">Внш</div><div class="tab">Сосед</div>
+        </div>
+        <div class="settings">
+          <div class="srow"><span class="slabel" style="color:var(--white)">Наименование</span><span class="slabel" style="color:var(--white)">Сост</span><span class="slabel" style="color:var(--white)">ВелУпр</span></div>
+          <div class="srow"><span class="slabel">Степ БГ:</span><span class="sval">Уров 2<span class="ar">▼</span></span><span class="sval">Один<span class="ar">▼</span></span></div>
+          <div class="srow"><span class="slabel">РежРабот:</span><span class="sval" id="setMode">БР<span class="ar">▼</span></span><span class="sval">БР<span class="ar">▼</span></span></div>
+          <div class="srow"><span class="slabel">Изл РЛСО:</span><span class="sval">Неэф<span class="ar">▼</span></span><span class="sval">Излуч<span class="ar">▼</span></span></div>
+          <div class="srow"><span class="slabel">РежОбна:</span><span class="sval" id="setSearch">ПолВП<span class="ar">▼</span></span><span class="sval">ПолВП<span class="ar">▼</span></span></div>
+          <div class="srow"><span class="slabel">Изл РЛСН:</span><span class="sval">Излучение<span class="ar">▼</span></span><span class="sval">Излуч<span class="ar">▼</span></span></div>
+          <div class="srow"><span class="slabel">Реж РЛСН:</span><span class="sval">Неэф<span class="ar">▼</span></span><span class="sval">ВнешНав<span class="ar">▼</span></span></div>
+        </div>
+        <div class="azblock">
+          <div>
+            <div class="azbig">AZ2</div>
+            <div style="color:var(--white);font-size:14px;font-weight:bold">2</div>
+          </div>
+          <div class="mgrid">
+            <div class="mbtn">Маш</div><div class="mbtn">БМ2</div>
+            <div class="mbtn">БМ4</div><div class="mbtn">БМ3</div>
+            <div class="mbtn">БМ5</div><div class="mbtn">БМ6</div>
+          </div>
+          <div class="azinfo" id="azInfo">
+            <span class="h">РезРаспр</span><br>R --.--km H --.--km<br>B --.--° V --.-m/s<br>E --.--° P --.--km
+          </div>
+        </div>
+      </div>
+
+      <!-- zona 3: log -->
+      <div class="panel" style="flex:1; min-height:90px">
+        <div class="tabs">
+          <div class="tab on">УказИнф</div><div class="tab">сообщения</div><div class="tab">Внеш Ц</div>
+          <div class="tab">Отв сект</div><div class="tab">Эфф стр</div><div class="tab">Пров</div>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+
+    <!-- ── CENTER COLUMN ── -->
+    <div class="col">
+      <div class="radarwrap">
+        <canvas id="radar"></canvas>
+        <div class="rinfo left" id="rinfoL"></div>
+        <div class="rinfo right" id="rinfoR"></div>
+      </div>
+      <!-- zona 4: target table -->
+      <div class="ttable">
+        <table>
+          <thead><tr>
+            <th>Н угроз</th><th>Об и пар</th><th>НП ист</th><th>Принад Ц</th><th>Тип</th>
+            <th>СоСРаспр</th><th>НД</th><th>УгАзи</th><th>Отн выс</th><th>Курс.пар</th>
+            <th>Скор</th><th>Хар</th><th>Сост</th><th>Вр обраб</th>
+          </tr></thead>
+          <tbody id="tgtTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── RIGHT COLUMN ── -->
+    <div class="col">
+      <!-- zona 6: target cards -->
+      <div class="panel" style="flex:1; min-height:120px">
+        <div class="tabs">
+          <div class="tab on">Маш</div><div class="tab">БМ2</div><div class="tab">БМ3</div>
+          <div class="tab">БМ4</div><div class="tab">БМ5</div><div class="tab">БМ6</div>
+        </div>
+        <div class="tgtcards" id="tgtCards"></div>
+      </div>
+
+      <!-- zona 7: launchers + controls -->
+      <div class="panel" style="flex:0 0 auto">
+        <div class="tabs">
+          <div class="tab">Сос обор</div><div class="tab on">Сост ракеты</div>
+          <div class="tab">ПараСтрел</div><div class="tab">ЗЗС</div><div class="tab">Заряжение</div>
+        </div>
+        <div class="lpu-area">
+          <div class="lpu-col">
+            <div class="lhdr">« ЛПУ</div>
+            <div class="rkt-grid" id="lpuGrid"></div>
+          </div>
+          <div class="lpu-col">
+            <div class="lhdr">ППУ »</div>
+            <div class="rkt-grid" id="ppuGrid"></div>
+          </div>
+        </div>
+        <!-- CONTROL / FIRE PANEL -->
+        <div class="controls">
+          <div class="cbtn" id="bPower">Боев вкл</div>
+          <div class="cbtn" id="bBd">БД</div>
+          <div class="cbtn" id="bRlso">РЛСО вкл</div>
+          <div class="cbtn" id="bRlsn">РЛСН вкл</div>
+          <div class="cbtn" id="bOeo">ОЭО вкл</div>
+          <div class="cbtn" id="bLpu">Подг ЛПУ</div>
+          <div class="cbtn" id="bPpu">Подг ППУ</div>
+          <div class="cbtn" id="bDeto">Дето Р</div>
+          <div class="cbtn" id="bJam">Помеха РЭБ</div>
+          <span class="ammo">ЛПУ:<b id="amLpu">6</b> ППУ:<b id="amPpu">6</b> Сн:<b id="amGun">1000</b></span>
+        </div>
+        <div class="controls" style="justify-content:center; gap:12px">
+          <button class="pusk" id="pusk1" disabled>▲ ПУСК<br>TGT1 (ЛПУ)</button>
+          <button class="pusk" id="pusk2" disabled>▲ ПУСК<br>TGT2 (ППУ)</button>
+          <button class="pusk gun" id="gunFire">🔥 ПУШКА<br>ОГОНЬ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ТРЕНИРОВКА — редактор имитационных целей ═══ -->
+<div class="modal" id="trainModal">
+  <div class="mbox">
+    <h2>🎯 Режим тренировки — имитационные цели
+      <span class="closex" id="trainClose">✕</span></h2>
+    <div class="sub">Задайте параметры целей. «СТАРТ» — цели появятся из указанных позиций. Одиночный = одна цель, Групповой = налёт.</div>
+    <div class="mrow-btns" style="margin-top:0; margin-bottom:8px">
+      <span style="color:var(--g3)">Режим:</span>
+      <div class="seg" id="trainSeg">
+        <div data-m="single">Одиночный</div>
+        <div data-m="group" class="on">Групповой</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr>
+        <th>№</th><th>Тип цели</th><th>Азимут°</th><th>Дальность км</th>
+        <th>Высота м</th><th>Скорость м/с</th><th>Курс° (направл.)</th><th></th>
+      </tr></thead>
+      <tbody id="trainBody"></tbody>
+    </table>
+    <div class="mrow-btns">
+      <div class="bigbtn" id="trainAdd">+ Добавить цель</div>
+      <div class="bigbtn cl" id="trainClear">Очистить всё</div>
+      <div class="bigbtn" id="trainPreset">Пример налёта</div>
+      <div class="bigbtn go" id="trainStart" style="margin-left:auto">▶ СТАРТ (готов)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ════════════════════════════════════════════════════════════════
+//  FK-2000 АРМ боевого управления — симулятор боевой работы
+//  Логика по руководству "Система боевого управления" (08_dolandyrys)
+// ════════════════════════════════════════════════════════════════
+const MAX_RANGE = 45000;      // м, макс. дальность РЛС
+const RING_KM   = [5,10,15,20,25,30];
+const LAUNCH_MIN = 1500, LAUNCH_MAX = 25000;  // зона разрешённого пуска
+const MISSILE_SPEED = 1200;   // м/с
+const HIT_RADIUS = 500;       // м
+const GUN_RANGE = 4000;       // эфф. дальность пушки 30мм (~4км)
+const GUN_RATE  = 150;        // снарядов в очередь
+const JAM_RANGE = 14000;      // дальность РЭБ/помехи против БПЛА
+const OEO_RANGE = 16000;      // дальность ОЭО (ИК) для аэроцелей
+const OEO_DRONE_RANGE = 3000; // дальность ОЭО для малого БПЛА
+const TYPES = ["Вертолет","Крыл.ракета","Истребитель","БПЛА"];
+
+const S = {
+  power:false, bd:false, rlso:false, rlsn:false,
+  oeo:false, jammer:false,                 // ОЭО, РЭБ/помеха
+  lpuPodg:false, ppuPodg:false, deto:false,
+  targets:[], missiles:[], explosions:[], tracers:[], jamFx:[],
+  tgt1:null, tgt2:null, oeoLock:null,      // канал ОЭО
+  gunRounds:1000,                          // снаряды пушки
+  // пусковые установки: 6 ЛПУ (P1-P6) + 6 ППУ (P7-P12)
+  lpu:[], ppu:[],
+  msgs:[], sweep:0, nextTid:1, nextMid:1,
+  lastSpawn:0, secAz:310,                   // азимут оси сектора РЛСН (плавно)
+  trainMode:'group',
+  scenario:[
+    {type:'Вертолет',    az:320, rng:28, alt:3000, spd:120, hdg:140},
+    {type:'Истребитель', az:40,  rng:40, alt:6000, spd:300, hdg:225},
+    {type:'БПЛА',        az:10,  rng:12, alt:600,  spd:90,  hdg:190},
+  ],
+};
+
+// статусы лампы ракеты: empty(серый)=пусто, loaded=загружена,
+// preparing(зелёный)=подготовка, ready(жёлтый)=готова, fault(красный)
+function initLaunchers(){
+  S.lpu = []; S.ppu = [];
+  for(let i=0;i<6;i++) S.lpu.push({id:'P'+(i+1), st:'loaded'});
+  for(let i=0;i<6;i++) S.ppu.push({id:'P'+(i+7), st:'loaded'});
+}
+initLaunchers();
+
+function now(){ return performance.now()/1000; }
+function log(msg, cls){
+  const d = new Date();
+  const ts = d.toTimeString().slice(0,8);
+  S.msgs.unshift({ts, msg, cls:cls||''});
+  if(S.msgs.length>40) S.msgs.pop();
+  renderLog();
+}
+function renderLog(){
+  const el = document.getElementById('log');
+  el.innerHTML = S.msgs.map(m=>`<div><span class="ts">${m.ts}:</span> <span class="m ${m.cls}">${m.msg}</span></div>`).join('');
+}
+
+// ── Цели ──────────────────────────────────────────────────────────
+function spawnTarget(forceType){
+  const angle = Math.random()*Math.PI*2;
+  const type = forceType || TYPES[(Math.random()*TYPES.length)|0];
+  const drone = type==='БПЛА';
+  // БПЛА — медленный и низкий, появляется ближе; остальные быстрые/высокие
+  const dist = drone ? MAX_RANGE*(0.35+Math.random()*0.25) : MAX_RANGE*(0.9+Math.random()*0.1);
+  const x = Math.sin(angle)*dist, y = -Math.cos(angle)*dist;
+  const speed = drone ? (60+Math.random()*90) : (200+Math.random()*200);
+  const alt = drone ? (100+Math.random()*900) : (500+Math.random()*7500);
+  // курс — к центру с небольшим смещением (курсовой параметр)
+  const offset = (Math.random()-0.5)*12000;
+  const tx = Math.cos(angle)*offset, ty = Math.sin(angle)*offset;
+  let dx = tx-x, dy = ty-y; const dl = Math.hypot(dx,dy);
+  const t = {
+    id:S.nextTid++, type, drone,
+    x, y, vx:dx/dl*speed, vy:dy/dl*speed, speed, alt,
+    dist, az:(angle*180/Math.PI+360)%360,
+    pParam:0, tti:0, dead:false, channel:null, jammed:false, jamT:0,
+  };
+  S.targets.push(t);
+}
+
+function tgtById(id){ return S.targets.find(t=>t.id===id); }
+
+function updateTargets(dt){
+  if(S.rlso && now()-S.lastSpawn>6 && S.targets.length<7){
+    const dr = Math.random()<0.45;          // часто появляются БПЛА
+    spawnTarget(dr?'БПЛА':null); S.lastSpawn=now();
+    log(dr?'Обнаружен БПЛА (малая цель)':'Обнаружена новая цель','warn');
+  }
+  for(const t of S.targets){
+    // ── РЭБ/Помеха: подавление БПЛА в радиусе ──
+    if(S.jammer && t.drone && t.dist<JAM_RANGE){
+      if(!t.jammed){ t.jammed=true; log(`Помеха (РЭБ) по БПЛА T${t.id}`,'warn'); }
+      t.jamT += dt;
+      // дрон теряет управление: замедляется, рыскает, снижается
+      t.vx *= 0.985; t.vy *= 0.985;
+      t.vx += (Math.random()-0.5)*8; t.vy += (Math.random()-0.5)*8;
+      t.alt = Math.max(0, t.alt - 120*dt);
+      if(t.jamT>6 || t.alt<=0){ t.dead=true; S.explosions.push({x:t.x,y:t.y,r:0}); log(`БПЛА подавлен и сбит (РЭБ)`,'hit'); }
+    }
+    t.x+=t.vx*dt; t.y+=t.vy*dt;
+    t.speed=Math.hypot(t.vx,t.vy);
+    t.dist=Math.hypot(t.x,t.y);
+    t.az=(Math.atan2(t.x,-t.y)*180/Math.PI+360)%360;
+    t.pParam=Math.abs(t.x*t.vy-t.y*t.vx)/(t.speed+0.1);
+    t.tti=t.speed>0? t.dist/t.speed : 0;
+    if(t.dist>MAX_RANGE*1.4) t.dead=true;
+  }
+  // авто-назначение каналов сопровождения РЛСН
+  if(S.rlsn){
+    const live=S.targets.filter(t=>!t.dead);
+    if(S.tgt1===null && live[0]) { S.tgt1=live[0].id; log('Канал TGT1 захват цели','warn'); }
+    if(S.tgt2===null && live[1]) { S.tgt2=live[1].id; log('Канал TGT2 захват цели','warn'); }
+  } else { S.tgt1=S.tgt2=null; }
+  // ── ОЭО: авто-захват ближайшего БПЛА/цели в зоне ──
+  if(S.oeo){
+    if(S.oeoLock===null || !tgtById(S.oeoLock)){
+      let best=null,bd=1e9;
+      for(const t of S.targets){ if(t.dead)continue;
+        const rng=t.drone?OEO_DRONE_RANGE:OEO_RANGE;
+        if(t.dist<rng && t.dist<bd){bd=t.dist;best=t;} }
+      if(best){ S.oeoLock=best.id; log(`ОЭО захват цели T${best.id} (${best.type})`,'warn'); }
+    }
+  } else S.oeoLock=null;
+  // уборка
+  S.targets=S.targets.filter(t=>!t.dead);
+  if(S.tgt1!==null && !tgtById(S.tgt1)) S.tgt1=null;
+  if(S.tgt2!==null && !tgtById(S.tgt2)) S.tgt2=null;
+  if(S.oeoLock!==null && !tgtById(S.oeoLock)) S.oeoLock=null;
+}
+
+// ── Ракеты ────────────────────────────────────────────────────────
+function launchAllowed(t){ return t && t.dist<LAUNCH_MAX && t.dist>LAUNCH_MIN; }
+
+function fire(channel){
+  if(!S.power || !S.bd){ log('Пуск невозможен: нет БР','warn'); return; }
+  const tid = channel===1? S.tgt1 : S.tgt2;
+  const t = tgtById(tid);
+  if(!t){ log('Пуск: цель не назначена','warn'); return; }
+  if(!launchAllowed(t)){ log('Пуск запрещён: цель вне зоны','warn'); return; }
+  const bank = channel===1? S.lpu : S.ppu;
+  const slot = bank.find(s=>s.st==='ready');
+  if(!slot){ log('Нет подготовленной ракеты','warn'); return; }
+  if(!S.deto){ log('Установите «Дето Р»','warn'); return; }
+  slot.st='empty';
+  S.missiles.push({id:S.nextMid++, tid, x:0, y:0, trail:[], state:'launch'});
+  log(`ПУСК ракеты по ${channel===1?'TGT1':'TGT2'} (${slot.id})`,'fire');
+  updateAmmo();
+}
+
+// ── Пушка: огонь 30мм по близкой цели (БПЛА/аэро) ──
+function fireGun(){
+  if(!S.power || !S.bd){ log('Пушка: нет БР','warn'); return; }
+  if(S.gunRounds<=0){ log('Снаряды закончились!','warn'); return; }
+  // цель пушки: захват ОЭО → иначе ближайшая в зоне пушки
+  let t = tgtById(S.oeoLock);
+  if(!t || t.dist>GUN_RANGE){
+    t=null; let bd=GUN_RANGE;
+    for(const x of S.targets){ if(!x.dead && x.dist<bd){bd=x.dist;t=x;} }
+  }
+  if(!t){ log('Пушка: нет цели в зоне (≤4км)','warn'); return; }
+  const rounds=Math.min(GUN_RATE,S.gunRounds);
+  S.gunRounds-=rounds;
+  S.tracers.push({tid:t.id, t:0});       // визуальная очередь трассеров
+  log(`ОГОНЬ ПУШКИ! очередь ${rounds} сн. по T${t.id}`,'fire');
+  // вероятность поражения: БПЛА легко, быстрые цели труднее
+  const pHit = t.drone?0.9:(t.dist<2500?0.6:0.35);
+  setTimeout(()=>{
+    const tt=tgtById(t.id);
+    if(tt && !tt.dead){
+      if(Math.random()<pHit){ tt.dead=true; S.explosions.push({x:tt.x,y:tt.y,r:0}); log(`Цель уничтожена пушкой! (${tt.type})`,'hit'); }
+      else log(`Промах пушки по T${t.id}`,'warn');
+    }
+    updateAmmo();
+  }, 700);
+  updateAmmo();
+}
+
+function updateMissiles(dt){
+  for(const m of S.missiles){
+    if(m.state!=='launch'&&m.state!=='flight') continue;
+    const t=tgtById(m.tid);
+    if(!t){ m.state='miss'; continue; }
+    m.state='flight';
+    const dx=t.x-m.x, dy=t.y-m.y, d=Math.hypot(dx,dy);
+    if(d<HIT_RADIUS){
+      m.state='hit'; t.dead=true;
+      S.explosions.push({x:t.x,y:t.y,r:0});
+      log(`Цель поражена! (${t.type})`,'hit');
+    } else {
+      m.x+=dx/d*MISSILE_SPEED*dt; m.y+=dy/d*MISSILE_SPEED*dt;
+      const lt=m.trail[m.trail.length-1];
+      if(!lt||Math.hypot(lt[0]-m.x,lt[1]-m.y)>600){ m.trail.push([m.x,m.y]); if(m.trail.length>18)m.trail.shift(); }
+    }
+  }
+  S.missiles=S.missiles.filter(m=>m.state==='launch'||m.state==='flight');
+  S.explosions=S.explosions.map(e=>({...e,r:e.r+2200*dt})).filter(e=>e.r<3200);
+  S.tracers=S.tracers.map(tr=>({...tr,t:tr.t+dt})).filter(tr=>tr.t<0.7);
+}
+
+// ── Подготовка ракет (лампа: зелёный→жёлтый) ───────────────────────
+function prepare(bank){
+  const slot = (bank==='lpu'?S.lpu:S.ppu).find(s=>s.st==='loaded');
+  if(!slot){ log('Нет загруженных ракет','warn'); return; }
+  slot.st='preparing';
+  log(`Подготовка ракеты ${slot.id}...`);
+  setTimeout(()=>{ if(slot.st==='preparing'){ slot.st='ready'; log(`Ракета ${slot.id} ГОТОВА`); updateAmmo(); renderLaunchers(); } }, 1800);
+}
+
+function updateAmmo(){
+  document.getElementById('amLpu').textContent=S.lpu.filter(s=>s.st!=='empty').length;
+  document.getElementById('amPpu').textContent=S.ppu.filter(s=>s.st!=='empty').length;
+  document.getElementById('amGun').textContent=S.gunRounds;
+}
+
+// ════════════════════════════════════════════════════════════════
+//  РЕНДЕРИНГ
+// ════════════════════════════════════════════════════════════════
+const cv=document.getElementById('radar'), ctx=cv.getContext('2d');
+let RW=0,RH=0,RCX=0,RCY=0,RR=0;
+function resizeRadar(){
+  const r=cv.parentElement.getBoundingClientRect();
+  cv.width=r.width; cv.height=r.height;
+  RW=r.width; RH=r.height; RCX=RW/2; RCY=RH/2; RR=Math.min(RW,RH)*0.42;
+}
+window.addEventListener('resize',resizeRadar);
+
+function polar(distM, azDeg){
+  const r=Math.min(distM/MAX_RANGE,1)*RR;
+  const a=(azDeg-90)*Math.PI/180;
+  return [RCX+Math.cos(a)*r, RCY+Math.sin(a)*r];
+}
+
+function drawRadar(){
+  ctx.clearRect(0,0,RW,RH);
+  ctx.fillStyle='#000A02'; ctx.fillRect(0,0,RW,RH);
+  // кольца
+  ctx.strokeStyle='#0E4222'; ctx.fillStyle='#1E6034'; ctx.font='9px Consolas';
+  RING_KM.forEach((km,i)=>{
+    const r=RR*(i+1)/RING_KM.length;
+    ctx.beginPath(); ctx.arc(RCX,RCY,r,0,Math.PI*2); ctx.stroke();
+    ctx.fillText(km, RCX+r+2, RCY+3);
+  });
+  // азимут
+  for(let deg=0;deg<360;deg+=10){
+    const a=(deg-90)*Math.PI/180, major=deg%30===0;
+    const rs=major?0:RR*0.94;
+    ctx.beginPath();
+    ctx.moveTo(RCX+Math.cos(a)*rs, RCY+Math.sin(a)*rs);
+    ctx.lineTo(RCX+Math.cos(a)*RR, RCY+Math.sin(a)*RR);
+    ctx.strokeStyle='#0E4222'; ctx.stroke();
+    ctx.fillStyle='#1E6034';
+    ctx.fillText(deg, RCX+Math.cos(a)*(RR+14)-7, RCY+Math.sin(a)*(RR+14)+3);
+  }
+  // зона разрешённого пуска (кольцо LAUNCH_MIN..MAX)
+  ctx.strokeStyle='rgba(48,255,80,.25)';
+  ctx.beginPath(); ctx.arc(RCX,RCY,RR*LAUNCH_MAX/MAX_RANGE,0,Math.PI*2); ctx.stroke();
+  // зона пушки (~4км)
+  ctx.strokeStyle='rgba(255,140,0,.4)'; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.arc(RCX,RCY,RR*GUN_RANGE/MAX_RANGE,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+  // сектор сопровождения РЛСН — плавно поворачивается на назначенную цель
+  const trk = tgtById(S.tgt1)||tgtById(S.tgt2)||tgtById(S.oeoLock);
+  const wantAz = (S.rlsn && trk) ? trk.az : 310;
+  let diff = ((wantAz - S.secAz + 540)%360) - 180;
+  S.secAz = (S.secAz + diff*0.10 + 360)%360;
+  const sa0=S.secAz;
+  ctx.fillStyle = (S.rlsn&&trk) ? 'rgba(48,255,80,.14)' : 'rgba(20,120,40,.10)';
+  ctx.beginPath(); ctx.moveTo(RCX,RCY);
+  for(let d=sa0-32; d<=sa0+32; d+=2){ const a=(d-90)*Math.PI/180; ctx.lineTo(RCX+Math.cos(a)*RR*0.85, RCY+Math.sin(a)*RR*0.85); }
+  ctx.closePath(); ctx.fill();
+  if(S.rlsn&&trk){ const a=(sa0-90)*Math.PI/180; ctx.strokeStyle='rgba(48,255,80,.55)';
+    ctx.beginPath(); ctx.moveTo(RCX,RCY); ctx.lineTo(RCX+Math.cos(a)*RR*0.85,RCY+Math.sin(a)*RR*0.85); ctx.stroke(); }
+  // центр
+  ctx.strokeStyle='#0E4222';
+  ctx.beginPath(); ctx.moveTo(RCX-8,RCY); ctx.lineTo(RCX+8,RCY);
+  ctx.moveTo(RCX,RCY-8); ctx.lineTo(RCX,RCY+8); ctx.stroke();
+
+  // sweep trail
+  for(let i=0;i<26;i++){
+    const a=(S.sweep-i*1.3-90)*Math.PI/180;
+    ctx.strokeStyle=`rgba(16,200,76,${Math.max(0,0.18-i*0.007)})`;
+    ctx.beginPath(); ctx.moveTo(RCX,RCY); ctx.lineTo(RCX+Math.cos(a)*RR,RCY+Math.sin(a)*RR); ctx.stroke();
+  }
+  const sa=(S.sweep-90)*Math.PI/180;
+  ctx.strokeStyle='#10C04C'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(RCX,RCY); ctx.lineTo(RCX+Math.cos(sa)*RR,RCY+Math.sin(sa)*RR); ctx.stroke();
+  ctx.lineWidth=1;
+
+  // цели
+  S.targets.forEach((t,i)=>{
+    const [x,y]=polar(t.dist,t.az);
+    let lbl='AZ'+(i+1), col=t.drone?'#FF9030':'#30FF50';
+    if(t.id===S.tgt1){ lbl='TGT1'; col='#40FFFF'; }
+    else if(t.id===S.tgt2){ lbl='TGT2'; col='#FFD040'; }
+    ctx.fillStyle=col;
+    if(t.drone){ ctx.fillRect(x-4,y-4,8,8); }   // БПЛА — квадрат
+    else { ctx.beginPath(); ctx.moveTo(x,y-6); ctx.lineTo(x-6,y+4); ctx.lineTo(x+6,y+4); ctx.closePath(); ctx.fill(); }
+    // вектор курса
+    const h=Math.atan2(t.vy,t.vx);
+    ctx.strokeStyle=col; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.cos(h)*16,y+Math.sin(h)*16); ctx.stroke();
+    ctx.fillStyle=col; ctx.font=(t.id===S.tgt1||t.id===S.tgt2)?'bold 11px Consolas':'10px Consolas';
+    ctx.fillText((t.drone?'■':'▲')+lbl+(t.drone?'·БПЛА':''), x+8, y-2);
+  });
+  // ракеты
+  S.missiles.forEach(m=>{
+    const az=(Math.atan2(m.x,-m.y)*180/Math.PI+360)%360, d=Math.hypot(m.x,m.y);
+    const [x,y]=polar(d,az);
+    if(m.trail.length>1){
+      ctx.strokeStyle='#FF5050'; ctx.setLineDash([2,2]); ctx.beginPath();
+      m.trail.forEach((p,i)=>{ const az2=(Math.atan2(p[0],-p[1])*180/Math.PI+360)%360,d2=Math.hypot(p[0],p[1]); const [px,py]=polar(d2,az2); i?ctx.lineTo(px,py):ctx.moveTo(px,py); });
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle='#FF6060'; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill();
+  });
+  // взрывы
+  S.explosions.forEach(e=>{
+    const az=(Math.atan2(e.x,-e.y)*180/Math.PI+360)%360,d=Math.hypot(e.x,e.y);
+    const [x,y]=polar(d,az); const rp=e.r/MAX_RANGE*RR;
+    ctx.strokeStyle='#FFAA00'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x,y,rp,0,Math.PI*2); ctx.stroke(); ctx.lineWidth=1;
+  });
+  // трассеры пушки (мерцающая очередь к цели)
+  S.tracers.forEach(tr=>{ const t=tgtById(tr.tid); if(!t)return; const [x,y]=polar(t.dist,t.az);
+    for(let i=0;i<5;i++){ const f=0.3+Math.random()*0.7;
+      ctx.strokeStyle=`rgba(255,${(200+Math.random()*55)|0},60,${Math.max(0,0.9-tr.t)})`; ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(RCX,RCY); ctx.lineTo(RCX+(x-RCX)*f, RCY+(y-RCY)*f); ctx.stroke(); }
+    ctx.lineWidth=1; });
+  // ОЭО: луч и рамка захвата
+  const ot=tgtById(S.oeoLock);
+  if(S.oeo && ot){ const [x,y]=polar(ot.dist,ot.az);
+    ctx.strokeStyle='#40E0D0'; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(RCX,RCY); ctx.lineTo(x,y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeRect(x-10,y-10,20,20);
+    ctx.fillStyle='#40E0D0'; ctx.font='9px Consolas'; ctx.fillText('ОЭО', x+12, y+10);
+  }
+  // помеха РЭБ: расходящиеся волны вокруг подавляемых БПЛА
+  S.targets.forEach(t=>{ if(t.jammed){ const [x,y]=polar(t.dist,t.az);
+    for(let i=1;i<=3;i++){ const rr=6+i*5+(S.sweep%18);
+      ctx.strokeStyle=`rgba(190,90,255,${0.45/i})`; ctx.beginPath(); ctx.arc(x,y,rr,0,Math.PI*2); ctx.stroke(); }
+    ctx.fillStyle='#C060FF'; ctx.font='9px Consolas'; ctx.fillText('РЭБ', x+10, y-8);
+  }});
+}
+
+// клик по радару → назначить канал
+cv.addEventListener('click', e=>handleRadarClick(e,1));
+cv.addEventListener('contextmenu', e=>{ e.preventDefault(); handleRadarClick(e,2); });
+function handleRadarClick(e,channel){
+  if(!S.rlsn) return;
+  const r=cv.getBoundingClientRect();
+  const mx=e.clientX-r.left, my=e.clientY-r.top;
+  let best=null,bd=22;
+  S.targets.forEach(t=>{ const [x,y]=polar(t.dist,t.az); const dd=Math.hypot(x-mx,y-my); if(dd<bd){bd=dd;best=t;} });
+  if(best){ if(channel===1)S.tgt1=best.id; else S.tgt2=best.id; log(`Цель назначена на ${channel===1?'TGT1':'TGT2'}`,'warn'); }
+}
+
+function renderTable(){
+  const rows=S.targets.map((t,i)=>{
+    const sel=(t.id===S.tgt1||t.id===S.tgt2)?'sel':'';
+    const az='AZ'+(i+1);
+    return `<tr class="${sel}" data-id="${t.id}">
+      <td>${i+1}</td><td>${az}</td><td>${az}</td><td>Чужой</td><td>${t.type}</td>
+      <td>${t.channel?('TGT'+t.channel):'Неизв'}</td><td>${(t.dist/1000).toFixed(2)}</td>
+      <td>${t.az.toFixed(1)}</td><td>${(t.alt/1000).toFixed(2)}</td><td>${(t.pParam/1000).toFixed(2)}</td>
+      <td>${t.speed.toFixed(0)}</td><td>Аэро</td><td>Авт</td><td class="last">${t.tti.toFixed(1)}</td></tr>`;
+  }).join('');
+  const tb=document.getElementById('tgtTable'); tb.innerHTML=rows;
+  tb.querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{ if(!S.rlsn)return; const id=+tr.dataset.id; if(S.tgt1===null||S.tgt1===id)S.tgt1=id; else S.tgt2=id; log('Цель назначена (таблица)','warn'); });
+}
+
+function tcard(label, num, t){
+  if(!t) return `<div class="tcard"><div><span class="lbl">${label}</span><br><span class="numbox">${num}</span></div>
+    <div class="pdata">R: --.--km H: --.--km<br>B: --.--° P: --.--km<br>E: --.--° V: --.-m/s</div>
+    <div class="status">Нет цели<br>—</div></div>`;
+  const perm=launchAllowed(t);
+  return `<div class="tcard"><div><span class="lbl">${label}</span><br><span class="numbox">${num}</span><br><span style="color:var(--g3)">БрПосл${num}</span></div>
+    <div class="pdata">R:${(t.dist/1000).toFixed(2)}km H:${(t.alt/1000).toFixed(2)}km<br>B:${t.az.toFixed(2)}° P:${(t.pParam/1000).toFixed(2)}km<br>E:${(Math.random()*2+24).toFixed(2)}° V:${t.speed.toFixed(1)}m/s<br><span style="color:var(--g3)">T:${t.tti.toFixed(1)}s ER:${(t.dist/1000).toFixed(1)}km</span></div>
+    <div class="status">${t.type}<br>${perm?'<span class="perm">РазрПуск</span>':'<span class="noperm">Непуск</span>'}<br>P${num}:</div></div>`;
+}
+function renderCards(){
+  document.getElementById('tgtCards').innerHTML =
+    tcard('Tgt1',1,tgtById(S.tgt1)) + tcard('Tgt2',2,tgtById(S.tgt2));
+}
+
+function renderLaunchers(){
+  const mk=(arr)=>arr.map(s=>`<div class="rkt" data-id="${s.id}" data-bank="${arr===S.lpu?'lpu':'ppu'}"><span>${s.id}</span><span class="dot ${s.st}"></span></div>`).join('');
+  // порядок как на картинке: P1 P4 / P2 P5 / P3 P6
+  const order=a=>[a[0],a[3],a[1],a[4],a[2],a[5]];
+  document.getElementById('lpuGrid').innerHTML=mk(order(S.lpu));
+  document.getElementById('ppuGrid').innerHTML=mk(order(S.ppu));
+  document.querySelectorAll('.rkt').forEach(el=>el.onclick=()=>{
+    const bank=el.dataset.bank, slot=(bank==='lpu'?S.lpu:S.ppu).find(s=>s.id===el.dataset.id);
+    if(slot && slot.st==='loaded'){ slot.st='preparing'; log(`Подготовка ${slot.id}...`); setTimeout(()=>{ if(slot.st==='preparing'){slot.st='ready'; log(`Ракета ${slot.id} ГОТОВА`); updateAmmo(); renderLaunchers();} },1800); renderLaunchers(); }
+  });
+}
+
+function renderControls(){
+  const set=(id,on)=>{ const e=document.getElementById(id); e.classList.toggle('on',on); };
+  set('bPower',S.power); set('bBd',S.bd); set('bRlso',S.rlso);
+  set('bRlsn',S.rlsn); set('bOeo',S.oeo); set('bJam',S.jammer);
+  set('bLpu',S.lpuPodg); set('bPpu',S.ppuPodg); set('bDeto',S.deto);
+  document.getElementById('hMode').textContent=S.bd?'БД-БР':'ТО';
+  document.getElementById('hMode').style.color=S.bd?'var(--green)':'var(--yellow)';
+  // ПУСК доступность
+  const canFire=(ch)=>{ const t=tgtById(ch===1?S.tgt1:S.tgt2); const bank=ch===1?S.lpu:S.ppu;
+    return S.power&&S.bd&&S.deto&&t&&launchAllowed(t)&&bank.some(s=>s.st==='ready'); };
+  const p1=document.getElementById('pusk1'), p2=document.getElementById('pusk2');
+  p1.disabled=!canFire(1); p1.classList.toggle('armed',canFire(1));
+  p2.disabled=!canFire(2); p2.classList.toggle('armed',canFire(2));
+  // ПУШКА доступна: БР + снаряды + цель в зоне ≤4км
+  const gf=document.getElementById('gunFire');
+  const gunReady=S.power&&S.bd&&S.gunRounds>0&&S.targets.some(t=>!t.dead&&t.dist<=GUN_RANGE);
+  gf.disabled=!gunReady; gf.classList.toggle('armed',gunReady);
+}
+
+function renderInfo(){
+  const t1=tgtById(S.tgt1);
+  const drones=S.targets.filter(t=>t.drone).length;
+  document.getElementById('rinfoL').innerHTML =
+    `Реж: ${S.rlso?'ПолВП':'—'} &nbsp; ОЭО:${S.oeo?'<span style="color:#40E0D0">ВКЛ</span>':'выкл'} &nbsp; РЭБ:${S.jammer?'<span style="color:#C060FF">АКТ</span>':'выкл'}<br>Цели: ${S.targets.length} (БПЛА: ${drones})<br>Ракет в воздухе: ${S.missiles.length}<br>Снаряды пушки: ${S.gunRounds}<br>Зона пушки: 4км · РЭБ: 14км`;
+  document.getElementById('rinfoR').innerHTML =
+    `Ск В: 0.0m/s<br>На В: 0.0°<br>ТемперОС: 18°C<br>Влажность: 40%<br>Ат Д: 500hPa`;
+  if(t1){ document.getElementById('azInfo').innerHTML =
+    `<span class="h">РезРаспр</span><br>R ${(t1.dist/1000).toFixed(2)}km H ${(t1.alt/1000).toFixed(2)}km<br>B ${t1.az.toFixed(2)}° V ${t1.speed.toFixed(1)}m/s<br>E 25.34° P ${(t1.pParam/1000).toFixed(2)}km`; }
+  document.getElementById('hAz').textContent=(t1?t1.az.toFixed(1):'40.0')+'°';
+}
+
+// ── Кнопки управления ──────────────────────────────────────────────
+function tryToggle(key, label){
+  if(key==='power'){
+    S.power=!S.power;
+    if(!S.power){ Object.assign(S,{bd:false,rlso:false,rlsn:false,oeo:false,jammer:false,lpuPodg:false,ppuPodg:false,deto:false}); S.targets=[];S.missiles=[];S.tracers=[];S.tgt1=S.tgt2=S.oeoLock=null; S.gunRounds=1000; initLaunchers(); updateAmmo(); renderLaunchers(); log('Система ВЫКЛючена'); }
+    else log('Боев вкл — загрузка ПО БР...');
+    return;
+  }
+  if(!S.power){ log('Сначала «Боев вкл»','warn'); return; }
+  if(key==='bd'){
+    // переключение режима: нельзя при ракете в воздухе
+    if(!S.bd && S.missiles.length){ log('Смена режима невозможна: ракета в воздухе','warn'); return; }
+    S.bd=!S.bd; log(S.bd?'Режим работы переключен → БР':'Режим → ТО'); return;
+  }
+  if(key==='rlso'){ S.rlso=!S.rlso; if(S.rlso)S.lastSpawn=now()-7; log(S.rlso?'РЛСО включена — поиск':'РЛСО выключена'); return; }
+  if(key==='rlsn'){ S.rlsn=!S.rlsn; log(S.rlsn?'РЛСН включена — сопровождение':'РЛСН выключена'); return; }
+  if(key==='oeo'){ S.oeo=!S.oeo; log(S.oeo?'ОЭО включена — оптич. сопровождение (день/ночь)':'ОЭО выключена'); return; }
+  if(key==='jam'){ S.jammer=!S.jammer; log(S.jammer?'Помеха (РЭБ) АКТИВНА — подавление БПЛА':'Помеха (РЭБ) выключена','warn'); return; }
+  if(key==='lpu'){ prepare('lpu'); return; }
+  if(key==='ppu'){ prepare('ppu'); return; }
+  if(key==='deto'){ S.deto=!S.deto; log(S.deto?'Предохранитель снят (Дето Р)':'Предохранитель (Предох Р)','warn'); return; }
+}
+document.getElementById('bPower').onclick=()=>tryToggle('power');
+document.getElementById('bBd').onclick=()=>tryToggle('bd');
+document.getElementById('bRlso').onclick=()=>tryToggle('rlso');
+document.getElementById('bRlsn').onclick=()=>tryToggle('rlsn');
+document.getElementById('bOeo').onclick=()=>tryToggle('oeo');
+document.getElementById('bJam').onclick=()=>tryToggle('jam');
+document.getElementById('bLpu').onclick=()=>tryToggle('lpu');
+document.getElementById('bPpu').onclick=()=>tryToggle('ppu');
+document.getElementById('bDeto').onclick=()=>tryToggle('deto');
+document.getElementById('pusk1').onclick=()=>fire(1);
+document.getElementById('pusk2').onclick=()=>fire(2);
+document.getElementById('gunFire').onclick=fireGun;
+
+// ── ТРЕНИРОВКА: редактор имитационных целей ────────────────────────
+const TYPES_SEL = ["Вертолет","Истребитель","Крыл.ракета","БПЛА"];
+function renderTrain(){
+  const tb=document.getElementById('trainBody');
+  tb.innerHTML=S.scenario.map((c,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><select data-i="${i}" data-k="type">${TYPES_SEL.map(t=>`<option ${t===c.type?'selected':''}>${t}</option>`).join('')}</select></td>
+    <td><input data-i="${i}" data-k="az" type="number" value="${c.az}"></td>
+    <td><input data-i="${i}" data-k="rng" type="number" value="${c.rng}"></td>
+    <td><input data-i="${i}" data-k="alt" type="number" value="${c.alt}"></td>
+    <td><input data-i="${i}" data-k="spd" type="number" value="${c.spd}"></td>
+    <td><input data-i="${i}" data-k="hdg" type="number" value="${c.hdg}"></td>
+    <td class="x" data-del="${i}">✕</td></tr>`).join('');
+  tb.querySelectorAll('input,select').forEach(el=>el.onchange=()=>{ const i=+el.dataset.i,k=el.dataset.k; S.scenario[i][k]=(k==='type')?el.value:(+el.value||0); });
+  tb.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{ S.scenario.splice(+el.dataset.del,1); renderTrain(); });
+}
+function openTrain(){ renderTrain(); document.getElementById('trainModal').classList.add('show'); }
+function closeTrain(){ document.getElementById('trainModal').classList.remove('show'); }
+function spawnConfigured(c){
+  const az=(+c.az||0)%360, rng=(+c.rng||10)*1000, alt=+c.alt||1000, spd=+c.spd||150;
+  const hdg=((+c.hdg||(az+180))%360);
+  const a=az*Math.PI/180, hr=hdg*Math.PI/180;
+  S.targets.push({ id:S.nextTid++, type:c.type, drone:c.type==='БПЛА',
+    x:Math.sin(a)*rng, y:-Math.cos(a)*rng, vx:Math.sin(hr)*spd, vy:-Math.cos(hr)*spd,
+    speed:spd, alt, dist:rng, az, pParam:0, tti:0, dead:false, channel:null, jammed:false, jamT:0 });
+}
+function startTrain(){
+  if(!S.scenario.length){ log('Список целей пуст','warn'); return; }
+  if(!S.power) S.power=true;
+  const list = S.trainMode==='single' ? S.scenario.slice(0,1) : S.scenario;
+  list.forEach(spawnConfigured);
+  log(`Тренировка: выпущено ${list.length} цел. (${S.trainMode==='single'?'одиночный':'групповой'})`,'warn');
+  renderControls(); updateAmmo(); closeTrain();
+}
+document.getElementById('btnTrain').onclick=openTrain;
+document.getElementById('trainClose').onclick=closeTrain;
+document.getElementById('trainStart').onclick=startTrain;
+document.getElementById('trainAdd').onclick=()=>{ S.scenario.push({type:'БПЛА',az:0,rng:15,alt:500,spd:100,hdg:180}); renderTrain(); };
+document.getElementById('trainClear').onclick=()=>{ S.scenario=[]; renderTrain(); };
+document.getElementById('trainPreset').onclick=()=>{ S.scenario=[
+  {type:'Вертолет',az:320,rng:28,alt:3000,spd:120,hdg:140},
+  {type:'Истребитель',az:40,rng:42,alt:6500,spd:320,hdg:220},
+  {type:'Крыл.ракета',az:355,rng:35,alt:1200,spd:280,hdg:175},
+  {type:'БПЛА',az:15,rng:12,alt:600,spd:90,hdg:195},
+  {type:'БПЛА',az:60,rng:9,alt:400,spd:70,hdg:240},
+]; renderTrain(); };
+document.getElementById('trainModal').onclick=(e)=>{ if(e.target.id==='trainModal') closeTrain(); };
+document.querySelectorAll('#trainSeg div').forEach(d=>d.onclick=()=>{ S.trainMode=d.dataset.m; document.querySelectorAll('#trainSeg div').forEach(x=>x.classList.toggle('on',x===d)); });
+
+// ── Главный цикл ───────────────────────────────────────────────────
+let lastT=now(), uiAcc=0;
+function loop(){
+  const t=now(), dt=Math.min(0.1,t-lastT); lastT=t;
+  if(S.power){
+    S.sweep=(S.sweep+200*dt)%360;
+    updateTargets(dt); updateMissiles(dt);
+  }
+  drawRadar();
+  uiAcc+=dt;
+  if(uiAcc>0.2){ uiAcc=0; renderTable(); renderCards(); renderControls(); renderInfo(); }
+  requestAnimationFrame(loop);
+}
+
+function clock(){ document.getElementById('hClock').textContent=new Date().toTimeString().slice(0,8); }
+setInterval(clock,1000); clock();
+
+resizeRadar(); renderLaunchers(); updateAmmo(); renderControls();
+log('Система готова. Нажмите «Боев вкл»');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
