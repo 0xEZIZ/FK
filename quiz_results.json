@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2026-05-02 21:36",
+    "total": 5,
+    "correct": 1,
+    "score": 20,
+    "time_seconds": 6.6,
+    "section": "sowes"
+  },
+  {
+    "date": "2026-05-03 20:14",
+    "total": 5,
+    "correct": 1,
+    "score": 20,
+    "time_seconds": 5.3,
+    "section": "top"
+  },
+  {
+    "date": "2026-05-04 09:05",
+    "total": 5,
+    "correct": 2,
+    "score": 40,
+    "time_seconds": 12.6,
+    "section": "elektrik"
+  },
+  {
+    "date": "2026-05-04 10:09",
+    "total": 5,
+    "correct": 1,
+    "score": 20,
+    "time_seconds": 8.4,
+    "section": "oeo"
+  },
+  {
+    "date": "2026-05-05 11:51",
+    "total": 5,
+    "correct": 2,
+    "score": 40,
+    "time_seconds": 6.6,
+    "section": "mpr"
+  },
+  {
+    "date": "2026-05-06 10:21",
+    "total": 5,
+    "correct": 1,
+    "score": 20,
+    "time_seconds": 5.1,
+    "section": "umumy"
+  },
+  {
+    "date": "2026-05-06 17:05",
+    "total": 5,
+    "correct": 2,
+    "score": 40,
+    "time_seconds": 4.1,
+    "section": "raketa"
+  }
+]

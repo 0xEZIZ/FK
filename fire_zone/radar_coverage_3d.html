@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>雷达站三维包络 · 近界／远界分析</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, 'PingFang SC', sans-serif;
+            background: #070b14;
+            color: #c8d6f0;
+            overflow: hidden;
+            height: 100vh;
+        }
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        /* ── Panel ── */
+        .panel {
+            position: fixed;
+            top: 20px; right: 20px;
+            width: 320px;
+            max-height: calc(100vh - 40px);
+            background: rgba(12, 18, 32, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #2a3f6d;
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(60, 90, 150, 0.3);
+            z-index: 10;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #2a3f6d transparent;
+        }
+        .panel::-webkit-scrollbar { width: 4px; }
+        .panel::-webkit-scrollbar-thumb { background: #2a3f6d; border-radius: 4px; }
+
+        .panel h2 {
+            font-weight: 400;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: #b6ceff;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #1f3460;
+            padding-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .panel h2 small {
+            font-size: 0.75rem;
+            color: #7f9fcf;
+            background: #15203f;
+            padding: 2px 10px;
+            border-radius: 40px;
+            border: 1px solid #2f4a7a;
+        }
+        .section {
+            margin-bottom: 16px;
+            padding: 10px 12px;
+            background: rgba(10, 16, 30, 0.6);
+            border-radius: 12px;
+            border: 1px solid #1f2f54;
+        }
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #6078a8;
+            margin-bottom: 8px;
+        }
+        .row {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 6px;
+        }
+        .row label {
+            width: 70px;
+            font-size: 0.8rem;
+            color: #8da4d0;
+            flex-shrink: 0;
+        }
+        .row input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #1a2a4a;
+            border-radius: 4px;
+            outline: none;
+        }
+        .row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: #3f7cf0;
+            border: 2px solid #8ab0ff;
+            cursor: pointer;
+        }
+        .row .value {
+            min-width: 44px;
+            text-align: right;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b6ceff;
+            font-variant-numeric: tabular-nums;
+        }
+        .val-big {
+            font-size: 1rem;
+            color: #d0e2ff;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 12px;
+            font-size: 0.78rem;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 4px;
+            border-bottom: 1px solid rgba(40, 60, 100, 0.3);
+        }
+        .info-label {
+            color: #6078a8;
+        }
+        .info-val {
+            color: #b6ceff;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .target-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-radius: 10px;
+            margin-top: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .target-status.in {
+            color: #6fcf97;
+            background: rgba(47, 180, 90, 0.12);
+            border: 1px solid rgba(47, 180, 90, 0.35);
+        }
+        .target-status.out {
+            color: #eb5757;
+            background: rgba(235, 87, 87, 0.10);
+            border: 1px solid rgba(235, 87, 87, 0.30);
+        }
+        .target-status .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .target-status.in .dot { background: #6fcf97; box-shadow: 0 0 8px #6fcf97; }
+        .target-status.out .dot { background: #eb5757; box-shadow: 0 0 8px #eb5757; }
+
+        .legend {
+            display: flex; flex-wrap: wrap; gap: 8px 16px;
+            font-size: 0.72rem;
+            color: #7f96c0;
+            margin-top: 4px;
+        }
+        .legend-item {
+            display: flex; align-items: center; gap: 6px;
+        }
+        .legend-item .swatch {
+            width: 16px; height: 4px;
+            border-radius: 4px;
+        }
+
+        .btn-p {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 30px;
+            border: 1px solid #2a3f6d;
+            background: transparent;
+            color: #90a8d8;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-p:hover { border-color: #4f7fd0; color: #c0d8ff; }
+        .btn-p.active {
+            background: #2a4a8a;
+            border-color: #5a8aee;
+            color: #fff;
+        }
+
+        @media (max-width: 720px) {
+            .panel {
+                top: auto; bottom: 0; right: 0; left: 0;
+                width: 100%; max-height: 55vh;
+                border-radius: 20px 20px 0 0;
+                padding: 16px 14px;
+            }
+        }
+        .hint {
+            font-size: 0.7rem;
+            color: #4f6a96;
+            text-align: center;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="canvas-container"></div>
+
+<div class="panel" id="panel">
+    <h2>
+        🛰 雷达包络分析
+        <small>近界 · 远界</small>
+    </h2>
+
+    <!-- P selection -->
+    <div class="section">
+        <div class="section-title">截距 P (km)</div>
+        <div class="row" style="flex-wrap: wrap; gap: 4px;" id="p-buttons">
+            <button class="btn-p active" data-p="0">P=0</button>
+            <button class="btn-p" data-p="2">P=2</button>
+            <button class="btn-p" data-p="4">P=4</button>
+            <button class="btn-p" data-p="6">P=6</button>
+            <button class="btn-p" data-p="7">P=7</button>
+        </div>
+    </div>
+
+    <!-- Target -->
+    <div class="section">
+        <div class="section-title">目标参数</div>
+        <div class="row">
+            <label>径向 R</label>
+            <input type="range" id="sl-r" min="0" max="14" step="0.1" value="6">
+            <span class="value" id="v-r">6.0 km</span>
+        </div>
+        <div class="row">
+            <label>方位角 θ</label>
+            <input type="range" id="sl-az" min="-180" max="180" step="1" value="30">
+            <span class="value" id="v-az">30°</span>
+        </div>
+        <div class="row">
+            <label>俯仰角 φ</label>
+            <input type="range" id="sl-el" min="0" max="90" step="1" value="15">
+            <span class="value" id="v-el">15°</span>
+        </div>
+        <div class="row">
+            <label>速度 V</label>
+            <input type="range" id="sl-v" min="50" max="600" step="10" value="300">
+            <span class="value" id="v-v">300 m/s</span>
+        </div>
+        <div class="target-status out" id="status">
+            <span class="dot"></span>
+            <span id="status-text">目标在包络之外</span>
+        </div>
+    </div>
+
+    <!-- Target Info -->
+    <div class="section">
+        <div class="section-title">目标详细信息</div>
+        <div class="info-grid" id="target-info">
+            <div class="info-item"><span class="info-label">X</span><span class="info-val" id="info-x">0.0 km</span></div>
+            <div class="info-item"><span class="info-label">Y (高度)</span><span class="info-val" id="info-y">0.0 km</span></div>
+            <div class="info-item"><span class="info-label">Z</span><span class="info-val" id="info-z">0.0 km</span></div>
+            <div class="info-item"><span class="info-label">水平距离</span><span class="info-val" id="info-hd">0.0 km</span></div>
+            <div class="info-item"><span class="info-label">近界 R_JY</span><span class="info-val" id="info-near">— km</span></div>
+            <div class="info-item"><span class="info-label">远界 R_YY</span><span class="info-val" id="info-far">— km</span></div>
+            <div class="info-item"><span class="info-label">距近界</span><span class="info-val" id="info-dnear">— km</span></div>
+            <div class="info-item"><span class="info-label">距远界</span><span class="info-val" id="info-dfar">— km</span></div>
+            <div class="info-item"><span class="info-label">速度 V</span><span class="info-val" id="info-v">300 m/s</span></div>
+            <div class="info-item"><span class="info-label">截距 P</span><span class="info-val" id="info-p">0 km</span></div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="section">
+        <div class="section-title">图例</div>
+        <div class="legend">
+            <span class="legend-item">
+                <span class="swatch" style="background:#3f7cf0;"></span> 远界 (外包络)
+            </span>
+            <span class="legend-item">
+                <span class="swatch" style="background:#f0a030;"></span> 近界 (内包络)
+            </span>
+            <span class="legend-item">
+                <span class="swatch" style="background:#ff4466; height:4px; box-shadow:0 0 6px #ff4466;"></span> 目标
+            </span>
+        </div>
+        <div class="hint">🖱 拖拽旋转 · 滚轮缩放</div>
+    </div>
+</div>
+
+<!-- Three.js -->
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ─── Data from markdown ─────────────────────────────────────────────
+// Tab.2: Interception zone parameters for cruise missiles (Vm=300m/s, qmax=70°, εmax=65°)
+// (Hm, P) → {R_JY, R_YY}  all in km
+const RAW = [
+    // Hm=0.015
+    {Hm:0.015, P:0,   R_JY:5.5,  R_YY:9},
+    {Hm:0.015, P:2,   R_JY:5.5,  R_YY:9},
+    {Hm:0.015, P:4,   R_JY:5.5,  R_YY:9},
+    {Hm:0.015, P:5.17,R_JY:5.5,  R_YY:9},
+    {Hm:0.015, P:6,   R_JY:6.39, R_YY:9},
+    {Hm:0.015, P:7,   R_JY:7.45, R_YY:9},
+    // Hm=0.03
+    {Hm:0.03, P:0,   R_JY:3,   R_YY:10},
+    {Hm:0.03, P:2,   R_JY:3,   R_YY:10},
+    {Hm:0.03, P:2.82,R_JY:3,   R_YY:10},
+    {Hm:0.03, P:4,   R_JY:4.26,R_YY:10},
+    {Hm:0.03, P:6,   R_JY:6.39,R_YY:10},
+    {Hm:0.03, P:7,   R_JY:7.45,R_YY:10},
+    // Hm=0.1
+    {Hm:0.1, P:0,   R_JY:2.42, R_YY:10.32},
+    {Hm:0.1, P:2,   R_JY:2.42, R_YY:10.32},
+    {Hm:0.1, P:2.27,R_JY:2.42, R_YY:10.32},
+    {Hm:0.1, P:4,   R_JY:4.26, R_YY:10.32},
+    {Hm:0.1, P:6,   R_JY:6.39, R_YY:10.32},
+    {Hm:0.1, P:7,   R_JY:7.45, R_YY:10.32},
+    // Hm=0.25
+    {Hm:0.25, P:0,  R_JY:1.2,  R_YY:11},
+    {Hm:0.25, P:1.1,R_JY:1.2,  R_YY:11},
+    {Hm:0.25, P:2,  R_JY:2.14, R_YY:11},
+    {Hm:0.25, P:4,  R_JY:4.26, R_YY:11},
+    {Hm:0.25, P:6,  R_JY:6.39, R_YY:11},
+    {Hm:0.25, P:7,  R_JY:7.45, R_YY:11},
+    // Hm=0.5
+    {Hm:0.5, P:0,   R_JY:1.2,  R_YY:11},
+    {Hm:0.5, P:1.03,R_JY:1.2,  R_YY:11},
+    {Hm:0.5, P:2,   R_JY:2.19, R_YY:11},
+    {Hm:0.5, P:4,   R_JY:4.29, R_YY:11},
+    {Hm:0.5, P:6,   R_JY:6.46, R_YY:11},
+    {Hm:0.5, P:7,   R_JY:7.52, R_YY:11},
+    // Hm=1
+    {Hm:1, P:6, R_JY:6.46, R_YY:11},
+    {Hm:1, P:7, R_JY:7.52, R_YY:11},
+    // Hm=2
+    {Hm:2, P:0,   R_JY:2.21, R_YY:11},
+    {Hm:2, P:0.88,R_JY:2.21, R_YY:11},
+    {Hm:2, P:2,   R_JY:2.92, R_YY:11},
+    {Hm:2, P:4,   R_JY:4.7,  R_YY:11},
+    {Hm:2, P:6,   R_JY:6.69, R_YY:11},
+    {Hm:2, P:7,   R_JY:7.86, R_YY:11},
+    // Hm=2.5
+    {Hm:2.5, P:0,   R_JY:2.76, R_YY:11},
+    {Hm:2.5, P:1.1, R_JY:2.76, R_YY:11},
+    {Hm:2.5, P:2,   R_JY:3.28, R_YY:11},
+    {Hm:2.5, P:4,   R_JY:4.94, R_YY:11},
+    {Hm:2.5, P:6,   R_JY:6.86, R_YY:11},
+    {Hm:2.5, P:7,   R_JY:7.86, R_YY:11},
+    // Hm=3
+    {Hm:3, P:0,   R_JY:3.31, R_YY:11},
+    {Hm:3, P:1.31,R_JY:3.31, R_YY:11},
+    {Hm:3, P:2,   R_JY:3.68, R_YY:11},
+    {Hm:3, P:4,   R_JY:5.21, R_YY:11},
+    {Hm:3, P:6,   R_JY:7.05, R_YY:11},
+    {Hm:3, P:7,   R_JY:8.03, R_YY:11},
+    // Hm=4
+    {Hm:4, P:0,   R_JY:4.41, R_YY:11},
+    {Hm:4, P:1.75,R_JY:4.41, R_YY:11},
+    {Hm:4, P:2,   R_JY:4.53, R_YY:11},
+    {Hm:4, P:4,   R_JY:5.84, R_YY:11},
+    {Hm:4, P:6,   R_JY:7.53, R_YY:11},
+    {Hm:4, P:7,   R_JY:8.46, R_YY:11},
+    // Hm=5
+    {Hm:5, P:0, R_JY:5.52, R_YY:11},
+    {Hm:5, P:2, R_JY:5.52, R_YY:11},
+];
+
+// Group by Hm, sort by P
+const HM_LEVELS = [...new Set(RAW.map(d => d.Hm))].sort((a,b) => a-b);
+
+// For each Hm, build interpolation of R_JY as function of P
+function interpolateR_JY(Hm, P) {
+    const pts = RAW.filter(d => d.Hm === Hm).sort((a,b) => a.P - b.P);
+    if (!pts.length) return null;
+    if (P <= pts[0].P) return pts[0].R_JY;
+    if (P >= pts[pts.length-1].P) return pts[pts.length-1].R_JY;
+    for (let i = 0; i < pts.length-1; i++) {
+        if (P >= pts[i].P && P <= pts[i+1].P) {
+            const t = (P - pts[i].P) / (pts[i+1].P - pts[i].P);
+            return pts[i].R_JY + t * (pts[i+1].R_JY - pts[i].R_JY);
+        }
+    }
+    return pts[pts.length-1].R_JY;
+}
+
+function getR_YY(Hm) {
+    const pts = RAW.filter(d => d.Hm === Hm);
+    if (!pts.length) return null;
+    return pts[0].R_YY;
+}
+
+// ─── Scene Setup ────────────────────────────────────────────────────
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+
+// Background
+scene.background = new THREE.Color(0x070b14);
+
+const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 200);
+camera.position.set(18, 12, 22);
+camera.lookAt(0, 2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 2.5, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3;
+controls.maxDistance = 80;
+controls.update();
+
+// ─── Lights ─────────────────────────────────────────────────────────
+const ambient = new THREE.AmbientLight(0x334466, 0.6);
+scene.add(ambient);
+
+const dirLight = new THREE.DirectionalLight(0xffeedd, 1.5);
+dirLight.position.set(10, 25, 10);
+scene.add(dirLight);
+const dirLight2 = new THREE.DirectionalLight(0x4488ff, 0.5);
+dirLight2.position.set(-8, 5, -10);
+scene.add(dirLight2);
+
+// ─── Ground Grid ───────────────────────────────────────────────────
+const grid = new THREE.GridHelper(30, 20, 0x2a4a7a, 0x1a2a4a);
+grid.position.y = -0.01;
+scene.add(grid);
+
+// ─── Radar Station ─────────────────────────────────────────────────
+const radarGroup = new THREE.Group();
+scene.add(radarGroup);
+
+// Base
+const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.6, 0.8, 0.2, 32),
+    new THREE.MeshStandardMaterial({ color: 0x3a5a8a, metalness: 0.7, roughness: 0.3 })
+);
+base.position.y = 0.1;
+radarGroup.add(base);
+
+// Tower
+const tower = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.15, 0.2, 1.2, 12),
+    new THREE.MeshStandardMaterial({ color: 0x5a7aaa, metalness: 0.5, roughness: 0.4 })
+);
+tower.position.y = 0.8;
+radarGroup.add(tower);
+
+// Dish
+const dishGeo = new THREE.SphereGeometry(0.3, 16, 12);
+const dish = new THREE.Mesh(
+    dishGeo,
+    new THREE.MeshStandardMaterial({ color: 0x8ab0ff, metalness: 0.6, roughness: 0.2, emissive: 0x1a3a6a, emissiveIntensity: 0.3 })
+);
+dish.position.y = 1.5;
+radarGroup.add(dish);
+
+// Ring around dish
+const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.35, 0.03, 8, 24),
+    new THREE.MeshStandardMaterial({ color: 0x6a9aee, emissive: 0x2a5aaa, emissiveIntensity: 0.5 })
+);
+ring.position.y = 1.5;
+ring.rotation.x = Math.PI / 2;
+radarGroup.add(ring);
+
+// Pulsing glow
+const glowGl = new THREE.PointLight(0x4488ff, 0.6, 6);
+glowGl.position.set(0, 1.5, 0);
+radarGroup.add(glowGl);
+
+// ─── Envelope Meshes ──────────────────────────────────────────────
+let envelopeGroup = new THREE.Group();
+scene.add(envelopeGroup);
+
+// ─── Target ────────────────────────────────────────────────────────
+const targetGroup = new THREE.Group();
+scene.add(targetGroup);
+
+const targetMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.25, 16, 16),
+    new THREE.MeshStandardMaterial({
+        color: 0xff4466,
+        emissive: 0xff2244,
+        emissiveIntensity: 0.5,
+        metalness: 0.3,
+        roughness: 0.4
+    })
+);
+targetGroup.add(targetMesh);
+
+// Target glow
+const targetGlow = new THREE.PointLight(0xff4466, 0.4, 4);
+targetGroup.add(targetGlow);
+
+// Trailing line from origin to target
+const trailMat = new THREE.LineBasicMaterial({
+    color: 0xff4466,
+    transparent: true,
+    opacity: 0.3,
+    depthWrite: false
+});
+const trailGeo = new THREE.BufferGeometry();
+const trailPositions = new Float32Array(6);
+trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPositions, 3));
+const trailLine = new THREE.Line(trailGeo, trailMat);
+targetGroup.add(trailLine);
+
+// Target label (on the target itself)
+const labelCanvas = document.createElement('canvas');
+labelCanvas.width = 256;
+labelCanvas.height = 64;
+const ctx = labelCanvas.getContext('2d');
+ctx.fillStyle = 'rgba(0,0,0,0)';
+ctx.fillRect(0, 0, 256, 64);
+ctx.font = 'bold 28px "Segoe UI", sans-serif';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillStyle = '#ff4466';
+ctx.shadowColor = '#ff4466';
+ctx.shadowBlur = 8;
+ctx.fillText('✖ 目标', 128, 32);
+
+const labelTex = new THREE.CanvasTexture(labelCanvas);
+const labelMat = new THREE.SpriteMaterial({ map: labelTex, transparent: true, depthTest: false, sizeAttenuation: true });
+const labelSprite = new THREE.Sprite(labelMat);
+labelSprite.position.y = 0.6;
+labelSprite.scale.set(2, 0.5, 1);
+targetGroup.add(labelSprite);
+
+// ─── Build Envelope ────────────────────────────────────────────────
+const SEG = 48; // azimuth segments
+const NRING = 60; // radial samples per ring
+
+function buildEnvelope(selP) {
+    // Remove old
+    while (envelopeGroup.children.length) {
+        const c = envelopeGroup.children[0];
+        if (c.geometry) c.geometry.dispose();
+        if (c.material) c.material.dispose();
+        envelopeGroup.remove(c);
+    }
+
+    // We'll build both near and far boundary surfaces.
+    // For each Hm level, compute:
+    //   nearR = interpolateR_JY(Hm, selP)   — inner boundary radius at this P
+    //   farR  = R_YY(Hm)                     — outer boundary (constant per Hm in data)
+    //
+    // Then build a 3D "double cone" envelope:
+    //   - Near surface: inner layer
+    //   - Far surface: outer layer
+    //   - Connect them at top and bottom to form a closed volume
+
+    // Collect (Hm, nearR, farR) for all Hm levels
+    const layers = [];
+    for (const Hm of HM_LEVELS) {
+        const nearR = interpolateR_JY(Hm, selP);
+        const farR = getR_YY(Hm);
+        if (nearR !== null && farR !== null) {
+            layers.push({ Hm, nearR, farR });
+        }
+    }
+
+    if (layers.length < 2) return;
+
+    // Helper: create a ring of points at given Hm and radius
+    function makeRing(y, radius, segments) {
+        const pts = [];
+        for (let i = 0; i <= segments; i++) {
+            const theta = (i / segments) * Math.PI * 2;
+            pts.push(new THREE.Vector3(
+                radius * Math.cos(theta),
+                y,
+                radius * Math.sin(theta)
+            ));
+        }
+        return pts;
+    }
+
+    // --- Far (outer) surface ---
+    const farMat = new THREE.MeshPhysicalMaterial({
+        color: 0x3f7cf0,
+        transparent: true,
+        opacity: 0.15,
+        side: THREE.DoubleSide,
+        roughness: 0.3,
+        metalness: 0.1,
+        depthWrite: false,
+        envMapIntensity: 0.2
+    });
+    // outline
+    const farLineMat = new THREE.LineBasicMaterial({
+        color: 0x4f8cf0,
+        transparent: true,
+        opacity: 0.6,
+    });
+
+    // --- Near (inner) surface ---
+    const nearMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf0a030,
+        transparent: true,
+        opacity: 0.15,
+        side: THREE.DoubleSide,
+        roughness: 0.4,
+        metalness: 0.0,
+        depthWrite: false,
+    });
+    const nearLineMat = new THREE.LineBasicMaterial({
+        color: 0xf0a030,
+        transparent: true,
+        opacity: 0.6,
+    });
+
+    // Build surfaces by connecting adjacent layers as triangle strips
+    function buildSurface(layers, radiusFn, mat, lineMat) {
+        // Build a cylinder-like wall between consecutive altitude layers
+        for (let li = 0; li < layers.length - 1; li++) {
+            const y0 = layers[li].Hm;
+            const y1 = layers[li+1].Hm;
+            const r0 = radiusFn(layers[li]);
+            const r1 = radiusFn(layers[li+1]);
+
+            if (r0 < 0.01 || r1 < 0.01) continue;
+
+            const vertices = [];
+            const indices = [];
+            const n = SEG;
+
+            for (let i = 0; i <= n; i++) {
+                const theta = (i / n) * Math.PI * 2;
+                const cosA = Math.cos(theta);
+                const sinA = Math.sin(theta);
+                // bottom ring
+                vertices.push(r0 * cosA, y0, r0 * sinA);
+                // top ring
+                vertices.push(r1 * cosA, y1, r1 * sinA);
+            }
+
+            for (let i = 0; i < n; i++) {
+                const a = i * 2;
+                const b = i * 2 + 1;
+                const c = (i + 1) * 2;
+                const d = (i + 1) * 2 + 1;
+                indices.push(a, c, b);
+                indices.push(b, c, d);
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+            geo.setIndex(indices);
+            geo.computeVertexNormals();
+            const mesh = new THREE.Mesh(geo, mat);
+            envelopeGroup.add(mesh);
+
+            // Bottom cap (disc)
+            if (li === 0 && r0 > 0.01) {
+                const capVertices = [0, y0, 0];
+                const capIndices = [];
+                for (let i = 0; i <= n; i++) {
+                    const theta = (i / n) * Math.PI * 2;
+                    capVertices.push(r0 * Math.cos(theta), y0, r0 * Math.sin(theta));
+                }
+                for (let i = 1; i <= n; i++) {
+                    capIndices.push(0, i, i + 1 > n ? 1 : i + 1);
+                }
+                const capGeo = new THREE.BufferGeometry();
+                capGeo.setAttribute('position', new THREE.Float32BufferAttribute(capVertices, 3));
+                capGeo.setIndex(capIndices);
+                capGeo.computeVertexNormals();
+                const cap = new THREE.Mesh(capGeo, mat);
+                envelopeGroup.add(cap);
+            }
+
+            // Top cap
+            if (li === layers.length - 2 && r1 > 0.01) {
+                const capVertices = [0, y1, 0];
+                const capIndices = [];
+                for (let i = 0; i <= n; i++) {
+                    const theta = (i / n) * Math.PI * 2;
+                    capVertices.push(r1 * Math.cos(theta), y1, r1 * Math.sin(theta));
+                }
+                for (let i = 1; i <= n; i++) {
+                    capIndices.push(0, i, i + 1 > n ? 1 : i + 1);
+                }
+                const capGeo = new THREE.BufferGeometry();
+                capGeo.setAttribute('position', new THREE.Float32BufferAttribute(capVertices, 3));
+                capGeo.setIndex(capIndices);
+                capGeo.computeVertexNormals();
+                const cap = new THREE.Mesh(capGeo, mat);
+                envelopeGroup.add(cap);
+            }
+        }
+
+        // Ring lines at each layer
+        for (const layer of layers) {
+            const r = radiusFn(layer);
+            if (r < 0.01) continue;
+            const pts = makeRing(layer.Hm, r, 48);
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+            const line = new THREE.Line(lineGeo, lineMat);
+            envelopeGroup.add(line);
+        }
+    }
+
+    // Far surface
+    buildSurface(layers, l => l.farR, farMat, farLineMat);
+
+    // Near surface  
+    buildSurface(layers, l => l.nearR, nearMat, nearLineMat);
+
+    // ── Vertical connector lines between near and far rings ──
+    const connMat = new THREE.LineBasicMaterial({
+        color: 0x4a6a9a,
+        transparent: true,
+        opacity: 0.15,
+    });
+    for (const layer of layers) {
+        const nearR = layer.nearR;
+        const farR = layer.farR;
+        if (nearR < 0.01 || farR < 0.01) continue;
+        // Draw radial spokes at 12 positions
+        for (let i = 0; i < 12; i++) {
+            const theta = (i / 12) * Math.PI * 2;
+            const cosA = Math.cos(theta);
+            const sinA = Math.sin(theta);
+            const pts = [
+                new THREE.Vector3(nearR * cosA, layer.Hm, nearR * sinA),
+                new THREE.Vector3(farR * cosA, layer.Hm, farR * sinA)
+            ];
+            const g = new THREE.BufferGeometry().setFromPoints(pts);
+            const l = new THREE.Line(g, connMat);
+            envelopeGroup.add(l);
+        }
+    }
+
+    // ── Axis line (Y) from ground up ──
+    const axisMat = new THREE.LineBasicMaterial({
+        color: 0x4a6a9a,
+        transparent: true,
+        opacity: 0.2
+    });
+    const axisPts = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 5.5, 0)];
+    const axisGeo = new THREE.BufferGeometry().setFromPoints(axisPts);
+    const axisLine = new THREE.Line(axisGeo, axisMat);
+    envelopeGroup.add(axisLine);
+}
+
+// ─── Check Target ────────────────────────────────────────────────────
+function checkTarget(R, azDeg, elDeg) {
+    // Convert to Cartesian: Y = up, X = right, Z = forward
+    const azRad = azDeg * Math.PI / 180;
+    const elRad = elDeg * Math.PI / 180;
+    const x = R * Math.cos(elRad) * Math.sin(azRad);
+    const y = R * Math.sin(elRad);
+    const z = R * Math.cos(elRad) * Math.cos(azRad);
+    const horizDist = Math.sqrt(x*x + z*z);
+    const alt = y;
+    const selP = currentP;
+
+    // Update target position
+    targetGroup.position.set(x, y, z);
+
+    // Update trail line
+    const pos = targetGroup.children.find(c => c.isLine)?.geometry?.attributes?.position;
+    if (pos) {
+        pos.array[0] = 0; pos.array[1] = 0; pos.array[2] = 0;
+        pos.array[3] = x; pos.array[4] = y; pos.array[5] = z;
+        pos.needsUpdate = true;
+    }
+
+    // Interpolate nearR and farR at this altitude
+    let nearR = null, farR = null;
+    let inside = false;
+
+    if (alt >= 0 && horizDist >= 0) {
+        const lower = layers.filter(l => l.Hm <= alt);
+        const upper = layers.filter(l => l.Hm >= alt);
+
+        if (lower.length > 0 && upper.length > 0) {
+            const lo = lower[lower.length - 1];
+            const hi = upper[0];
+            if (lo.Hm === hi.Hm) {
+                nearR = interpolateR_JY(lo.Hm, selP);
+                farR = getR_YY(lo.Hm);
+            } else {
+                const t = (alt - lo.Hm) / (hi.Hm - lo.Hm);
+                nearR = interpolateR_JY(lo.Hm, selP) + t * (interpolateR_JY(hi.Hm, selP) - interpolateR_JY(lo.Hm, selP));
+                farR = getR_YY(lo.Hm) + t * (getR_YY(hi.Hm) - getR_YY(lo.Hm));
+            }
+        } else if (alt <= HM_LEVELS[0] && upper.length > 0) {
+            nearR = interpolateR_JY(upper[0].Hm, selP) * 0.5;
+            farR = getR_YY(upper[0].Hm);
+        } else if (alt > layers[layers.length-1]?.Hm && lower.length > 0) {
+            const hi = lower[lower.length - 1];
+            nearR = interpolateR_JY(hi.Hm, selP);
+            farR = getR_YY(hi.Hm);
+        }
+
+        if (nearR !== null && farR !== null) {
+            inside = (horizDist >= nearR && horizDist <= farR);
+        }
+    }
+
+    // Update status
+    const statusEl = document.getElementById('status');
+    const textEl = document.getElementById('status-text');
+    if (inside) {
+        statusEl.className = 'target-status in';
+        textEl.textContent = '✓ 目标在拦截范围内';
+    } else {
+        statusEl.className = 'target-status out';
+        textEl.textContent = '✗ 目标在包络之外';
+    }
+
+    // ── Update info grid ──
+    const speed = parseFloat(document.getElementById('sl-v').value);
+    document.getElementById('info-x').textContent = x.toFixed(2) + ' km';
+    document.getElementById('info-y').textContent = y.toFixed(2) + ' km';
+    document.getElementById('info-z').textContent = z.toFixed(2) + ' km';
+    document.getElementById('info-hd').textContent = horizDist.toFixed(2) + ' km';
+    document.getElementById('info-v').textContent = speed + ' m/s';
+    document.getElementById('info-p').textContent = selP.toFixed(1) + ' km';
+
+    if (nearR !== null) {
+        document.getElementById('info-near').textContent = nearR.toFixed(2) + ' km';
+        const dNear = horizDist - nearR;
+        document.getElementById('info-dnear').textContent = (dNear >= 0 ? '+' : '') + dNear.toFixed(2) + ' km';
+        document.getElementById('info-dnear').style.color = dNear >= 0 ? '#6fcf97' : '#eb5757';
+    } else {
+        document.getElementById('info-near').textContent = '— km';
+        document.getElementById('info-dnear').textContent = '— km';
+    }
+    if (farR !== null) {
+        document.getElementById('info-far').textContent = farR.toFixed(2) + ' km';
+        const dFar = farR - horizDist;
+        document.getElementById('info-dfar').textContent = (dFar >= 0 ? '+' : '') + dFar.toFixed(2) + ' km';
+        document.getElementById('info-dfar').style.color = dFar >= 0 ? '#6fcf97' : '#eb5757';
+    } else {
+        document.getElementById('info-far').textContent = '— km';
+        document.getElementById('info-dfar').textContent = '— km';
+    }
+
+    return inside;
+}
+
+// ─── State ──────────────────────────────────────────────────────────
+let currentP = 0;
+let layers = [];
+
+// ─── Rebuild ────────────────────────────────────────────────────────
+function rebuild() {
+    layers = [];
+    for (const Hm of HM_LEVELS) {
+        const nearR = interpolateR_JY(Hm, currentP);
+        const farR = getR_YY(Hm);
+        if (nearR !== null && farR !== null) {
+            layers.push({ Hm, nearR, farR });
+        }
+    }
+    buildEnvelope(currentP);
+
+    // Re-check target
+    const rVal = parseFloat(document.getElementById('sl-r').value);
+    const azVal = parseFloat(document.getElementById('sl-az').value);
+    const elVal = parseFloat(document.getElementById('sl-el').value);
+    checkTarget(rVal, azVal, elVal);
+}
+
+// ─── UI Bindings ────────────────────────────────────────────────────
+function setupUI() {
+    // P buttons
+    document.querySelectorAll('.btn-p').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.btn-p').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentP = parseFloat(btn.dataset.p);
+            rebuild();
+        });
+    });
+
+    // Sliders
+    const sliders = ['sl-r', 'sl-az', 'sl-el', 'sl-v'];
+    sliders.forEach(id => {
+        const sl = document.getElementById(id);
+        const vId = id.replace('sl-', 'v-');
+        const vEl = document.getElementById(vId);
+        sl.addEventListener('input', () => {
+            let val = parseFloat(sl.value);
+            if (id === 'sl-r') vEl.textContent = val.toFixed(1) + ' km';
+            else if (id === 'sl-az') vEl.textContent = val.toFixed(0) + '°';
+            else if (id === 'sl-el') vEl.textContent = val.toFixed(0) + '°';
+            else vEl.textContent = val.toFixed(0) + ' m/s';
+
+            const r = parseFloat(document.getElementById('sl-r').value);
+            const az = parseFloat(document.getElementById('sl-az').value);
+            const el = parseFloat(document.getElementById('sl-el').value);
+            checkTarget(r, az, el);
+        });
+    });
+}
+
+// ─── Init ───────────────────────────────────────────────────────────
+setupUI();
+rebuild();
+
+// ─── Resize ────────────────────────────────────────────────────────
+window.addEventListener('resize', () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+// ─── Animate ────────────────────────────────────────────────────────
+let clock = new THREE.Clock();
+
+function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    // Radar pulse
+    const pulse = 0.7 + 0.3 * Math.sin(t * 2.5);
+    dish.material.emissiveIntensity = 0.2 + 0.3 * Math.sin(t * 2.5);
+    ring.material.emissiveIntensity = 0.3 + 0.5 * Math.sin(t * 2.5);
+    ring.rotation.z = t * 1.2;
+
+    // Target pulse
+    targetMesh.material.emissiveIntensity = 0.3 + 0.4 * Math.sin(t * 3);
+
+    controls.update();
+    renderer.render(scene, camera);
+}
+
+animate();
+
+console.log('🔥 Radar coverage envelope loaded. Data from zone_data_page_0008-0009.md');
+</script>
+</body>
+</html>

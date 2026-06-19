@@ -1,0 +1,354 @@
+{
+  "questions": [
+    {
+      "id": 1, "section": "umumy",
+      "question": "FK-2000 toplumynyň esasy wezipesi näme?",
+      "options": ["Howa hüjüminden goramak", "Deňiz söweşi", "Ýer hüjümi", "Aragatnaşyk üpjünçiligi"],
+      "answer": "A",
+      "explanation": "FK-2000 — howa hüjüminden goranmak üçin niýetlenen asmana atyjy raketa-top toplumydyr (AARTT)."
+    },
+    {
+      "id": 2, "section": "umumy",
+      "question": "FK-2000 toplumynda haýsy ýarag görnüşleri birleşdirilen?",
+      "options": ["Diňe raketa", "Raketa we top", "Diňe top", "Pulemýot we granatomýot"],
+      "answer": "B",
+      "explanation": "FK-2000 toplumynda hem zenitraketa, hem 30mm artilleriýa (top) ýaraglary birleşdirilendir."
+    },
+    {
+      "id": 3, "section": "umumy",
+      "question": "FK-2000 toplumynyň öndürilen ýurdy haýsy?",
+      "options": ["Russiýa Federasiýasy", "ABŞ", "Fransiýa", "Hytaý Halk Respublikasy"],
+      "answer": "D",
+      "explanation": "FK-2000 — Hytaý Halk Respublikasynyň önümi, CASIC tarapyndan öndürilýär."
+    },
+    {
+      "id": 4, "section": "umumy",
+      "question": "AARTT gysgaltmasy nämäni aňladýar?",
+      "options": ["Awtomatik artilleriýa toplumy", "Asmana atyjy raketa-top toplumy", "Awiasiýa tehnikasy", "Aragatnaşyk ulgamy"],
+      "answer": "B",
+      "explanation": "AARTT — Asmana Atyjy Raketa-Top Toplumy."
+    },
+    {
+      "id": 5, "section": "umumy",
+      "question": "FK-2000 toplumynyň ýaýbaňlandyrma-ýygnama wagty näçe minut?",
+      "options": ["15 minut", "10 minut", "5 minutdan köp däl", "30 minut"],
+      "answer": "C",
+      "explanation": "FK-2000 toplumynyň ýaýbaňlandyrma-ýygnama wagty 5 minutdan köp däldir."
+    },
+    {
+      "id": 6, "section": "umumy",
+      "question": "FK-2000 toplumynyň üznüksiz iş wagty näçe sagat?",
+      "options": ["8 sagat", "12 sagat", "16 sagat", "24 sagat"],
+      "answer": "D",
+      "explanation": "Toplumyň üznüksiz iş wagty 24 sagatdyr."
+    },
+    {
+      "id": 7, "section": "umumy",
+      "question": "Bir wagtda raketa bilen ýok edilýän nyşanlaryň sany näçe?",
+      "options": ["2", "4", "6", "8"],
+      "answer": "B",
+      "explanation": "FK-2000 toplumynda bir wagtda raketa bilen 4 sany nyşana ýok edilip bilner."
+    },
+    {
+      "id": 8, "section": "umumy",
+      "question": "Nyşany tutmak reaksiýasy näçe sekunt?",
+      "options": ["10 sekunt", "8 sekunt", "4 sekunt", "15 sekunt"],
+      "answer": "C",
+      "explanation": "FK-2000 toplumynyň nyşany tutmak reaksiýasy 4 sekuntdyr."
+    },
+    {
+      "id": 9, "section": "sowes",
+      "question": "Söweş maşynynyň esasy bölekleri haýsylar?",
+      "options": ["Şassi, diň, ýarag ulgamy, radar", "Diňe motor we tigirler", "Diňe radar enjamlary", "Aragatnaşyk enjamlary"],
+      "answer": "A",
+      "explanation": "Söweş maşyny şassiden, söweş diňinden, ýarag ulgamyndan we radar enjamlaryndan ybaratdyr."
+    },
+    {
+      "id": 10, "section": "sowes",
+      "question": "Söweş maşynynyň ekipažy näçe adamdan ybarat?",
+      "options": ["1 adam", "5 adam", "3 adam", "10 adam"],
+      "answer": "C",
+      "explanation": "Söweş maşynynyň ekipažy 3 adamdan (serkerde, operator, sürüji) ybaratdyr."
+    },
+    {
+      "id": 11, "section": "sowes",
+      "question": "Söweş maşynynyň diňi näçe gradus aýlanyp bilýär?",
+      "options": ["90 gradus", "180 gradus", "270 gradus", "360 gradus"],
+      "answer": "D",
+      "explanation": "Söweş diňi 360 gradus aýlanyp, islendik ugurda nyşana alyp bilýär."
+    },
+    {
+      "id": 12, "section": "sowes",
+      "question": "Söweş maşynynda näçe sany raketa ýerleşdirilýär?",
+      "options": ["4 sany", "8 sany", "12 sany", "16 sany"],
+      "answer": "C",
+      "explanation": "FK-2000 söweş maşynynda 12 sany raketa ýerleşdirilýär."
+    },
+    {
+      "id": 13, "section": "sowes",
+      "question": "Söweş maşynyndaky 30mm top okunyň mukdary näçe?",
+      "options": ["500 sany", "1000 sany", "1400 sany", "2000 sany"],
+      "answer": "C",
+      "explanation": "Söweş maşynynda 1400 sany 30mm top oky ýerleşdirilýär."
+    },
+    {
+      "id": 14, "section": "top",
+      "question": "FK-2000 toplumynda ulanylýan toplyň kalibri näçe?",
+      "options": ["12.7 mm", "23 mm", "30 mm", "57 mm"],
+      "answer": "C",
+      "explanation": "FK-2000 toplumynda 30mm kalibrli awtomatiki top ulanylýar."
+    },
+    {
+      "id": 15, "section": "top",
+      "question": "Artilleriýa ulgamynyň esasy wezipesi näme?",
+      "options": ["Deňiz gämilerini urmak", "Ýakyn aralyga howa nyşanalaryny ýok etmek", "Ýerasty bunkerleri ýykmak", "Kosmos obýektlerine at açmak"],
+      "answer": "B",
+      "explanation": "Top ulgamy ýakyn aralykdaky howa nyşanalaryny ýok etmek üçin ulanylýar."
+    },
+    {
+      "id": 16, "section": "top",
+      "question": "Top bilen ýok ediş uzaklygy näçe km?",
+      "options": ["0.5 km", "1.5 km", "3 km", "5 km"],
+      "answer": "B",
+      "explanation": "FK-2000 toplumynyň top bilen ýok ediş uzaklygy 1.5 km-dir."
+    },
+    {
+      "id": 17, "section": "top",
+      "question": "Toplyň atyş režimi nähili?",
+      "options": ["Diňe ýekeje at açyş", "Ýokary tizlikli awtomatiki at açyş", "Diňe el bilen dolandyrylýar", "Minutda 1 ok"],
+      "answer": "B",
+      "explanation": "30mm kalibrli top ýokary tizlikli awtomatiki at açyş režiminde işleýär."
+    },
+    {
+      "id": 18, "section": "top",
+      "question": "Top ulgamynyň ýok ediş beýikligi näçe km?",
+      "options": ["0.5 km", "1.5 km", "3 km", "5 km"],
+      "answer": "B",
+      "explanation": "Top ulgamynyň ýok ediş beýikligi 1.5 km-dir."
+    },
+    {
+      "id": 19, "section": "raketa",
+      "question": "Raketalar nämede saklanýar we uçurylýar?",
+      "options": ["Açyk platformada", "Ýerasty bunkerde", "Transport-uçuryş konteýnerinde (TPK)", "Aýratyn ulagda"],
+      "answer": "C",
+      "explanation": "Raketalar TPK-da (transport-pusko konteýner) saklanýar we şondan uçurylýar."
+    },
+    {
+      "id": 20, "section": "raketa",
+      "question": "Raketanyň nyşana ýetmek usuly nähili?",
+      "options": ["Diňe el bilen dolandyryş", "Radiolokasion we öz-özüni ugradyş", "GPS nawigasiýa", "Diňe lazer ugradyşy"],
+      "answer": "B",
+      "explanation": "Raketa radiolokasion we öz-özüni ugradyş ulgamlary arkaly nyşana ýetýär."
+    },
+    {
+      "id": 21, "section": "raketa",
+      "question": "Raketa bilen ýok ediş uzaklygy näçe km?",
+      "options": ["0.5-5 km", "1.2-25 km", "30-50 km", "50-100 km"],
+      "answer": "B",
+      "explanation": "FK-2000 toplumynyň raketa bilen ýok ediş uzaklygy 1.2-25 km aralygyndadyr."
+    },
+    {
+      "id": 22, "section": "raketa",
+      "question": "Raketa bilen ýok ediş ähtimallygy näçe göterim?",
+      "options": ["50%", "65%", "75%", "85%"],
+      "answer": "D",
+      "explanation": "FK-2000 toplumynyň raketa bilen ýok ediş ähtimallygy 0.85 (85%) derejede."
+    },
+    {
+      "id": 23, "section": "raketa",
+      "question": "Bir wagtda nyşana gönükdirilýän raketalaryň sany näçe?",
+      "options": ["2", "4", "8", "12"],
+      "answer": "C",
+      "explanation": "FK-2000 toplumynda bir wagtda 8 sany raketa nyşana gönükdirilip bilner."
+    },
+    {
+      "id": 24, "section": "rlsn",
+      "question": "РЛСН gysgaltmasy nämäni aňladýar?",
+      "options": ["Raketa uçuryş nokady", "Radiolokasion gözleg stansiýasy", "Radio aragatnaşyk ulgamy", "Radar logistika stansiýasy"],
+      "answer": "B",
+      "explanation": "РЛСН — Радиолокационная станция наведения (Radiolokasion gözleg stansiýasy)."
+    },
+    {
+      "id": 25, "section": "rlsn",
+      "question": "Gözleg radarynyň esasy wezipesi näme?",
+      "options": ["Aragatnaşyk üpjün etmek", "Ýer nyşanalaryny urmak", "Howa giňişligini gözegçilik etmek we nyşanalary anyklamak", "Nawigasiýa üpjün etmek"],
+      "answer": "C",
+      "explanation": "Gözleg radary howa giňişligini gözegçilik edip, nyşanalary anyklaýar we yzarlaýar."
+    },
+    {
+      "id": 26, "section": "rlsn",
+      "question": "РЛСН radary haýsy görnüşde işleýär?",
+      "options": ["Hemişe bir ugurda durup işleýär", "360 gradus aýlanyp howa giňişligini barlaýar", "Diňe el bilen dolandyrylýar", "Diňe gijelerine işleýär"],
+      "answer": "B",
+      "explanation": "РЛСН radary 360 gradus aýlanyp, hemme ugurdan howa giňişligini barlaýar."
+    },
+    {
+      "id": 27, "section": "rlsn",
+      "question": "Gözleg radary nyşanany tapandan soň näme edýär?",
+      "options": ["Öçýär", "Nyşana baradaky maglumaty söweş dolandyryş ulgamyna iberýär", "Raketa uçurýar", "Hiç zat etmeýär"],
+      "answer": "B",
+      "explanation": "Gözleg radary nyşanany tapandan soň, maglumaty söweş dolandyryş ulgamyna iberýär."
+    },
+    {
+      "id": 28, "section": "rlso",
+      "question": "РЛСО nämeden tapawutlanýar РЛСН-dan?",
+      "options": ["Diňe gözleg edýär", "Nyşany yzarlaýar we ýaraga ugradýar", "Aragatnaşyk üpjün edýär", "Howa ýagdaýyny ölçeýär"],
+      "answer": "B",
+      "explanation": "РЛСО (yzarlaýyş radary) tapylan nyşany takyk yzarlap, ýaraga ugratmak üçin niýetlenendir."
+    },
+    {
+      "id": 29, "section": "rlso",
+      "question": "Yzarlaýyş radary (РЛСО) nyşananyň haýsy maglumatlaryny kesgitleýär?",
+      "options": ["Diňe ugruny", "Uzaklygy, beýikligi, tizligi we ugruny", "Diňe reňkini", "Diňe tizligini"],
+      "answer": "B",
+      "explanation": "РЛСО nyşananyň uzaklygyny, beýikligini, tizligini we ugruny takyk kesgitleýär."
+    },
+    {
+      "id": 30, "section": "rlso",
+      "question": "РЛСО radary näçe sany nyşany bir wagtda yzarlap bilýär?",
+      "options": ["1", "2", "Birnäçe nyşany", "Çäksiz"],
+      "answer": "C",
+      "explanation": "РЛСО radary birnäçe nyşany bir wagtda yzarlap bilýär."
+    },
+    {
+      "id": 31, "section": "ld2",
+      "question": "LD-2 radar ulgamy nähili wezipäni ýerine ýetirýär?",
+      "options": ["Ýer nyşanalaryny anyklamak", "Suw asty gämileri tapmak", "Howa giňişligini uzak aralykdan gözlemek", "Kosmos giňişligini barlamak"],
+      "answer": "C",
+      "explanation": "LD-2 — uzak aralykly gözleg radary, howa giňişligindäki nyşanalary irki tapgyrda anyklaýar."
+    },
+    {
+      "id": 32, "section": "ld2",
+      "question": "LD-2 radary FK-2000 toplumynyň düzüminde nähili rol oýnaýar?",
+      "options": ["Söweş maşynynda oturdylan", "Aýratyn ulagda ýerleşýän, uzak aralyga gözleg edýän radar", "Aragatnaşyk enjamy", "Ätiýaçlyk radar"],
+      "answer": "B",
+      "explanation": "LD-2 radary aýratyn ulagda ýerleşýär we uzak aralykdan howa giňişligini barlaýar."
+    },
+    {
+      "id": 33, "section": "ld2",
+      "question": "LD-2 radarynyň artykmaçlygy näme?",
+      "options": ["Arzan bahasy", "Nyşanalary has irki tapgyrda — uzak aralykdan anyklap bilmegi", "Kiçi ölçegi", "Sessiz işlemegi"],
+      "answer": "B",
+      "explanation": "LD-2 radary nyşanalary uzak aralykdan anyklap, söweş maşynlaryna irki duýduryş berýär."
+    },
+    {
+      "id": 34, "section": "dolandyrys",
+      "question": "Söweş dolandyryş ulgamynyň wezipesi näme?",
+      "options": ["Diňe topy dolandyrmak", "Ähli bölümleriň utgaşykly işlemegini üpjün etmek", "Diňe sürüjä kömek etmek", "Diňe aragatnaşyk"],
+      "answer": "B",
+      "explanation": "Söweş dolandyryş ulgamy radar, ýarag we beýleki bölümleriň utgaşykly işlemegini dolandyrýar."
+    },
+    {
+      "id": 35, "section": "dolandyrys",
+      "question": "Söweş dolandyryş ulgamy haýsy enjamlary birleşdirýär?",
+      "options": ["Diňe radarlary", "Radar, ýarag, aragatnaşyk we nawigasiýa ulgamlaryny", "Diňe topy", "Diňe raketany"],
+      "answer": "B",
+      "explanation": "Söweş dolandyryş ulgamy ähli enjamlary — radar, ýarag, aragatnaşyk ulgamlaryny birleşdirip dolandyrýar."
+    },
+    {
+      "id": 36, "section": "dolandyrys",
+      "question": "Nyşana awtomatiki yzarlananda operator näme edýär?",
+      "options": ["Hiç zat etmeýär", "Uçuryş buýrugyny berýär we ulgamy gözegçilik edýär", "Maşyny sürýär", "Radary öçürýär"],
+      "answer": "B",
+      "explanation": "Awtomatiki yzarlamada operator ulgamy gözegçilik edýär we uçuryş buýrugyny berýär."
+    },
+    {
+      "id": 37, "section": "aragatnasyk",
+      "question": "Söweş maşynynda haýsy aragatnaşyk enjamlary bar?",
+      "options": ["Diňe telefon", "Radio stansiýasy we içerki aragatnaşyk (SPU)", "Diňe internet", "Poçta aragatnaşygy"],
+      "answer": "B",
+      "explanation": "Söweş maşynynda radio stansiýasy we içerki aragatnaşyk (SPU) enjamlary oturdylandyr."
+    },
+    {
+      "id": 38, "section": "aragatnasyk",
+      "question": "Içerki aragatnaşyk ulgamy (SPU) näme üçin gerek?",
+      "options": ["Daşarky ştab bilen habarlaşmak", "Ekipaž agzalarynyň öz aralarynda gürleşmegi", "Internet ulanmak", "Telewizor görmek"],
+      "answer": "B",
+      "explanation": "SPU — ekipaž agzalarynyň söweş maşynynyň içinde öz aralarynda aragatnaşyk etmegi üçin niýetlenen."
+    },
+    {
+      "id": 39, "section": "aragatnasyk",
+      "question": "Radio stansiýasy nähili aragatnaşyk üpjün edýär?",
+      "options": ["Diňe söweş maşynynyň içinde", "Ştab, beýleki söweş maşynlary we ýokarky serkerdeler bilen", "Diňe ýakyn aralyga", "Diňe ses ýazgy etmek"],
+      "answer": "B",
+      "explanation": "Radio stansiýasy ştab, beýleki söweş maşynlary we ýokarky serkerdeler bilen aragatnaşyk üpjün edýär."
+    },
+    {
+      "id": 40, "section": "elektrik",
+      "question": "Söweş maşynynyň elektrik üpjünçiligi nädip amala aşyrylýar?",
+      "options": ["Diňe gün panelleri", "Generator we akkumulýator batareýalary", "Daşarky elektrik tory", "Ýel generatory"],
+      "answer": "B",
+      "explanation": "Elektrik üpjünçiligi esasan dwigatel generatory we akkumulýator batareýalary arkaly amala aşyrylýar."
+    },
+    {
+      "id": 41, "section": "elektrik",
+      "question": "Elektrik üpjünçiligi kesilse näme bolýar?",
+      "options": ["Ähli ulgamlar durup galýar", "UPS ulgamy awtomatik işläp başlaýar", "Hiç zat bolmaýar", "Maşyn partlaýar"],
+      "answer": "B",
+      "explanation": "Esasy elektrik üpjünçiligi kesilende UPS (üznüksiz tok çeşmesi) awtomatik işläp, enjamlary goraýar."
+    },
+    {
+      "id": 42, "section": "elektrik",
+      "question": "Generator işlände haýsy enjamlary tok bilen üpjün edýär?",
+      "options": ["Diňe radary", "Ähli söweş we aragatnaşyk enjamlaryny", "Diňe yşyklandyryşy", "Diňe howa sowadyjyny"],
+      "answer": "B",
+      "explanation": "Generator ähli söweş enjamlaryny — radary, ýaragyň dolandyryşyny, aragatnaşygy tok bilen üpjün edýär."
+    },
+    {
+      "id": 43, "section": "oeo",
+      "question": "OEO ulgamy näme üçin niýetlenen?",
+      "options": ["Diňe surat almak", "Optiki we infragyzyl kanallar arkaly nyşanalary anyklamak", "Aragatnaşyk üpjün etmek", "Ýangyn söndürmek"],
+      "answer": "B",
+      "explanation": "OEO — optoelektron ulgamy, nyşanalary optiki we infragyzyl kanallar arkaly anyklaýar."
+    },
+    {
+      "id": 44, "section": "oeo",
+      "question": "OEO ulgamy haýsy şertlerde işläp bilýär?",
+      "options": ["Diňe gündiz", "Gije we gündiz, ýaramaz howa şertlerinde-de", "Diňe arassa howada", "Diňe tomusda"],
+      "answer": "B",
+      "explanation": "OEO ulgamy gije-gündiz, duman, ýagyş ýaly ýaramaz howa şertlerinde-de işläp bilýär."
+    },
+    {
+      "id": 45, "section": "oeo",
+      "question": "OEO ulgamynyň radar bilen bilelikde ulanylmagynyň artykmaçlygy näme?",
+      "options": ["Hiç hili artykmaçlygy ýok", "Radaryň tapan nyşanasyny optiki tassyklap, has takyk yzarlaýar", "Diňe gözellik üçin", "Tizligi artdyrýar"],
+      "answer": "B",
+      "explanation": "OEO radar bilen bilelikde ulanylanda, nyşanany optiki tassyklap takyklygy artdyrýar."
+    },
+    {
+      "id": 46, "section": "mpr",
+      "question": "MPR we PA näme üçin gerek?",
+      "options": ["Söweş alyp barmak", "Tehniki hyzmaty we abatlaýyş işlerini ýerine ýetirmek", "Uçar sürmek", "Aragatnaşyk gurmak"],
+      "answer": "B",
+      "explanation": "MPR (mobil abatlaýyş ussahanasy) we PA (abatlaýyş serişdeleri) tehniki hyzmaty üpjün edýär."
+    },
+    {
+      "id": 47, "section": "zyp",
+      "question": "ЗИП näme?",
+      "options": ["Ýörite ýarag görnüşi", "Aragatnaşyk ulgamy", "Ätiýaçlyk şaýlar, gurallar we esbaplar toplumy", "Söweş tertibi"],
+      "answer": "C",
+      "explanation": "ЗИП — ätiýaçlyk şaýlar, gurallar we esbaplar toplumy. Toplumyň işjeňligini üpjün etmek üçin möhüm."
+    },
+    {
+      "id": 48, "section": "tzm",
+      "question": "ТЗМ-iň wezipesi näme?",
+      "options": ["Söweş alyp barmak", "Aragatnaşyk gurmak", "Ekipažy daşamak", "Raketalar we oklary söweş maşynyna ýüklemek"],
+      "answer": "D",
+      "explanation": "ТЗМ — transport-ýükleýji maşyn, raketalar we artilleriýa oklary bilen söweş maşynyny ýüklemek üçin niýetlenendir."
+    },
+    {
+      "id": 49, "section": "ups",
+      "question": "UPS ulgamy näme üçin ulanylýar?",
+      "options": ["Ýarag dolandyryşy", "Aragatnaşyk", "Üznüksiz elektrik üpjünçiligi", "Nawigasiýa"],
+      "answer": "C",
+      "explanation": "UPS — üznüksiz tok çeşmesi, elektrik kesilende enjamlaryň işlemegini üpjün edýär."
+    },
+    {
+      "id": 50, "section": "shassi",
+      "question": "FK-2000 toplumynyň şassisi haýsy görnüşde?",
+      "options": ["Guşakly şassi", "Tigirli şassi (ýokary geçirijilikli)", "Demir ýol şassisi", "Uçar şassisi"],
+      "answer": "B",
+      "explanation": "FK-2000 toplumynyň söweş maşyny tigirli şasside (ýokary geçirijilikli) ýerleşdirilýär."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# ── Python ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+
+# ── Node ──────────────────────────────────────────
+node_modules/
+package-lock.json.bak
+
+# ── Build artefaktlary ────────────────────────────
+build/
+dist/
+Output/
+*.spec.bak
+
+# ── Editor / IDE ──────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Claude / agent konfigurasiýasy ────────────────
+.claude/
+
+# ── Vendor sub-projects (AGENTS.md: not imported) ─
+bluesky-master/
+boomslang-c2-sim-main/
+Missile-Command-main/
+
+# ── Agyr çig surat artefaktlary (docx-dan çykarylan, ~570MB) ──
+# extract_pipeline.py bilen gaýtadan döredilýär — repoda saklanmaýar
+*.x-wmf
+
+# ── Wagtlaýyn faýllar ─────────────────────────────
+*.tmp
+*.log
+log.txt
+extraction_log.txt
+*.bak
+
+# ── Sensitive (üns ber!) ──────────────────────────
+.env
+.env.local
+*.key
+secrets.json

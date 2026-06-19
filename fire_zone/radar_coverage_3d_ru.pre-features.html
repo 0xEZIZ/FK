@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FK-2000 · Зоны поражения ЗРПК — 2D / 3D</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            background: #070b14;
+            color: #c8d6f0;
+            overflow: hidden;
+            height: 100vh;
+        }
+        #canvas-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        /* ── Panel ── */
+        .panel {
+            position: fixed;
+            top: 16px; right: 16px;
+            width: 344px;
+            max-height: calc(100vh - 32px);
+            background: rgba(12, 18, 32, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #2a3f6d;
+            border-radius: 18px;
+            padding: 18px 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(60, 90, 150, 0.3);
+            z-index: 10;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #2a3f6d transparent;
+        }
+        .panel::-webkit-scrollbar { width: 4px; }
+        .panel::-webkit-scrollbar-thumb { background: #2a3f6d; border-radius: 4px; }
+
+        .panel h2 {
+            font-weight: 400;
+            font-size: 1.18rem;
+            letter-spacing: 0.5px;
+            color: #b6ceff;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #1f3460;
+            padding-bottom: 9px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .panel h2 small {
+            font-size: 0.68rem;
+            color: #7f9fcf;
+            background: #15203f;
+            padding: 2px 9px;
+            border-radius: 40px;
+            border: 1px solid #2f4a7a;
+        }
+        .section {
+            margin-bottom: 13px;
+            padding: 10px 12px;
+            background: rgba(10, 16, 30, 0.6);
+            border-radius: 12px;
+            border: 1px solid #1f2f54;
+        }
+        .section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6078a8;
+            margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        select {
+            width: 100%;
+            background: #11203f;
+            color: #d0e2ff;
+            border: 1px solid #2f4a7a;
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 0.86rem;
+            outline: none;
+            cursor: pointer;
+        }
+        select optgroup { background: #0b1426; color: #7f9fcf; }
+        select option { background: #11203f; color: #d0e2ff; }
+        .zone-meta {
+            font-size: 0.72rem; color: #7f96c0; margin-top: 7px; line-height: 1.5;
+        }
+        .zone-meta b { color: #9fc0ff; font-weight: 600; }
+
+        .row {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 7px;
+        }
+        .row label {
+            width: 96px;
+            font-size: 0.78rem;
+            color: #8da4d0;
+            flex-shrink: 0;
+        }
+        .row input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #1a2a4a;
+            border-radius: 4px;
+            outline: none;
+        }
+        .row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: #3f7cf0;
+            border: 2px solid #8ab0ff;
+            cursor: pointer;
+        }
+        .row .value {
+            min-width: 52px;
+            text-align: right;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #b6ceff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        canvas#cross2d {
+            width: 100%;
+            height: 300px;
+            background: #0a1020;
+            border-radius: 10px;
+            border: 1px solid #1f2f54;
+            display: block;
+        }
+
+        .target-status {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 9px 0; border-radius: 10px; margin-top: 6px;
+            font-size: 0.9rem; font-weight: 500; transition: all 0.3s;
+        }
+        .target-status.in {
+            color: #6fcf97; background: rgba(47, 180, 90, 0.12);
+            border: 1px solid rgba(47, 180, 90, 0.35);
+        }
+        .target-status.out {
+            color: #eb5757; background: rgba(235, 87, 87, 0.10);
+            border: 1px solid rgba(235, 87, 87, 0.30);
+        }
+        .target-status .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .target-status.in .dot { background: #6fcf97; box-shadow: 0 0 8px #6fcf97; }
+        .target-status.out .dot { background: #eb5757; box-shadow: 0 0 8px #eb5757; }
+
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; font-size: 0.76rem;
+        }
+        .info-item {
+            display: flex; justify-content: space-between; padding: 2px 4px;
+            border-bottom: 1px solid rgba(40, 60, 100, 0.3);
+        }
+        .info-label { color: #6078a8; }
+        .info-val { color: #b6ceff; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+        .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.7rem; color: #7f96c0; margin-top: 4px; }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-item .swatch { width: 16px; height: 4px; border-radius: 4px; }
+
+        .btn {
+            display: inline-block; padding: 4px 11px; border-radius: 30px;
+            border: 1px solid #2a3f6d; background: transparent; color: #90a8d8;
+            font-size: 0.72rem; cursor: pointer; transition: all 0.15s;
+        }
+        .btn:hover { border-color: #4f7fd0; color: #c0d8ff; }
+        .btn.active { background: #2a4a8a; border-color: #5a8aee; color: #fff; }
+        .hint { font-size: 0.68rem; color: #4f6a96; text-align: center; margin-top: 6px; }
+
+        /* ── Левая панель 2D ── */
+        .panel-2d {
+            position: fixed;
+            top: 16px; left: 16px;
+            width: 380px;
+            background: rgba(12, 18, 32, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #2a3f6d;
+            border-radius: 18px;
+            padding: 14px 16px 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(60, 90, 150, 0.3);
+            z-index: 10;
+        }
+        .panel2d-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; margin-bottom: 11px;
+            border-bottom: 1px solid #1f3460; padding-bottom: 9px;
+        }
+        .panel2d-title {
+            font-size: 0.86rem; font-weight: 500; color: #b6ceff;
+            letter-spacing: 0.3px; line-height: 1.3;
+        }
+        .view-switch {
+            display: flex; gap: 6px; flex-shrink: 0;
+            background: rgba(10, 16, 30, 0.6); border: 1px solid #1f2f54;
+            border-radius: 30px; padding: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .panel-2d { position: static; width: auto; margin: 0; }
+            .panel { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-height: 62vh;
+                     border-radius: 18px 18px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="canvas-container"></div>
+
+<!-- ── Левая панель: 2D сечение ── -->
+<div class="panel-2d" id="panel2d">
+    <div class="panel2d-head">
+        <span class="panel2d-title" id="cross-title">2D · сечение по высоте (H–X)</span>
+        <div class="view-switch">
+            <button class="btn active" id="view-side" title="Сечение по высоте">▦ Сбоку</button>
+            <button class="btn" id="view-top" title="Горизонтальное сечение">◎ Сверху</button>
+        </div>
+    </div>
+    <canvas id="cross2d" width="348" height="300"></canvas>
+    <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#39d98a;"></span> Зона поражения</span>
+        <span class="legend-item"><span class="swatch" style="background:#ff4466;"></span> Цель</span>
+    </div>
+</div>
+
+<div class="panel" id="panel">
+    <h2>🎯 Зоны поражения ЗРПК <small>2D · 3D</small></h2>
+
+    <!-- Zone selector -->
+    <div class="section">
+        <div class="section-title">Цель / зона поражения</div>
+        <select id="zone-select"></select>
+        <div class="zone-meta" id="zone-meta"></div>
+    </div>
+
+    <!-- Parameters (live) -->
+    <div class="section">
+        <div class="section-title">
+            <span>Параметры зоны</span>
+            <button class="btn" id="reset-params">↺ Сброс</button>
+        </div>
+        <div class="row">
+            <label>R<sub>JY</sub> ближн.</label>
+            <input type="range" id="sl-rnear" min="0" max="15" step="0.1" value="1.2">
+            <span class="value" id="v-rnear">1.2 km</span>
+        </div>
+        <div class="row">
+            <label>R<sub>YY</sub> дальн.</label>
+            <input type="range" id="sl-rfar" min="1" max="30" step="0.5" value="11">
+            <span class="value" id="v-rfar">11 km</span>
+        </div>
+        <div class="row">
+            <label>ε<sub>max</sub> угол</label>
+            <input type="range" id="sl-emax" min="10" max="90" step="1" value="65">
+            <span class="value" id="v-emax">65°</span>
+        </div>
+        <div class="row">
+            <label>H<sub>max</sub> высота</label>
+            <input type="range" id="sl-hmax" min="0.5" max="18" step="0.5" value="9">
+            <span class="value" id="v-hmax">9 km</span>
+        </div>
+    </div>
+
+    <!-- Target -->
+    <div class="section">
+        <div class="section-title">Параметры цели</div>
+        <div class="row">
+            <label>Дальность R</label>
+            <input type="range" id="sl-r" min="0" max="30" step="0.1" value="6">
+            <span class="value" id="v-r">6.0 km</span>
+        </div>
+        <div class="row">
+            <label>Азимут θ</label>
+            <input type="range" id="sl-az" min="-180" max="180" step="1" value="30">
+            <span class="value" id="v-az">30°</span>
+        </div>
+        <div class="row">
+            <label>Угол места φ</label>
+            <input type="range" id="sl-el" min="0" max="90" step="1" value="20">
+            <span class="value" id="v-el">20°</span>
+        </div>
+        <div class="target-status out" id="status">
+            <span class="dot"></span>
+            <span id="status-text">Цель вне зоны</span>
+        </div>
+    </div>
+
+    <!-- Info -->
+    <div class="section">
+        <div class="section-title">Детали</div>
+        <div class="info-grid">
+            <div class="info-item"><span class="info-label">Гор. дальн.</span><span class="info-val" id="info-hd">0.0 km</span></div>
+            <div class="info-item"><span class="info-label">Высота</span><span class="info-val" id="info-y">0.0 km</span></div>
+            <div class="info-item"><span class="info-label">Накл. дальн.</span><span class="info-val" id="info-sr">0.0 km</span></div>
+            <div class="info-item"><span class="info-label">Угол места</span><span class="info-val" id="info-el">0°</span></div>
+            <div class="info-item"><span class="info-label">Площадь сеч.</span><span class="info-val" id="info-area">— km²</span></div>
+            <div class="info-item"><span class="info-label">Потолок</span><span class="info-val" id="info-ceil">— km</span></div>
+        </div>
+        <div class="hint">🖱 Вращение · Колесо — масштаб</div>
+    </div>
+</div>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ════════════════════════════════════════════════════════════════════
+//  ДАННЫЕ ЗОН ПОРАЖЕНИЯ FK-2000 (из «Альбома параметров зоны поражения»)
+//  Модель: {R_near (R_JY), R_far (R_YY), eps_max (°), H_max} — км.
+//  Вертикальное сечение зоны = область { R_near ≤ R ≤ R_far,
+//      угол места ≤ eps_max, высота ≤ H_max }. 3D = тело вращения.
+// ════════════════════════════════════════════════════════════════════
+const ZONES = [
+    { group: 'Ракеты / авиасредства',
+      items: [
+        { id:'cruise',    name:'Крылатая ракета',            rcs:'0.1 м²', vm:'300 м/с', rNear:1.2, rFar:11, eMax:65, hMax:9 },
+        { id:'bomb',      name:'Авиабомба точн. наведения',  rcs:'0.1 м²', vm:'300 м/с', rNear:1.0, rFar:10, eMax:65, hMax:8 },
+        { id:'ag300',     name:'Ракета «Воздух-земля»',      rcs:'0.1 м²', vm:'300 м/с', rNear:1.0, rFar:10, eMax:65, hMax:8 },
+        { id:'ag600',     name:'Ракета «Воздух-земля»',      rcs:'0.1 м²', vm:'600 м/с', rNear:4.0, rFar:10, eMax:55, hMax:8 },
+      ]},
+    { group: 'Самолёты / вертолёты',
+      items: [
+        { id:'heli',      name:'Боевой вертолёт',            rcs:'5 м²',   vm:'110 м/с', rNear:3.0, rFar:22, eMax:65, hMax:12 },
+        { id:'plane300',  name:'Самолёт (неподв. крыло)',    rcs:'2 м²',   vm:'300 м/с', rNear:3.0, rFar:22, eMax:65, hMax:12 },
+        { id:'plane600',  name:'Самолёт (неподв. крыло)',    rcs:'2 м²',   vm:'600 м/с', rNear:4.0, rFar:15, eMax:55, hMax:8 },
+      ]},
+    { group: 'БПЛА (дроны)',
+      items: [
+        { id:'uavBig',    name:'Большой БПЛА',               rcs:'0.1 м²', vm:'100 м/с', rNear:1.5, rFar:12, eMax:65, hMax:10 },
+        { id:'uavSmall',  name:'Маленький БПЛА',             rcs:'0.01 м²',vm:'50 м/с',  rNear:1.0, rFar:5,  eMax:65, hMax:4 },
+      ]},
+    { group: 'Зона поражения пушкой',
+      items: [
+        { id:'gun1', name:'Пушка · Vm > 350 м/с',         rcs:'—', vm:'>350 м/с',    rNear:0.2, rFar:2.0, eMax:82, hMax:2.0 },
+        { id:'gun2', name:'Пушка · 100 < Vm ≤ 350 м/с',   rcs:'—', vm:'100–350 м/с', rNear:0.2, rFar:1.5, eMax:82, hMax:1.5 },
+        { id:'gun3', name:'Пушка · 50 < Vm ≤ 100 м/с',    rcs:'—', vm:'50–100 м/с',  rNear:0.2, rFar:1.3, eMax:82, hMax:1.3 },
+        { id:'gun4', name:'Пушка · 10 < Vm ≤ 50 м/с',     rcs:'—', vm:'10–50 м/с',   rNear:0.2, rFar:1.1, eMax:82, hMax:1.1 },
+        { id:'gun5', name:'Пушка · Vm ≤ 10 м/с (назем.)', rcs:'—', vm:'≤10 м/с',     rNear:0.2, rFar:1.6, eMax:82, hMax:1.6 },
+      ]},
+];
+const ALL = ZONES.flatMap(g => g.items);
+const DEFAULTS = Object.fromEntries(ALL.map(z => [z.id, {rNear:z.rNear, rFar:z.rFar, eMax:z.eMax, hMax:z.hMax}]));
+
+// Тип цели → форма значка (3D-модель + 2D-иконка)
+const TARGET_TYPE = {
+    cruise:'missile', bomb:'bomb', ag300:'missile', ag600:'missile',
+    heli:'heli', plane300:'plane', plane600:'plane',
+    uavBig:'drone', uavSmall:'drone',
+    gun1:'missile', gun2:'missile', gun3:'plane', gun4:'drone', gun5:'ground',
+};
+const typeOf = id => TARGET_TYPE[id] || 'missile';
+
+// Текущее состояние (живые параметры — их меняют слайдеры)
+let cur = { id:'cruise', rNear:1.2, rFar:11, eMax:65, hMax:9 };
+let view2d = 'side';   // 'side' | 'top'
+
+const deg = d => d * Math.PI / 180;
+
+// Профиль зоны: для высоты h → [внутр. радиус rI, внешн. радиус rO]
+function radiiAtHeight(h, p) {
+    const eMaxR = deg(p.eMax);
+    const Htop = Math.min(p.hMax, p.rFar * Math.sin(eMaxR));
+    if (h < 0 || h > Htop + 1e-6) return null;
+    const rO = Math.sqrt(Math.max(p.rFar*p.rFar - h*h, 0));
+    const innerArc = Math.sqrt(Math.max(p.rNear*p.rNear - h*h, 0));
+    const innerAngle = h / Math.tan(eMaxR);
+    let rI = Math.max(innerArc, innerAngle);
+    if (rI > rO) rI = rO;
+    return { rI, rO, Htop };
+}
+function zoneTop(p) {
+    return Math.min(p.hMax, p.rFar * Math.sin(deg(p.eMax)));
+}
+// Точка внутри зоны? (slant R, угол места el в градусах)
+function isInside(R, elDeg, p) {
+    const h = R * Math.sin(deg(elDeg));
+    return (R >= p.rNear && R <= p.rFar && elDeg <= p.eMax + 1e-6 && h <= p.hMax + 1e-6);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  3D СЦЕНА
+// ════════════════════════════════════════════════════════════════════
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x070b14);
+
+const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 600);
+camera.position.set(26, 20, 32);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 3, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3;
+controls.maxDistance = 160;
+controls.update();
+
+scene.add(new THREE.AmbientLight(0x334466, 0.7));
+const dir = new THREE.DirectionalLight(0xffeedd, 1.4); dir.position.set(14, 30, 14); scene.add(dir);
+const dir2 = new THREE.DirectionalLight(0x4488ff, 0.5); dir2.position.set(-10, 6, -12); scene.add(dir2);
+
+const grid = new THREE.GridHelper(50, 25, 0x2a4a7a, 0x16243f);
+grid.position.y = -0.01; scene.add(grid);
+
+// ── FK-2000 (упрощённая 3D-модель ЗРПК на колёсном шасси) ──
+const radarGroup = new THREE.Group(); scene.add(radarGroup);
+
+const matBody  = new THREE.MeshStandardMaterial({ color: 0x4d5b44, metalness: 0.35, roughness: 0.65 }); // защитный зелёный
+const matDark  = new THREE.MeshStandardMaterial({ color: 0x3a4636, metalness: 0.4,  roughness: 0.6 });
+const matMetal = new THREE.MeshStandardMaterial({ color: 0x7b8794, metalness: 0.75, roughness: 0.35 });
+const matTire  = new THREE.MeshStandardMaterial({ color: 0x14181f, metalness: 0.1,  roughness: 0.9 });
+
+// Шасси
+const chassis = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.6, 1.6), matBody);
+chassis.position.y = 0.75; radarGroup.add(chassis);
+const skirt = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.3, 1.4), matDark);
+skirt.position.y = 0.5; radarGroup.add(skirt);
+// Кабина спереди
+const cab = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, 1.5), matBody);
+cab.position.set(1.45, 1.15, 0); radarGroup.add(cab);
+const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.4, 1.3),
+    new THREE.MeshStandardMaterial({ color: 0x1a3050, metalness: 0.4, roughness: 0.2, emissive: 0x0a1830, emissiveIntensity: 0.3 }));
+windshield.position.set(1.94, 1.2, 0); radarGroup.add(windshield);
+// Колёса (6×6)
+const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.32, 20);
+[-1.15, 0.05, 1.25].forEach(x => [-0.82, 0.82].forEach(z => {
+    const w = new THREE.Mesh(wheelGeo, matTire);
+    w.rotation.x = Math.PI / 2; w.position.set(x, 0.36, z); radarGroup.add(w);
+}));
+
+// ── Башня (вращается за радаром/целью) ──
+const turret = new THREE.Group(); turret.position.set(-0.5, 1.35, 0); radarGroup.add(turret);
+turret.add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.6, 1.4), matDark));
+// Пушка (спаренные стволы, приподняты)
+const gunMount = new THREE.Group(); gunMount.position.set(0.5, 0.15, 0); turret.add(gunMount);
+gunMount.rotation.z = deg(38);
+[-0.12, 0.12].forEach(z => {
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.5, 12), matMetal);
+    barrel.position.set(0.55, 0, z); barrel.rotation.z = -Math.PI / 2; gunMount.add(barrel);
+});
+// Ракетные пусковые контейнеры по бокам башни
+[-0.85, 0.85].forEach(z => {
+    const pod = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.5, 0.32), matMetal);
+    pod.position.set(-0.1, 0.2, z); pod.rotation.z = deg(20); turret.add(pod);
+});
+// Радарная антенна на мачте (вращается)
+const radarSpin = new THREE.Group(); radarSpin.position.set(-0.5, 0.7, 0); turret.add(radarSpin);
+const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.5, 10), matMetal);
+mast.position.y = -0.05; radarSpin.add(mast);
+const dish = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.55, 0.85),
+    new THREE.MeshStandardMaterial({ color: 0x8ab0ff, metalness: 0.6, roughness: 0.2, emissive: 0x1a3a6a, emissiveIntensity: 0.3 }));
+dish.position.y = 0.3; radarSpin.add(dish);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.025, 8, 20),
+    new THREE.MeshStandardMaterial({ color: 0x6a9aee, emissive: 0x2a5aaa, emissiveIntensity: 0.5 }));
+ring.position.set(0.05, 0.3, 0); ring.rotation.y = Math.PI / 2; radarSpin.add(ring);
+
+// Масштаб установки: 1 ед. = 1 км, реальная ЗРПК ≈ 8 м → делаем компактный
+// маркер в центре, заметно меньше даже самой малой зоны (пушка, R≈1–2 км).
+radarGroup.scale.setScalar(0.22);
+
+// ── Зона (тело вращения) ──
+let zoneGroup = new THREE.Group(); scene.add(zoneGroup);
+
+function disposeGroup(g) {
+    while (g.children.length) {
+        const c = g.children[0];
+        if (c.geometry) c.geometry.dispose();
+        if (c.material) c.material.dispose();
+        g.remove(c);
+    }
+}
+
+function buildZone3D(p) {
+    disposeGroup(zoneGroup);
+    const Htop = zoneTop(p);
+    if (Htop <= 0.01 || p.rFar <= p.rNear) return;
+
+    const N = 40;
+    const outer = [], inner = [];
+    for (let i = 0; i <= N; i++) {
+        const h = (i / N) * Htop;
+        const r = radiiAtHeight(h, p);
+        if (!r) continue;
+        outer.push(new THREE.Vector2(Math.max(r.rO, 0.001), h));
+        inner.push(new THREE.Vector2(Math.max(r.rI, 0.001), h));
+    }
+    if (outer.length < 2) return;
+
+    const fillMat = new THREE.MeshPhysicalMaterial({
+        color: 0x39d98a, transparent: true, opacity: 0.18, side: THREE.DoubleSide,
+        roughness: 0.35, metalness: 0.0, depthWrite: false, emissive: 0x0c5a34, emissiveIntensity: 0.25
+    });
+    const SEG = 72;
+    // Внешняя и внутренняя стенки (вращение профиля вокруг оси Y)
+    const outerGeo = new THREE.LatheGeometry(outer, SEG);
+    const innerGeo = new THREE.LatheGeometry(inner, SEG);
+    zoneGroup.add(new THREE.Mesh(outerGeo, fillMat));
+    zoneGroup.add(new THREE.Mesh(innerGeo, fillMat));
+
+    // Нижнее кольцо (на земле) и верхнее кольцо
+    const r0 = radiiAtHeight(0, p), rT = radiiAtHeight(Htop, p);
+    function annulus(rIn, rOut, y) {
+        if (rOut - rIn < 0.01) return;
+        const g = new THREE.RingGeometry(Math.max(rIn,0.001), rOut, SEG);
+        const m = new THREE.Mesh(g, fillMat);
+        m.rotation.x = -Math.PI / 2; m.position.y = y;
+        zoneGroup.add(m);
+    }
+    if (r0) annulus(r0.rI, r0.rO, 0);
+    if (rT && rT.rO - rT.rI > 0.05) annulus(rT.rI, rT.rO, Htop);
+
+    // Контурные кольца на нескольких высотах (для читаемости)
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x6fe6aa, transparent: true, opacity: 0.55 });
+    const inMat   = new THREE.LineBasicMaterial({ color: 0xffc24d, transparent: true, opacity: 0.45 });
+    function circle(rad, y, mat) {
+        if (rad < 0.02) return;
+        const pts = [];
+        for (let i = 0; i <= SEG; i++) {
+            const a = (i / SEG) * Math.PI * 2;
+            pts.push(new THREE.Vector3(rad * Math.cos(a), y, rad * Math.sin(a)));
+        }
+        zoneGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    }
+    for (let i = 0; i <= 6; i++) {
+        const h = (i / 6) * Htop;
+        const r = radiiAtHeight(h, p);
+        if (!r) continue;
+        circle(r.rO, h, lineMat);
+        circle(r.rI, h, inMat);
+    }
+    // Меридианные рёбра
+    for (let k = 0; k < 24; k++) {
+        const a = (k / 24) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+        const po = [], pi = [];
+        for (const v of outer) po.push(new THREE.Vector3(v.x*ca, v.y, v.x*sa));
+        for (const v of inner) pi.push(new THREE.Vector3(v.x*ca, v.y, v.x*sa));
+        zoneGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(po),
+            new THREE.LineBasicMaterial({ color: 0x39d98a, transparent: true, opacity: 0.12 })));
+        zoneGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pi),
+            new THREE.LineBasicMaterial({ color: 0xf0a030, transparent: true, opacity: 0.12 })));
+    }
+}
+
+// ── Цель (форма зависит от типа: ракета / дрон / самолёт / вертолёт / назем.) ──
+const targetGroup = new THREE.Group(); scene.add(targetGroup);
+targetGroup.add(new THREE.PointLight(0xff4466, 0.4, 6));
+const trailMat = new THREE.LineBasicMaterial({ color: 0xff4466, transparent: true, opacity: 0.3, depthWrite: false });
+const trailGeo = new THREE.BufferGeometry();
+trailGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+targetGroup.add(new THREE.Line(trailGeo, trailMat));
+
+// Модель цели крепится сюда; нос направлен вдоль −Z (для ориентации на радар)
+const targetModel = new THREE.Group(); targetGroup.add(targetModel);
+let targetMatList = [];   // материалы для подсветки «в зоне / вне зоны»
+let rotors = [];          // вращающиеся винты (вертолёт / дрон)
+let curTargetType = null;
+
+const matSkin = () => new THREE.MeshStandardMaterial({ color: 0xdde6f0, metalness: 0.4, roughness: 0.45 });
+const matAccent = () => new THREE.MeshStandardMaterial({ color: 0xff4466, emissive: 0xff2244, emissiveIntensity: 0.5, metalness: 0.3, roughness: 0.4 });
+
+function clearGroup(g) {
+    while (g.children.length) {
+        const c = g.children[0];
+        if (c.geometry) c.geometry.dispose();
+        if (c.material) c.material.dispose();
+        g.remove(c);
+    }
+}
+
+function buildTarget(type) {
+    clearGroup(targetModel);
+    targetMatList = []; rotors = [];
+    const skin = matSkin(), accent = matAccent();
+    targetMatList.push(accent);
+    const S = 0.6;   // общий масштаб: цель заметна, но не крупнее техники/зоны
+
+    if (type === 'missile' || type === 'bomb') {
+        const len = type === 'bomb' ? 0.7 : 1.1, rad = type === 'bomb' ? 0.16 : 0.11;
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len, 16), skin);
+        body.rotation.x = Math.PI / 2; targetModel.add(body);
+        const nose = new THREE.Mesh(new THREE.ConeGeometry(rad, 0.4, 16), accent);
+        nose.rotation.x = -Math.PI / 2; nose.position.z = -(len/2 + 0.2); targetModel.add(nose);
+        // хвостовое оперение (4 киля)
+        for (let i = 0; i < 4; i++) {
+            const fin = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.22, 0.26), accent);
+            fin.position.set(0, rad + 0.08, len/2 - 0.02);
+            const wrap = new THREE.Group(); wrap.add(fin); wrap.rotation.z = i * Math.PI / 2;
+            targetModel.add(wrap);
+        }
+    } else if (type === 'plane') {
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.08, 1.2, 14), skin);
+        body.rotation.x = Math.PI / 2; targetModel.add(body);
+        const nose = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.4, 14), skin);
+        nose.rotation.x = -Math.PI / 2; nose.position.z = -0.8; targetModel.add(nose);
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.04, 0.4), accent);
+        wing.position.z = 0.05; targetModel.add(wing);
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.04, 0.22), accent);
+        tail.position.z = 0.55; targetModel.add(tail);
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.3, 0.25), accent);
+        fin.position.set(0, 0.15, 0.55); targetModel.add(fin);
+    } else if (type === 'heli') {
+        const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.5, 6, 12), skin);
+        body.rotation.x = Math.PI / 2; targetModel.add(body);
+        const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.9, 10), skin);
+        boom.rotation.x = Math.PI / 2; boom.position.z = 0.6; targetModel.add(boom);
+        const mainRotor = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.03, 0.1), accent);
+        mainRotor.position.y = 0.3; targetModel.add(mainRotor); rotors.push({ m: mainRotor, axis: 'y', sp: 18 });
+        const tailRotor = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 0.03), accent);
+        tailRotor.position.set(0.06, 0, 1.0); targetModel.add(tailRotor); rotors.push({ m: tailRotor, axis: 'x', sp: 24 });
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.25, 8), accent);
+        mast.position.y = 0.18; targetModel.add(mast);
+    } else if (type === 'drone') {
+        const hub = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.3), skin);
+        targetModel.add(hub);
+        const arm = [[0.32,0.32],[0.32,-0.32],[-0.32,0.32],[-0.32,-0.32]];
+        for (const [ax, az] of arm) {
+            const arm2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.46), skin);
+            arm2.position.set(ax/2, 0, az/2); arm2.lookAt(0,0,0); targetModel.add(arm2);
+            const rotor = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.02, 0.05), accent);
+            rotor.position.set(ax, 0.07, az); targetModel.add(rotor);
+            rotors.push({ m: rotor, axis: 'y', sp: 26 });
+        }
+    } else { // ground — наземная техника
+        const hull = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.3, 0.5), skin);
+        hull.position.y = 0.18; targetModel.add(hull);
+        const turr = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.2, 0.35), accent);
+        turr.position.y = 0.42; targetModel.add(turr);
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 8), accent);
+        barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.42, -0.35); targetModel.add(barrel);
+        const tg = new THREE.CylinderGeometry(0.1, 0.1, 0.08, 12);
+        [[-0.32,0.28],[0.32,0.28],[-0.32,-0.28],[0.32,-0.28]].forEach(([x,z]) => {
+            const w = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: 0x14181f }));
+            w.rotation.z = Math.PI/2; w.position.set(x, 0.1, z); targetModel.add(w);
+        });
+    }
+    targetModel.scale.setScalar(S);
+    curTargetType = type;
+    applyTargetColor();
+}
+
+function applyTargetColor() {
+    const col = targetState.inside ? 0x6fcf97 : 0xff4466;
+    const em  = targetState.inside ? 0x2fa060 : 0xff2244;
+    for (const m of targetMatList) { m.color.setHex(col); m.emissive.setHex(em); }
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  2D СЕЧЕНИЕ (canvas)
+// ════════════════════════════════════════════════════════════════════
+const cv = document.getElementById('cross2d');
+const c2 = cv.getContext('2d');
+function fitCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = w * ratio; cv.height = h * ratio;
+    c2.setTransform(ratio, 0, 0, ratio, 0, 0);
+    return { w, h };
+}
+
+function drawCross(p) {
+    const { w, h } = fitCanvas();
+    c2.clearRect(0, 0, w, h);
+    const padL = 34, padB = 24, padT = 12, padR = 12;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+
+    if (view2d === 'side') {
+        // Оси: X (гор. дальность) → вправо, H (высота) → вверх
+        const xMax = Math.ceil((p.rFar + 1) / 2) * 2;
+        const yMax = Math.max(2, Math.ceil((zoneTop(p) + 1)));
+        const sx = plotW / xMax, sy = plotH / yMax;
+        const X = v => padL + v * sx;
+        const Y = v => padT + plotH - v * sy;
+        drawAxes(xMax, yMax, X, Y, padL, padT, plotH, 'X (км)', 'H (км)');
+
+        // Заливка области сечения
+        const Htop = zoneTop(p), Nh = 60;
+        c2.beginPath();
+        let started = false;
+        // внешняя граница снизу вверх
+        for (let i = 0; i <= Nh; i++) {
+            const hh = (i / Nh) * Htop; const r = radiiAtHeight(hh, p); if (!r) continue;
+            const px = X(r.rO), py = Y(hh);
+            if (!started) { c2.moveTo(px, py); started = true; } else c2.lineTo(px, py);
+        }
+        // внутренняя граница сверху вниз
+        for (let i = Nh; i >= 0; i--) {
+            const hh = (i / Nh) * Htop; const r = radiiAtHeight(hh, p); if (!r) continue;
+            c2.lineTo(X(r.rI), Y(hh));
+        }
+        c2.closePath();
+        c2.fillStyle = 'rgba(57, 217, 138, 0.35)';
+        c2.fill();
+        c2.strokeStyle = '#39d98a'; c2.lineWidth = 1.5; c2.stroke();
+
+        // Подписи параметров
+        c2.fillStyle = '#bfe9d2'; c2.font = '10px Segoe UI';
+        c2.fillText('R_YY=' + p.rFar, X(p.rFar * 0.62), Y(zoneTop(p) * 0.5));
+        c2.fillText('R_JY=' + p.rNear, X(p.rNear + 0.2), Y(0.3));
+        c2.fillText('ε=' + p.eMax + '°', X(0.2), Y(zoneTop(p) * 0.32));
+        // целевая точка
+        plotTargetSide(X, Y, p);
+    } else {
+        // Вид сверху: горизонтальное сечение на высоте цели (кольцо)
+        const r = radiiAtHeight(targetState.h, p);
+        const xMax = Math.ceil((p.rFar + 1) / 2) * 2;
+        const cx = padL + plotW / 2, cy = padT + plotH / 2;
+        const scale = Math.min(plotW, plotH) / 2 / xMax;
+        // сетка-круги
+        c2.strokeStyle = '#1c2c4e'; c2.lineWidth = 1; c2.fillStyle = '#52709c'; c2.font = '9px Segoe UI';
+        for (let rr = 5; rr <= xMax; rr += 5) {
+            c2.beginPath(); c2.arc(cx, cy, rr * scale, 0, Math.PI*2); c2.stroke();
+            c2.fillText(rr + '', cx + rr*scale - 8, cy - 2);
+        }
+        c2.fillText('H = ' + targetState.h.toFixed(1) + ' км', padL, padT + 4);
+        if (r && r.rO - r.rI > 0.01) {
+            c2.beginPath(); c2.arc(cx, cy, r.rO * scale, 0, Math.PI*2);
+            c2.arc(cx, cy, r.rI * scale, 0, Math.PI*2, true);
+            c2.fillStyle = 'rgba(57, 217, 138, 0.35)'; c2.fill('evenodd');
+            c2.strokeStyle = '#39d98a'; c2.lineWidth = 1.5;
+            c2.beginPath(); c2.arc(cx, cy, r.rO * scale, 0, Math.PI*2); c2.stroke();
+            if (r.rI > 0.02) { c2.beginPath(); c2.arc(cx, cy, r.rI * scale, 0, Math.PI*2); c2.stroke(); }
+        } else {
+            c2.fillStyle = '#5a6a8a'; c2.fillText('На этой высоте зоны нет', cx - 60, cy);
+        }
+        // радар (FK-2000) + цель (вид сверху)
+        c2.fillStyle = '#8ab0ff'; c2.beginPath(); c2.arc(cx, cy, 3, 0, Math.PI*2); c2.fill();
+        const tx = cx + targetState.x * scale, tz = cy + targetState.z * scale;
+        const col = targetState.inside ? '#6fcf97' : '#ff4466';
+        drawTargetIcon(tx, tz, curTargetType, col, Math.atan2(cy - tz, cx - tx));
+    }
+}
+
+function plotTargetSide(X, Y, p) {
+    const tx = X(targetState.hd), ty = Y(targetState.h);
+    const ox = X(0), oy = Y(0);
+    c2.strokeStyle = targetState.inside ? 'rgba(111,207,151,0.5)' : 'rgba(255,68,102,0.45)'; c2.lineWidth = 1;
+    c2.beginPath(); c2.moveTo(ox, oy); c2.lineTo(tx, ty); c2.stroke();
+    const col = targetState.inside ? '#6fcf97' : '#ff4466';
+    drawTargetIcon(tx, ty, curTargetType, col, Math.atan2(oy - ty, ox - tx));
+}
+
+// 2D-значок цели по типу (нос вдоль +X, ang — направление на радар)
+function drawTargetIcon(x, y, type, color, ang) {
+    c2.save();
+    c2.translate(x, y);
+    if (type === 'missile' || type === 'bomb' || type === 'plane') c2.rotate(ang);
+    c2.fillStyle = color; c2.strokeStyle = color;
+    c2.lineWidth = 1.4; c2.lineJoin = 'round'; c2.lineCap = 'round';
+    if (type === 'missile' || type === 'bomb') {
+        c2.beginPath();
+        c2.moveTo(7,0); c2.lineTo(1,-2.2); c2.lineTo(-5,-2.2);
+        c2.lineTo(-5,2.2); c2.lineTo(1,2.2); c2.closePath(); c2.fill();
+        c2.beginPath();
+        c2.moveTo(-4,-2.2); c2.lineTo(-7,-4.4); c2.lineTo(-4.5,-2.2);
+        c2.moveTo(-4,2.2); c2.lineTo(-7,4.4); c2.lineTo(-4.5,2.2); c2.fill();
+    } else if (type === 'plane') {
+        c2.beginPath();
+        c2.moveTo(7,0); c2.lineTo(-3,-1.5); c2.lineTo(-6,-1.5);
+        c2.lineTo(-6,1.5); c2.lineTo(-3,1.5); c2.closePath(); c2.fill();
+        c2.beginPath();
+        c2.moveTo(1,-7); c2.lineTo(2,0); c2.lineTo(1,7);
+        c2.lineTo(-1,1.6); c2.lineTo(-1,-1.6); c2.closePath(); c2.fill();
+        c2.beginPath();
+        c2.moveTo(-5,-3); c2.lineTo(-4,0); c2.lineTo(-5,3); c2.lineTo(-6.5,0); c2.closePath(); c2.fill();
+    } else if (type === 'heli') {
+        c2.beginPath(); c2.ellipse(0,0,3.6,2.3,0,0,Math.PI*2); c2.fill();
+        c2.lineWidth = 1.4; c2.beginPath(); c2.moveTo(3.4,0); c2.lineTo(8.5,0); c2.stroke();
+        c2.beginPath(); c2.arc(8.5,0,1.4,0,Math.PI*2); c2.fill();
+        c2.lineWidth = 1.6; c2.beginPath(); c2.moveTo(-8,-4); c2.lineTo(8,4); c2.stroke();
+    } else if (type === 'drone') {
+        c2.lineWidth = 1.3;
+        c2.beginPath(); c2.moveTo(-5,-5); c2.lineTo(5,5); c2.moveTo(5,-5); c2.lineTo(-5,5); c2.stroke();
+        for (const [dx,dy] of [[-5,-5],[5,-5],[5,5],[-5,5]]) { c2.beginPath(); c2.arc(dx,dy,2.1,0,Math.PI*2); c2.fill(); }
+        c2.fillRect(-1.6,-1.6,3.2,3.2);
+    } else { // ground
+        c2.fillRect(-5,-1.5,10,4);
+        c2.fillRect(-2.5,-4,5,2.5);
+        c2.beginPath(); c2.arc(-3,3,1.4,0,Math.PI*2); c2.arc(3,3,1.4,0,Math.PI*2); c2.fill();
+    }
+    c2.restore();
+}
+
+function drawAxes(xMax, yMax, X, Y, padL, padT, plotH, xLab, yLab) {
+    c2.strokeStyle = '#1c2c4e'; c2.lineWidth = 1;
+    c2.fillStyle = '#52709c'; c2.font = '9px Segoe UI';
+    const xStep = xMax > 16 ? 5 : 2, yStep = yMax > 10 ? 4 : (yMax > 5 ? 2 : 1);
+    for (let xv = 0; xv <= xMax; xv += xStep) {
+        c2.beginPath(); c2.moveTo(X(xv), Y(0)); c2.lineTo(X(xv), padT); c2.stroke();
+        c2.fillText(xv + '', X(xv) - 3, Y(0) + 12);
+    }
+    for (let yv = 0; yv <= yMax; yv += yStep) {
+        c2.beginPath(); c2.moveTo(X(0), Y(yv)); c2.lineTo(X(xMax), Y(yv)); c2.stroke();
+        c2.fillText(yv + '', X(0) - 16, Y(yv) + 3);
+    }
+    c2.fillStyle = '#7f9fcf';
+    c2.fillText(xLab, X(xMax) - 30, Y(0) + 20);
+    c2.save(); c2.translate(10, padT + 30); c2.rotate(-Math.PI/2); c2.fillText(yLab, 0, 0); c2.restore();
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  СОСТОЯНИЕ ЦЕЛИ + ПЕРЕСЧЁТ
+// ════════════════════════════════════════════════════════════════════
+let targetState = { x:0, y:0, z:0, h:0, hd:0, R:0, el:0, inside:false };
+
+function updateTarget() {
+    const R = parseFloat(gv('sl-r'));
+    const az = parseFloat(gv('sl-az'));
+    const el = parseFloat(gv('sl-el'));
+    const x = R * Math.cos(deg(el)) * Math.sin(deg(az));
+    const y = R * Math.sin(deg(el));
+    const z = R * Math.cos(deg(el)) * Math.cos(deg(az));
+    const hd = Math.sqrt(x*x + z*z);
+    const inside = isInside(R, el, cur);
+    targetState = { x, y, z, h:y, hd, R, el, inside };
+
+    targetGroup.position.set(x, y, z);
+    const pos = trailGeo.attributes.position;
+    pos.array.set([-x,-y,-z, 0,0,0]); pos.needsUpdate = true;
+    // нос ракеты/самолёта направлен на радар; дрон/вертолёт/назем. — ровно
+    if ((curTargetType === 'missile' || curTargetType === 'bomb' || curTargetType === 'plane') && (x || y || z)) {
+        targetModel.lookAt(0, 0, 0);
+        targetModel.rotateY(Math.PI);   // у Object3D lookAt направляет +Z, нос модели — по −Z
+    } else targetModel.rotation.set(0, 0, 0);
+    applyTargetColor();
+
+    const st = document.getElementById('status'), tx = document.getElementById('status-text');
+    st.className = 'target-status ' + (inside ? 'in' : 'out');
+    tx.textContent = inside ? '✓ Цель в зоне поражения' : '✗ Цель вне зоны';
+
+    document.getElementById('info-hd').textContent = hd.toFixed(2) + ' km';
+    document.getElementById('info-y').textContent = y.toFixed(2) + ' km';
+    document.getElementById('info-sr').textContent = R.toFixed(2) + ' km';
+    document.getElementById('info-el').textContent = el.toFixed(0) + '°';
+}
+
+function refreshAll() {
+    buildZone3D(cur);
+    document.getElementById('info-ceil').textContent = zoneTop(cur).toFixed(1) + ' km';
+    document.getElementById('info-area').textContent =
+        crossArea(cur).toFixed(1) + ' km²';
+    updateTarget();
+    drawCross(cur);
+}
+
+// Приближённая площадь вертикального сечения (трапеции)
+function crossArea(p) {
+    const Htop = zoneTop(p), N = 80; let a = 0;
+    for (let i = 0; i < N; i++) {
+        const h0 = (i/N)*Htop, h1 = ((i+1)/N)*Htop;
+        const r0 = radiiAtHeight(h0,p), r1 = radiiAtHeight(h1,p);
+        if (!r0 || !r1) continue;
+        const w0 = r0.rO - r0.rI, w1 = r1.rO - r1.rI;
+        a += (w0 + w1) / 2 * (h1 - h0);
+    }
+    return a;
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  UI
+// ════════════════════════════════════════════════════════════════════
+const gv = id => document.getElementById(id).value;
+
+function buildSelect() {
+    const sel = document.getElementById('zone-select');
+    for (const g of ZONES) {
+        const og = document.createElement('optgroup'); og.label = g.group;
+        for (const z of g.items) {
+            const o = document.createElement('option'); o.value = z.id; o.textContent = z.name + ' · ' + z.vm;
+            og.appendChild(o);
+        }
+        sel.appendChild(og);
+    }
+    sel.addEventListener('change', () => loadZone(sel.value));
+}
+
+function loadZone(id) {
+    const z = ALL.find(x => x.id === id); if (!z) return;
+    const d = DEFAULTS[id];
+    cur = { id, rNear:d.rNear, rFar:d.rFar, eMax:d.eMax, hMax:d.hMax };
+    buildTarget(typeOf(id));
+    setSlider('sl-rnear', d.rNear); setSlider('sl-rfar', d.rFar);
+    setSlider('sl-emax', d.eMax); setSlider('sl-hmax', d.hMax);
+    document.getElementById('zone-meta').innerHTML =
+        `<b>${z.name}</b> · RCS: <b>${z.rcs}</b> · Vm: <b>${z.vm}</b><br>` +
+        `R<sub>JY</sub>=${d.rNear} · R<sub>YY</sub>=${d.rFar} км · ε<sub>max</sub>=${d.eMax}° · H<sub>max</sub>=${d.hMax} км`;
+    refreshAll();
+}
+
+function setSlider(id, val) {
+    const sl = document.getElementById(id); sl.value = val;
+    document.getElementById(id.replace('sl-', 'v-')).textContent = fmt(id, val);
+}
+function fmt(id, v) {
+    v = parseFloat(v);
+    if (id === 'sl-emax' || id === 'sl-az' || id === 'sl-el') return v.toFixed(0) + '°';
+    return v.toFixed(1) + ' km';
+}
+
+function setupSliders() {
+    // Параметры зоны → меняют cur и перестраивают 2D+3D
+    const map = { 'sl-rnear':'rNear', 'sl-rfar':'rFar', 'sl-emax':'eMax', 'sl-hmax':'hMax' };
+    for (const id in map) {
+        const sl = document.getElementById(id);
+        sl.addEventListener('input', () => {
+            cur[map[id]] = parseFloat(sl.value);
+            document.getElementById(id.replace('sl-','v-')).textContent = fmt(id, sl.value);
+            if (cur.rNear > cur.rFar) { /* допускаем, зона схлопнется */ }
+            refreshAll();
+        });
+    }
+    // Параметры цели → только пересчёт положения
+    for (const id of ['sl-r', 'sl-az', 'sl-el']) {
+        const sl = document.getElementById(id);
+        sl.addEventListener('input', () => {
+            document.getElementById(id.replace('sl-','v-')).textContent = fmt(id, sl.value);
+            updateTarget(); drawCross(cur);
+        });
+    }
+    document.getElementById('reset-params').addEventListener('click', () => loadZone(cur.id));
+    document.getElementById('view-side').addEventListener('click', () => switchView('side'));
+    document.getElementById('view-top').addEventListener('click', () => switchView('top'));
+}
+
+function switchView(v) {
+    view2d = v;
+    document.getElementById('view-side').classList.toggle('active', v === 'side');
+    document.getElementById('view-top').classList.toggle('active', v === 'top');
+    document.getElementById('cross-title').textContent =
+        v === 'side' ? '2D · сечение по высоте (H–X)' : '2D · горизонтальное сечение (вид сверху)';
+    drawCross(cur);
+}
+
+// ── Init ──
+buildSelect();
+setupSliders();
+loadZone('cruise');
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth, h = container.clientHeight;
+    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+    drawCross(cur);
+});
+
+const clock = new THREE.Clock();
+(function animate() {
+    requestAnimationFrame(animate);
+    const dt = clock.getDelta(), t = clock.elapsedTime;
+    dish.material.emissiveIntensity = 0.2 + 0.3 * Math.sin(t * 2.5);
+    ring.material.emissiveIntensity = 0.3 + 0.5 * Math.sin(t * 2.5);
+    radarSpin.rotation.y = t * 1.2;                 // вращение РЛС-антенны FK-2000
+    for (const r of rotors) r.m.rotation[r.axis] += r.sp * dt;   // винты дрона/вертолёта
+    controls.update();
+    renderer.render(scene, camera);
+})();
+
+console.log('🎯 FK-2000: зоны поражения (14 целей) — 2D/3D параметрическая модель загружена.');
+</script>
+</body>
+</html>
