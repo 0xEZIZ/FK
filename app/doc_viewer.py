@@ -1042,82 +1042,80 @@ class DocViewer(tk.Frame):
     # ══════════════════════════════════════════════════════════
     #  GÖZLEG we HIGHLIGHT funksiýalary
     # ══════════════════════════════════════════════════════════
-    def find_and_highlight(self, query: str):
-        """Gözleg sözüni tapýar we highlight edýär.
+    @staticmethod
+    def _hl_variants(s: str) -> list[str]:
+        """Sözüň kiçi-harp we türkmençe→latyn wariantlaryny gaýtarýar."""
+        s = s.lower().strip()
+        repl = {'ş': 's', 'ç': 'c', 'ý': 'y', 'ž': 'z',
+                'ä': 'a', 'ö': 'o', 'ü': 'u', 'ň': 'n'}
+        lat = s
+        for a, b in repl.items():
+            lat = lat.replace(a, b)
+        return [s] if lat == s else [s, lat]
 
-        Türkmençe harp wariantlaryny hem goldaýar (ş→s, ç→c we ş.m.)
+    def find_and_highlight(self, query: str, anchor: str | None = None):
+        """Gözleg sözlerini tapýar, highlight edýär we tapylan ýere süýşýär.
+
+        query  — sorag (köp sözli bolsa, HER söz aýratyn gözlenýär — şonuň üçin
+                 takyk fraza tekstde bolmasa-da degişli sözler bellenýär).
+        anchor — netijäniň başlygy/teksti; berlse şol bölüme ilki süýşýär.
+        Türkmençe harp wariantlaryny (ş→s, ç→c …) hem goldaýar.
         """
         if not query or len(query) < 2:
             return
 
-        # Öňki highlight-lary aýyr
         self.clear_highlight()
 
-        # Query-ni kiçi harplara öwür
-        query_lower = query.lower().strip()
+        # Sorag sözlerine böl (>=2 harp), her biriniň wariantlary bilen
+        words = [w for w in re.split(r'\s+', query.lower().strip())
+                 if len(w) >= 2]
+        if not words:
+            words = [query.lower().strip()]
+        terms: list[str] = []
+        for w in words:
+            terms.extend(self._hl_variants(w))
+        terms = list(dict.fromkeys(terms))   # dublikatlary aýyr
 
-        # Türkmençe → Latin wariantyny döret
-        replacements = {
-            'ş': 's', 'ç': 'c', 'ý': 'y', 'ž': 'z',
-            'ä': 'a', 'ö': 'o', 'ü': 'u', 'ň': 'n'
-        }
-        query_latin = query_lower
-        for tk_char, lat_char in replacements.items():
-            query_latin = query_latin.replace(tk_char, lat_char)
-
-        # Iki warianty hem gözle
-        query_variants = [query_lower]
-        if query_latin != query_lower:
-            query_variants.append(query_latin)
-
-        # MÖHÜM: Diňe tag goşmak üçin NORMAL edýäris, soňra hökman DISABLED edýäris
         self.text.config(state=tk.NORMAL)
-
-        first_match_pos = None
         match_count = 0
-
         try:
-            # Her wariant boýunça gözle
-            for q_variant in query_variants:
-                # Tekstiň başyndan gözle
+            for term in terms:
                 start_pos = "1.0"
                 while True:
-                    # nocase=1 → case-insensitive gözleg
-                    pos = self.text.search(q_variant, start_pos, stopindex=tk.END, nocase=1)
+                    pos = self.text.search(term, start_pos, stopindex=tk.END, nocase=1)
                     if not pos:
                         break
-
-                    # Tapylan ýeriň soňuny hasapla
-                    end_pos = f"{pos}+{len(q_variant)}c"
-
-                    # Highlight goş
+                    end_pos = f"{pos}+{len(term)}c"
                     self.text.tag_add("search_highlight", pos, end_pos)
                     match_count += 1
-
-                    # Ilkinji tapylan ýeri ýatda sakla
-                    if first_match_pos is None:
-                        first_match_pos = pos
-
-                    # Indiki gözleg üçin pozisiýany täzele
                     start_pos = end_pos
         finally:
-            # MÖHÜM: Hemişe DISABLED-a gaýtarmak — tekst editable bolmaz
             self.text.config(state=tk.DISABLED)
 
-        # Ilkinji tapylan ýere geç
-        if first_match_pos:
-            self.text.see(first_match_pos)
-            # Biraz ýokardan görkez (has gowy görünýär)
+        # Süýşme nokady: ilki anchor (başlyk), bolmasa birinji bellenen söz
+        target = None
+        if anchor and len(anchor.strip()) >= 2:
+            for av in self._hl_variants(anchor.strip()[:60]):
+                p = self.text.search(av, "1.0", stopindex=tk.END, nocase=1)
+                if p:
+                    target = p
+                    break
+        if target is None:
+            ranges = self.text.tag_ranges("search_highlight")
+            if ranges:
+                target = str(ranges[0])
+
+        if target:
             try:
-                line_num = int(first_match_pos.split('.')[0])
-                if line_num > 3:
-                    self.text.see(f"{line_num - 3}.0")
-            except:
+                line_num = int(target.split('.')[0])
+                self.text.see(f"{max(1, line_num - 2)}.0")
+            except Exception:
                 pass
+            self.text.see(target)
 
         try:
-            print(f"[DEBUG] Highlight: '{query}' → {match_count} tapyldy")
-        except:
+            print(f"[DEBUG] Highlight: '{query}' → {match_count} tapyldy (anchor={bool(anchor)})")
+        except Exception:
             pass
 
     def clear_highlight(self):

@@ -76,7 +76,12 @@ class MainWindow:
         # Surat keşi — logo diňe bir gezek ýüklenýär
         self._logo_cache = {}
 
+        # Navigasiýa taryhy (← Yza düwmesi üçin)
+        self._history = []            # öňki görnüşleri täzeden çyzýan funksiýalar
+        self._current_render = None   # häzirki görnüşi täzeden çyzýan funksiýa
+
         self._build_ui()
+        self._current_render = lambda: self._render_section("home")
         self._show_home()
 
     # ── Search index-i background-da gurmak ───────────────
@@ -132,6 +137,19 @@ class MainWindow:
 
         self.doc_viewer = DocViewer(self.content_frame, str(self.docs_dir))
 
+        # ── ← Yza düwmesi (mazmunyň üstünde üzlüşip durýar, taryh bolanda) ──
+        # main-iň çagasy — _clear_content ony ýok etmeýär.
+        self.back_btn = tk.Label(
+            main, text="← Yza", font=FONTS["button"],
+            fg=COLORS["accent"], bg=COLORS["bg_card"],
+            cursor="hand2", padx=14, pady=5,
+        )
+        self.back_btn.bind("<Button-1>", lambda e: self._go_back())
+        self.back_btn.bind("<Enter>", lambda e: self.back_btn.config(
+            bg=COLORS["bg_hover"], fg=COLORS["success"]))
+        self.back_btn.bind("<Leave>", lambda e: self.back_btn.config(
+            bg=COLORS["bg_card"], fg=COLORS["accent"]))
+
     # ── Mazmuny arassalamak ───────────────────────────────
     def _clear_content(self):
         """Mazmuny arassalaýar — widgetleri ýok edýär (memory leak öňüni alýar)."""
@@ -143,6 +161,44 @@ class MainWindow:
 
     # ── Navigasiýa ────────────────────────────────────────
     def _on_navigate(self, section_id):
+        """Sidebar-dan navigasiýa — taryha ýazýar, soňra çyzýar."""
+        self._push_current()
+        self._current_render = lambda: self._render_section(section_id)
+        self._render_section(section_id)
+        self._update_back_btn()
+
+    # ── Navigasiýa taryhy (← Yza) ─────────────────────────
+    def _push_current(self):
+        """Häzirki görnüşi taryha goşýar (täze görnüşe geçmezden öň)."""
+        if self._current_render is not None:
+            self._history.append(self._current_render)
+            if len(self._history) > 50:
+                self._history.pop(0)
+
+    def _go_back(self):
+        """Öňki görnüşe dolanýar."""
+        if not self._history:
+            return
+        fn = self._history.pop()
+        self._current_render = fn
+        try:
+            fn()
+        except Exception as e:
+            print("Yza dolanyşda ýalňyş:", e)
+        self._update_back_btn()
+
+    def _update_back_btn(self):
+        """Taryh boş däl bolsa ← Yza düwmesini görkezýär."""
+        if not hasattr(self, "back_btn"):
+            return
+        if self._history:
+            self.back_btn.config(text="← Yza" if self.lang == "tm" else "← Назад")
+            self.back_btn.place(x=SIZES["sidebar_width"] + 14, y=10)
+            self.back_btn.lift()
+        else:
+            self.back_btn.place_forget()
+
+    def _render_section(self, section_id):
         # Navigasiýa bolanda highlight-y aýyr (gözlegden däl, menu-dan geçende)
         if hasattr(self, 'doc_viewer'):
             self.doc_viewer.clear_highlight()
@@ -188,7 +244,9 @@ class MainWindow:
         # DocViewer-iň docs_dir üýtgände file_cache awtomatik arassalanýar (property)
         self.doc_viewer.docs_dir = self.docs_dir
 
-        self._on_navigate(self.sidebar._current_id)
+        # Dil çalşanda häzirki görnüşi gaýtadan çyz (taryha goşmazdan)
+        self._render_section(self.sidebar._current_id)
+        self._update_back_btn()
 
     def _on_search(self, query):
         if not query or len(query) < 2:
@@ -198,8 +256,11 @@ class MainWindow:
             print(f"[DEBUG] Indeks ululygy: {self.search_engine.total_entries}")
         except:
             pass
+        self._push_current()
+        self._current_render = lambda q=query: (self._clear_content(), self._show_search_results(q))
         self._clear_content()
         self._show_search_results(query)
+        self._update_back_btn()
 
     # ── Kömekçi: MouseWheel ähli child-lara ýaýradýar ────
     def _bind_mousewheel_recursive(self, widget, canvas):
@@ -515,11 +576,13 @@ class MainWindow:
             query_for_highlight = query
             result_lang = r.get("lang", qlang)
 
-            def make_click_handler(section, q, lg):
-                """Closure — her kart üçin aýratyn handler döredýär."""
-                return lambda e: self._jump_to_doc(section, q, lg)
+            result_heading = r.get("heading", "")
 
-            click_handler = make_click_handler(sid, query_for_highlight, result_lang)
+            def make_click_handler(section, q, lg, hd):
+                """Closure — her kart üçin aýratyn handler döredýär."""
+                return lambda e: self._jump_to_doc(section, q, lg, hd)
+
+            click_handler = make_click_handler(sid, query_for_highlight, result_lang, result_heading)
 
             # Karta we onuň ähli child-laryna click handler goş
             card.bind("<Button-1>", click_handler)
@@ -543,11 +606,19 @@ class MainWindow:
                 child.bind("<MouseWheel>",
                            lambda e: canvas.yview_scroll(int(-1 * (e.delta / 120)), "units"))
 
-    def _jump_to_doc(self, section_id, query=None, lang=None):
-        """Gözleg netijelerinden dokumente geçýär we sözi highlight edýär.
+    def _jump_to_doc(self, section_id, query=None, lang=None, heading=None):
+        """Gözleg netijesinden dokumente geçýär — taryha ýazyp (← Yza işlär)."""
+        self._push_current()
+        self._current_render = lambda: self._render_doc_jump(section_id, query, lang, heading)
+        self._render_doc_jump(section_id, query, lang, heading)
+        self._update_back_btn()
+
+    def _render_doc_jump(self, section_id, query=None, lang=None, heading=None):
+        """Dokumenti ýükläp, sorag sözlerini highlight edýär we şol ýere süýşýär.
 
         lang — netijäniň dili (sorag rusça bolsa 'ru'). UI dilinden tapawutly
         bolsa, dokument şol dilden ýüklenýär (krossdil böküş).
+        heading — netijäniň başlygy (anchor) — şol bölüme süýşmek üçin.
         """
         # Gözleg meýdançasynyň focus-yny aýyr
         if hasattr(self, 'sidebar'):
@@ -567,7 +638,7 @@ class MainWindow:
             else:
                 self.doc_viewer.load_text(f"# {real_id}\n\n{t('no_content', self.lang)}")
             if query:
-                self.root.after(150, lambda: self.doc_viewer.find_and_highlight(query))
+                self.root.after(150, lambda: self.doc_viewer.find_and_highlight(query, heading))
 
         for item in NAV_SECTIONS:
             if item.get("id") == section_id or DOC_FILES.get(item.get("id")) == section_id:
