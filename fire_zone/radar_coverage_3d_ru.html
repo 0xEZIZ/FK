@@ -260,11 +260,60 @@
             .panel { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-height: 62vh;
                      border-radius: 18px 18px 0 0; }
         }
+        /* ── Premium ýokarky başlyk (wordmark) ── */
+        .app-title {
+            position: fixed; top: 16px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 9; text-align: center;
+            pointer-events: none; user-select: none;
+        }
+        .app-title .wordmark {
+            font-size: 1.95rem; font-weight: 700;
+            letter-spacing: 0.44em; padding-left: 0.44em;
+            color: #e2ecff; line-height: 1;
+            text-shadow: 0 0 22px rgba(86,140,235,0.45), 0 2px 7px rgba(0,0,0,0.65);
+        }
+        .app-title .wordmark b { color: #6fa0ff; font-weight: 700; }
+        .app-title .rule {
+            width: 230px; height: 1px; margin: 8px auto 6px;
+            background: linear-gradient(90deg, transparent, #3f63b8 16%, #7fa8ff 50%, #3f63b8 84%, transparent);
+            opacity: 0.9;
+        }
+        .app-title .subtitle {
+            font-size: 0.73rem; font-weight: 500;
+            letter-spacing: 0.27em; padding-left: 0.27em;
+            text-transform: uppercase; color: #93acdb;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+        /* ── At-familiýa (aşakda-çepde, nepis) ── */
+        .credit {
+            position: fixed; left: 18px; bottom: 14px; z-index: 9;
+            font-size: 0.72rem; letter-spacing: 0.05em; color: #6f86b3;
+            pointer-events: none; user-select: none;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.75);
+        }
+        .credit b { color: #b6ceff; font-weight: 600; letter-spacing: 0.03em; }
+        @media (max-width: 920px) {
+            .app-title .wordmark { font-size: 1.4rem; letter-spacing: 0.3em; padding-left: 0.3em; }
+            .app-title .rule { width: 160px; }
+            .app-title .subtitle { font-size: 0.62rem; letter-spacing: 0.18em; padding-left: 0.18em; }
+            .credit { display: none; }
+        }
     </style>
 </head>
 <body>
 
 <div id="canvas-container"></div>
+
+<!-- ── Premium ýokarky başlyk ── -->
+<div class="app-title">
+    <div class="wordmark">FK<b>-</b>2000</div>
+    <div class="rule"></div>
+    <div class="subtitle">Зона поражения ЗРПК&nbsp;&nbsp;·&nbsp;&nbsp;2D / 3D</div>
+</div>
+
+<!-- ── At-familiýa ── -->
+<div class="credit">Разработчик:&nbsp; <b>Эзиз Ысмаилов</b></div>
 
 <!-- ── Левая панель: 2D сечение ── -->
 <div class="panel-2d" id="panel2d">
@@ -283,7 +332,7 @@
 </div>
 
 <div class="panel" id="panel">
-    <h2><span data-i18n="title">🎯 Зоны поражения ЗРПК</span>
+    <h2><span data-i18n="title">Зоны поражения ЗРПК</span>
         <span class="lang-switch">
             <button class="btn lang active" data-lang="ru">RU</button>
             <button class="btn lang" data-lang="tm">TM</button>
@@ -56611,7 +56660,7 @@ const ZONE_NAMES = {
 };
 const I18N = {
     doc_title:   { ru:'FK-2000 · Зоны поражения ЗРПК — 2D / 3D', tm:'FK-2000 · ZRPK zarba zonalary — 2D / 3D', en:'FK-2000 · Air-defense engagement zones — 2D / 3D' },
-    title:       { ru:'🎯 Зоны поражения ЗРПК', tm:'🎯 ZRPK zarba zonalary', en:'🎯 Engagement zones' },
+    title:       { ru:'Зоны поражения ЗРПК', tm:'ZRPK zarba zonalary', en:'Engagement zones' },
     sec_target:  { ru:'Цель / зона поражения', tm:'Nyşan / zarba zonasy', en:'Target / engagement zone' },
     sec_zonep:   { ru:'Параметры зоны', tm:'Zonanyň parametrleri', en:'Zone parameters' },
     reset:       { ru:'↺ Сброс', tm:'↺ Dikeltmek', en:'↺ Reset' },
