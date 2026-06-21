@@ -168,7 +168,6 @@ DOC_FILES = {
 RADAR_FILES = {
     "radar_search":   "deepseek_html_20260415_0ce9a6_ru.html",
     "radar_classify": "deepseek_html_20260416_1887fb_ru.html",
-    "radar_phased":   "deepseek_html_20260416_e7581e_ru.html",
 }
 
 # ── Özbaşdak HTML programmalar (section_id → çeşme ýoly, base_dir-den) ──
@@ -177,6 +176,7 @@ RADAR_FILES = {
 HTML_APPS = {
     "fire_zone":       "fire_zone/radar_coverage_3d_ru.html",
     "dolandyrysh_sim": "dolandyrysh_simulator.html",
+    "radar_phased":    "FARR/data/FAR.html",
 }
 
 def apply_window_theme(root):

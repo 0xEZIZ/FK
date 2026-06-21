@@ -35,8 +35,8 @@
     background:var(--btn); border:1px solid var(--b); color:var(--hdr);
     padding:3px 8px; font-size:11px; cursor:pointer; white-space:nowrap;
   }
-  .menu-btn:hover{background:var(--btn-hi)}
-  .menu-btn.red{background:#3A1818; border-color:#702020}
+  .menu-btn:hover{background:#3A1818; border-color:#702020; color:#ff9b9b}
+  .menu-btn.pwr:hover{background:#164a26; border-color:#2a7a3a; color:#a0f0bc}
   .hdr-mid{color:var(--g2); margin-left:14px; white-space:nowrap}
   .hdr-clock{background:#306018; color:var(--green); font-weight:bold;
     padding:3px 8px; margin-left:auto}
@@ -498,11 +498,10 @@
   <div class="header">
     <div class="menu-btn" id="btnUstTP">Уст ТП ▼</div>
     <div class="menu-btn" id="btnUstParam">УстПарам ▼</div>
-    <div class="menu-btn red" id="btnUstInd">УстИнд ▼</div>
+    <div class="menu-btn" id="btnUstInd">УстИнд ▼</div>
     <div class="menu-btn" id="btnUstRej">УстТрен ▼</div>
     <div class="menu-btn" id="btnZapis">Запись данных ▼</div>
-    <div class="menu-btn pwr" id="btnPower2">⚡ Эл-снаб</div>
-    <div class="menu-btn" id="btnMute" title="Звук вкл/выкл">🔊</div>
+    <div class="menu-btn pwr" id="btnPower2">Эл-снаб</div>
     <span class="hdr-mid">№ маш: 1 &nbsp; ID БМ: ВедуБМ &nbsp; РежРабот: <b id="hMode" style="color:var(--yellow)">ТО</b></span>
     <span class="hdr-clock" id="hClock">00:00:00</span>
     <span class="hdr-right">
@@ -1354,7 +1353,7 @@ function renderInfo(){
 // ── Кнопки управления ──────────────────────────────────────────────
 function tryToggle(key, label){
   if(key==='power'){
-    if(!S.power && !S.extPower){ log('Нет электропитания! Включите ⚡ Эл-снаб (ОСН пит → Агр → 27В)','warn'); return; }
+    if(!S.power && !S.extPower){ log('Нет электропитания! Включите Эл-снаб (ОСН пит → Агр → 27В)','warn'); return; }
     S.power=!S.power;
     if(!S.power){ Object.assign(S,{bd:false,rlso:false,rlsn:false,oeo:false,jammer:false,lpuPodg:false,ppuPodg:false,deto:false}); S.targets=[];S.missiles=[];S.tracers=[];S.tgt1=S.tgt2=S.oeoLock=null; S.gunRounds=1000; initLaunchers(); updateAmmo(); renderLaunchers(); log('Система ВЫКЛючена'); }
     else log('Боев вкл — загрузка ПО БР...');
@@ -2036,14 +2035,26 @@ function updatePwr(){
 }
 setInterval(updatePwr,100);
 
+// Master sesini ýuwaşlyk bilen üýtgetmek (fade)
+function fadeMaster(to, secs){
+  if(!AUDIO.master || !AUDIO.ctx) return;
+  const t=AUDIO.ctx.currentTime;
+  AUDIO.master.gain.cancelScheduledValues(t);
+  AUDIO.master.gain.setValueAtTime(AUDIO.master.gain.value, t);
+  AUDIO.master.gain.linearRampToValueAtTime(to, t+secs);
+}
 function enterCombat(){
   const btn=document.getElementById('pwrEnter'); if(btn.disabled) return;
   S.extPower=true;
   document.getElementById('powerScreen').classList.add('hide');
+  fadeMaster(0, 1.4);   // dolandyryş panelinde ses ýuwaşlyk bilen öçýär
   log('Электроснабжение в норме — БР запитан. Нажмите «Боев вкл»');
 }
 const _pe=document.getElementById('pwrEnter'); if(_pe) _pe.onclick=enterCombat;
-const _bp2=document.getElementById('btnPower2'); if(_bp2) _bp2.onclick=()=>document.getElementById('powerScreen').classList.remove('hide');
+const _bp2=document.getElementById('btnPower2'); if(_bp2) _bp2.onclick=()=>{
+  document.getElementById('powerScreen').classList.remove('hide');
+  fadeMaster(AUDIO._vol!=null?AUDIO._vol:0.55, 0.4);   // elektrik panele dolananda ses dikelýär
+};
 
 renderPwrSwitches(); renderJo(); renderLcd();
 

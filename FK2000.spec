@@ -24,6 +24,7 @@ a = Analysis(
         ('radargame', 'radargame'),
         ('fire_zone/radar_coverage_3d_ru.html', 'html_apps'),
         ('dolandyrysh_simulator.html', 'html_apps'),
+        ('FARR/data/FAR.html', 'html_apps'),
     ],
     hiddenimports=['PIL', 'PIL._tkinter_finder', 'PIL.Image', 'PIL.ImageTk'],
     hookspath=[],
