@@ -13,8 +13,6 @@
         color: #c8d6f0; overflow: hidden;
         display: flex; flex-direction: column; gap: 11px; padding: 12px 16px 8px;
     }
-
-    /* ── Верх: только FK-2000 + заголовок ── */
     .topbar { flex-shrink: 0; display: flex; align-items: center; gap: 18px;
         border-bottom: 1px solid #1f3460; padding-bottom: 9px; }
     .brand { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.3em; padding-left: 0.3em;
@@ -22,12 +20,17 @@
         text-shadow: 0 0 20px rgba(86,140,235,0.45), 0 2px 6px rgba(0,0,0,0.6); }
     .brand b { color: #6fa0ff; }
     .brand-sep { width: 1px; height: 32px; background: #2a3f6d; }
+    .titles { min-width: 0; }
     .titles h1 { font-size: 1.02rem; font-weight: 500; color: #b6ceff; letter-spacing: 0.3px; }
     .titles .desc { font-size: 0.75rem; color: #8aa2cc; margin-top: 3px; }
-    .topbar .tag { margin-left: auto; font-size: 0.7rem; color: #8fb0e0;
+    .topbar .tag { font-size: 0.7rem; color: #8fb0e0; margin-left: auto;
         background: #14213f; border: 1px solid #2f4a7a; border-radius: 40px; padding: 4px 13px; white-space: nowrap; }
+    .lang-switch { display: flex; gap: 5px; flex-shrink: 0; }
+    .lang-btn { font-size: 0.72rem; color: #8aa2cc; background: #12203c; border: 1px solid #28406a;
+        border-radius: 30px; padding: 4px 11px; cursor: pointer; transition: all 0.15s; }
+    .lang-btn:hover { border-color: #6fa0ff; color: #cfe0ff; }
+    .lang-btn.active { background: #1e3661; color: #e2ecff; border-color: #6fa0ff; }
 
-    /* ── Середина: 2 равные половины ── */
     .viz { flex: 1; min-height: 0; display: flex; gap: 14px; }
     .half { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column;
         background: rgba(10,16,30,0.6); border: 1px solid #243a64; border-radius: 16px;
@@ -42,8 +45,8 @@
 
     .legend { flex-shrink: 0; display: flex; align-items: center; gap: 13px; margin-top: 9px;
         flex-wrap: wrap; font-size: 0.71rem; color: #8aa2cc; }
-    .phase-bar { width: 120px; height: 11px; border-radius: 20px; border: 1px solid #345787;
-        background: linear-gradient(to right,#ff3b3b,#ffe23b,#3bff7a,#3be0ff,#3b6bff,#e03bff,#ff3b3b); }
+    .phase-bar { width: 130px; height: 11px; border-radius: 20px; border: 1px solid #1f5a3e;
+        background: linear-gradient(to right, #34ff9a, #06160d 50%, #34ff9a); }
     .legend .sw { width: 20px; height: 3px; border-radius: 3px; display: inline-block; }
 
     .readout-row { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; justify-content: center; }
@@ -51,16 +54,15 @@
         border-radius: 30px; padding: 4px 12px; }
     .chip b { color: #cfe6ff; font-family: 'Cascadia Code','JetBrains Mono',monospace; font-weight: 600; }
 
-    /* ── Низ: параметры ── */
     .controls { flex-shrink: 0; display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap;
         background: rgba(10,16,30,0.6); border: 1px solid #243a64; border-radius: 16px; padding: 11px 16px; }
     .ctl { flex: 1; min-width: 165px; }
     .ctl label { display: flex; justify-content: space-between; align-items: center;
-        color: #aec4ea; font-size: 0.78rem; margin-bottom: 6px; }
+        color: #aec4ea; font-size: 0.78rem; margin-bottom: 6px; gap: 8px; }
     .ctl input[type=range] { width: 100%; height: 5px; border-radius: 10px; background: #16263f;
         accent-color: #6fa0ff; cursor: pointer; }
     .val { font-family: 'Cascadia Code','JetBrains Mono',monospace; font-size: 0.76rem;
-        color: #cfe6ff; background: #15243f; padding: 2px 10px; border-radius: 30px; border: 1px solid #2a4670; }
+        color: #cfe6ff; background: #15243f; padding: 2px 10px; border-radius: 30px; border: 1px solid #2a4670; white-space: nowrap; }
     .ctl .note { font-size: 0.66rem; color: #6f88b4; margin-top: 3px; }
     .btns { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
     button { background: #15233f; border: 1px solid #345787; color: #d6e6ff; padding: 8px 16px;
@@ -69,11 +71,10 @@
     button.primary { background: #1c3f33; border-color: #2f7c58; color: #c6f5da; }
     button.primary:hover { background: #245038; border-color: #39d98a; box-shadow: 0 0 12px rgba(57,217,138,0.4); }
 
-    /* ── Подвал: только разработчик ── */
     .footer { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center;
-        font-size: 0.7rem; color: #6f86b3; padding: 0 4px; }
+        font-size: 0.7rem; color: #6f86b3; padding: 0 4px; gap: 12px; }
     .footer b { color: #b6ceff; font-weight: 600; }
-    .footer .formula { font-family: 'Cascadia Code','JetBrains Mono',monospace; color: #7f99c4; }
+    .footer .formula { font-family: 'Cascadia Code','JetBrains Mono',monospace; color: #7f99c4; text-align: right; }
 
     @media (max-width: 920px) {
         body { overflow: auto; }
@@ -84,80 +85,81 @@
 </head>
 <body>
 
-<!-- Верх: FK-2000 (только здесь) -->
 <header class="topbar">
     <div class="brand">FK<b>-</b>2000</div>
     <div class="brand-sep"></div>
     <div class="titles">
-        <h1>Фазированная антенная решётка (ФАР / АФАР)</h1>
-        <div class="desc">Управление разностью фаз Δφ поворачивает луч без механического вращения антенны</div>
+        <h1 data-i18n="h1">Фазированная антенная решётка (ФАР / АФАР)</h1>
+        <div class="desc" data-i18n="desc">Управление разностью фаз Δφ поворачивает луч без механического вращения антенны</div>
     </div>
-    <span class="tag">C-диапазон · РЛС обнаружения/наведения FK-2000</span>
+    <span class="tag" data-i18n="tag">C-диапазон · РЛС обнаружения/наведения FK-2000</span>
+    <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="tm">TM</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+    </div>
 </header>
 
-<!-- Середина: слева — полотно, справа — диаграмма -->
 <div class="viz">
     <section class="half">
         <div class="pane-head">
-            <span>Полотно излучателей N×N — цвет = фаза элемента (0…2π)</span>
+            <span data-i18n="arrayHead">Полотно излучателей N×N — цвет = фаза элемента (0…2π)</span>
             <span class="badge" id="arraySizeLabel">12 × 12</span>
         </div>
         <div class="canvas-wrap"><canvas id="arrayCanvas" width="560" height="560"></canvas></div>
         <div class="legend">
             <span class="phase-bar"></span>
-            <span>фаза 0 → 2π</span>
-            <span style="margin-left:auto;color:#c9b06a;">— направление сканирования</span>
+            <span data-i18n="legPhase">фаза 0 → 2π</span>
+            <span style="margin-left:auto;color:#c9b06a;" data-i18n="legScan">— направление сканирования</span>
         </div>
     </section>
 
     <section class="half">
         <div class="pane-head">
-            <span>Диаграмма направленности (сечение в плоскости сканирования)</span>
+            <span data-i18n="beamHead">Диаграмма направленности (сечение в плоскости сканирования)</span>
             <span class="badge" id="beamDirDisplay">θ = 0.0°</span>
         </div>
         <div class="canvas-wrap"><canvas id="beamCanvas" width="600" height="480"></canvas></div>
         <div class="readout-row">
             <span class="chip">θ&nbsp; <b id="calcTheta">0.0°</b></span>
             <span class="chip">φ&nbsp; <b id="calcPhi">0.0°</b></span>
-            <span class="chip">Δθ&nbsp;(−3дБ)&nbsp; <b id="bwVal">8.5°</b></span>
-            <span class="chip">УБЛ&nbsp; <b id="sllVal">−13.2 дБ</b></span>
+            <span class="chip"><span data-i18n="chBw">Δθ (−3дБ)</span>&nbsp; <b id="bwVal">8.5°</b></span>
+            <span class="chip"><span data-i18n="chSll">УБЛ</span>&nbsp; <b id="sllVal">−13.2 дБ</b></span>
             <span class="chip">λ/d&nbsp; <b id="lambdaInfo">0.050 / 0.025 м</b></span>
         </div>
     </section>
 </div>
 
-<!-- Низ: параметры -->
 <div class="controls">
     <div class="ctl">
-        <label>Частота f <span class="val" id="freqVal">6.00 ГГц</span></label>
+        <label><span data-i18n="cFreq">Частота f</span> <span class="val" id="freqVal">6.00 ГГц</span></label>
         <input type="range" id="freqSlider" min="1.0" max="8.0" value="6.0" step="0.1">
         <div class="note">λ = c/f · d = λ/2</div>
     </div>
     <div class="ctl">
-        <label>Δφx (по X) <span class="val" id="dphixVal">0.0°</span></label>
+        <label><span data-i18n="cDx">Δφx (по X)</span> <span class="val" id="dphixVal">0.0°</span></label>
         <input type="range" id="dphixSlider" min="-180" max="180" value="0" step="0.5">
-        <div class="note">сдвиг фазы между столбцами</div>
+        <div class="note" data-i18n="nDx">сдвиг фазы между столбцами</div>
     </div>
     <div class="ctl">
-        <label>Δφy (по Y) <span class="val" id="dphiyVal">0.0°</span></label>
+        <label><span data-i18n="cDy">Δφy (по Y)</span> <span class="val" id="dphiyVal">0.0°</span></label>
         <input type="range" id="dphiySlider" min="-180" max="180" value="0" step="0.5">
-        <div class="note">сдвиг фазы между строками</div>
+        <div class="note" data-i18n="nDy">сдвиг фазы между строками</div>
     </div>
     <div class="ctl">
-        <label>Размер решётки N <span class="val" id="nVal">12</span></label>
+        <label><span data-i18n="cN">Размер решётки N</span> <span class="val" id="nVal">12</span></label>
         <input type="range" id="nSlider" min="4" max="20" value="12" step="1">
-        <div class="note">N × N элементов</div>
+        <div class="note" data-i18n="nN">N × N элементов</div>
     </div>
     <div class="btns">
-        <button id="defaultBtn" class="primary">Типовое отклонение</button>
-        <button id="resetBtn">Сброс (Δφ = 0)</button>
+        <button id="defaultBtn" class="primary" data-i18n="bDefault">Типовое отклонение</button>
+        <button id="resetBtn" data-i18n="bReset">Сброс (Δφ = 0)</button>
     </div>
 </div>
 
-<!-- Подвал: только разработчик -->
 <div class="footer">
-    <span>Разработчик:&nbsp; <b>Эзиз Ысмаилов</b></span>
-    <span class="formula">Δφ = −k·d·sinθ&nbsp; ·&nbsp; рабочий сектор ±60°&nbsp; ·&nbsp; УБЛ ≈ −13 дБ</span>
+    <span><span data-i18n="fDev">Разработчик:</span>&nbsp; <b>Эзиз Ысмаилов</b></span>
+    <span class="formula" data-i18n="fFormula">Δφ = −k·d·sinθ · рабочий сектор ±60° · УБЛ ≈ −13 дБ</span>
 </div>
 
 <script>
@@ -166,37 +168,76 @@
     const C = 3e8;
     const $ = id => document.getElementById(id);
 
+    /* ── Переводы (RU / TM / EN) ── */
+    const I18N = {
+        ru:{ h1:"Фазированная антенная решётка (ФАР / АФАР)",
+            desc:"Управление разностью фаз Δφ поворачивает луч без механического вращения антенны",
+            tag:"C-диапазон · РЛС обнаружения/наведения FK-2000",
+            arrayHead:"Полотно излучателей N×N — цвет = фаза элемента (0…2π)",
+            legPhase:"фаза 0 → 2π", legScan:"— направление сканирования",
+            beamHead:"Диаграмма направленности (сечение в плоскости сканирования)",
+            chBw:"Δθ (−3дБ)", chSll:"УБЛ",
+            cFreq:"Частота f", cDx:"Δφx (по X)", cDy:"Δφy (по Y)", cN:"Размер решётки N",
+            nDx:"сдвиг фазы между столбцами", nDy:"сдвиг фазы между строками", nN:"N × N элементов",
+            bDefault:"Типовое отклонение", bReset:"Сброс (Δφ = 0)",
+            fDev:"Разработчик:", fFormula:"Δφ = −k·d·sinθ · рабочий сектор ±60° · УБЛ ≈ −13 дБ",
+            uGHz:"ГГц", uDB:"дБ", uM:"м" },
+        tm:{ h1:"Fazaly antenna gözenegi (ФАР / АФАР)",
+            desc:"Δφ faza tapawudyny dolandyrmak şöhläni antennany mehaniki aýlaman öwürýär",
+            tag:"C-diapazon · FK-2000 ýüze çykaryş/nyşana alyş RLS-i",
+            arrayHead:"Şöhleleýji elementler N×N — reňk = elementiň fazasy (0…2π)",
+            legPhase:"faza 0 → 2π", legScan:"— skanirleme ugry",
+            beamHead:"Ugrukdyryş diagrammasy (skanirleme tekizliginde kesim)",
+            chBw:"Δθ (−3dB)", chSll:"Gapdal dereje",
+            cFreq:"Ýygylyk f", cDx:"Δφx (X b.)", cDy:"Δφy (Y b.)", cN:"Gözenek ölçegi N",
+            nDx:"sütünler arasy faza süýşmesi", nDy:"hatarlar arasy faza süýşmesi", nN:"N × N element",
+            bDefault:"Tipik gyşarma", bReset:"Syfyrla (Δφ = 0)",
+            fDev:"Işläp düzüji:", fFormula:"Δφ = −k·d·sinθ · iş sektory ±60° · ГЛ ≈ −13 dB",
+            uGHz:"GGs", uDB:"dB", uM:"m" },
+        en:{ h1:"Phased Array Antenna (PESA / AESA)",
+            desc:"Phase-difference Δφ control steers the beam without mechanical antenna rotation",
+            tag:"C-band · FK-2000 search / tracking radar",
+            arrayHead:"Radiating elements N×N — color = element phase (0…2π)",
+            legPhase:"phase 0 → 2π", legScan:"— scan direction",
+            beamHead:"Radiation pattern (cut in the scan plane)",
+            chBw:"Δθ (−3dB)", chSll:"SLL",
+            cFreq:"Frequency f", cDx:"Δφx (X)", cDy:"Δφy (Y)", cN:"Array size N",
+            nDx:"phase shift between columns", nDy:"phase shift between rows", nN:"N × N elements",
+            bDefault:"Typical deflection", bReset:"Reset (Δφ = 0)",
+            fDev:"Developer:", fFormula:"Δφ = −k·d·sinθ · scan sector ±60° · SLL ≈ −13 dB",
+            uGHz:"GHz", uDB:"dB", uM:"m" }
+    };
+    let L = I18N.ru;
+
     const arrayCanvas = $('arrayCanvas'), beamCanvas = $('beamCanvas');
     const ax = arrayCanvas.getContext('2d'), bx = beamCanvas.getContext('2d');
     const freqSlider=$('freqSlider'), dphixSlider=$('dphixSlider'), dphiySlider=$('dphiySlider'), nSlider=$('nSlider');
 
     let frequency = 6.0e9, deltaPhiXDeg = 0, deltaPhiYDeg = 0, N = 12;
     let lambda = C/frequency, k = 2*Math.PI/lambda, d = lambda/2;
-    let theta = 0, phi = 0;                 // угол отклонения и азимут плоскости (град)
+    let theta = 0, phi = 0;
     let positions = [], phases = [];
     const SAMPLES = 361;
     let pattern = new Float32Array(SAMPLES);
     let psiPeak = 0, beamWidth = 0, sllDb = 0;
-
-    const SCAN_LIMIT = 60;                  // рабочий сектор ФАР, ±°
+    const SCAN_LIMIT = 60;
 
     function derived(){
         lambda = C/frequency; k = 2*Math.PI/lambda; d = lambda/2;
-        $('lambdaInfo').innerText = `${lambda.toFixed(3)} / ${d.toFixed(3)} м`;
+        $('lambdaInfo').innerText = `${lambda.toFixed(3)} / ${d.toFixed(3)} ${L.uM}`;
     }
     function genPositions(n){
         const p=[], off=(n-1)*d/2;
         for(let i=0;i<n;i++) for(let j=0;j<n;j++) p.push({x:i*d-off, y:j*d-off});
         return p;
     }
-    // Δφ → угол отклонения θ (от нормали) и азимут плоскости φ
     function anglesFromPhase(){
         const dx = deltaPhiXDeg*Math.PI/180, dy = deltaPhiYDeg*Math.PI/180;
-        const kd = k*d;                     // = π при d=λ/2
-        const u = -dx/kd, v = -dy/kd;       // направляющие косинусы (x,y)
+        const kd = k*d;
+        const u = -dx/kd, v = -dy/kd;
         let sinT = Math.hypot(u,v);
         let th = Math.asin(Math.min(1, sinT))*180/Math.PI;
-        if (th > SCAN_LIMIT) th = SCAN_LIMIT;   // рабочий сектор ±60°
+        if (th > SCAN_LIMIT) th = SCAN_LIMIT;
         const ph = (sinT>1e-9) ? Math.atan2(v,u)*180/Math.PI : 0;
         return { th, ph };
     }
@@ -208,8 +249,6 @@
             return ((ph%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
         });
     }
-    // ДН в плоскости X–Z (сечение через нормаль и ось X решётки).
-    // Луч всегда виден как карандашный лепесток; пик там, где ψ совпадает с проекцией луча.
     function computePattern(){
         const tR=theta*Math.PI/180, pR=phi*Math.PI/180;
         const uxb=Math.sin(tR)*Math.cos(pR), uyb=Math.sin(tR)*Math.sin(pR);
@@ -227,12 +266,11 @@
         }
         return pat;
     }
-    // Характеристики луча: положение пика, ширина −3 дБ, УБЛ
     function analysePattern(){
         let peak=0, pi=0;
         for(let i=0;i<SAMPLES;i++) if(pattern[i]>peak){peak=pattern[i]; pi=i;}
         psiPeak = -90 + pi*180/(SAMPLES-1);
-        const half = peak/Math.SQRT2;       // −3 дБ
+        const half = peak/Math.SQRT2;
         let li=pi, ri=pi;
         while(li>0 && pattern[li]>half) li--;
         while(ri<SAMPLES-1 && pattern[ri]>half) ri++;
@@ -242,7 +280,7 @@
         sllDb = (side>0 && peak>0) ? 20*Math.log10(side/peak) : -40;
     }
 
-    /* ── Полотно излучателей ── */
+    /* ── Полотно: военный фосфор (зелёный, яркость = фаза) ── */
     function drawArray(){
         const w=arrayCanvas.width, h=arrayCanvas.height;
         ax.clearRect(0,0,w,h);
@@ -253,7 +291,7 @@
         const sc=Math.min((w-50)/(pMxX-pMnX),(h-50)/(pMxY-pMnY));
         const ox=(w-(pMxX-pMnX)*sc)/2, oy=(h-(pMxY-pMnY)*sc)/2;
         const TX=x=>ox+(x-pMnX)*sc, TY=y=>oy+(y-pMnY)*sc;
-        ax.strokeStyle="#162a47"; ax.lineWidth=0.8;
+        ax.strokeStyle="#13261f"; ax.lineWidth=0.8;
         for(let i=0;i<=N;i++){
             const gx=TX(mnX-m+i*(mxX-mnX+2*m)/N);
             ax.beginPath(); ax.moveTo(gx,TY(pMnY)); ax.lineTo(gx,TY(pMxY)); ax.stroke();
@@ -262,13 +300,15 @@
         }
         const r=Math.max(3.5, sc*d*0.26);
         positions.forEach((p,idx)=>{
-            const hue=(phases[idx]/(2*Math.PI))*360;
+            const val=(1+Math.cos(phases[idx]))/2;          // 0..1, циклично (фаза)
             const cx=TX(p.x), cy=TY(p.y);
-            ax.shadowColor=`hsl(${hue},85%,65%)`; ax.shadowBlur=10;
+            const gg=Math.round(36+210*val), rr=Math.round(8+34*val), bb=Math.round(20+70*val);
+            ax.shadowColor=`rgba(57,255,150,${0.18+0.55*val})`; ax.shadowBlur=3+11*val;
             ax.beginPath(); ax.arc(cx,cy,r,0,2*Math.PI);
-            ax.fillStyle=`hsl(${hue},88%,58%)`; ax.fill();
-            ax.shadowBlur=0; ax.lineWidth=1; ax.strokeStyle="#0a1322"; ax.stroke();
-            ax.beginPath(); ax.arc(cx,cy,r*0.4,0,2*Math.PI); ax.fillStyle="#ffffffcc"; ax.fill();
+            ax.fillStyle=`rgb(${rr},${gg},${bb})`; ax.fill();
+            ax.shadowBlur=0; ax.lineWidth=1; ax.strokeStyle="#0a1a12"; ax.stroke();
+            ax.beginPath(); ax.arc(cx,cy,r*0.38,0,2*Math.PI);
+            ax.fillStyle=`rgba(210,255,228,${0.25+0.55*val})`; ax.fill();
         });
         const cx0=TX(0), cy0=TY(0);
         const tR=theta*Math.PI/180, pR=phi*Math.PI/180;
@@ -286,7 +326,6 @@
         ax.shadowBlur=0;
     }
 
-    /* ── ДН (верхний полусектор, нормаль вверх) ── */
     function drawBeam(){
         const w=beamCanvas.width, h=beamCanvas.height;
         bx.clearRect(0,0,w,h);
@@ -349,14 +388,24 @@
         $('calcTheta').innerText = theta.toFixed(1)+'°';
         $('calcPhi').innerText = phi.toFixed(1)+'°';
         $('bwVal').innerText = (beamWidth>0?beamWidth.toFixed(1):'—')+'°';
-        $('sllVal').innerText = (isFinite(sllDb)?sllDb.toFixed(1):'—')+' дБ';
+        $('sllVal').innerText = (isFinite(sllDb)?sllDb.toFixed(1):'—')+' '+L.uDB;
         $('beamDirDisplay').innerText = `θ = ${theta.toFixed(1)}°  ·  φ = ${phi.toFixed(0)}°`;
     }
     function syncUI(){
-        $('freqVal').innerText=(frequency/1e9).toFixed(2)+' ГГц';
+        $('freqVal').innerText=(frequency/1e9).toFixed(2)+' '+L.uGHz;
         $('dphixVal').innerText=deltaPhiXDeg.toFixed(1)+'°';
         $('dphiyVal').innerText=deltaPhiYDeg.toFixed(1)+'°';
         $('nVal').innerText=N;
+    }
+    function applyLang(lang){
+        L = I18N[lang] || I18N.ru;
+        document.querySelectorAll('[data-i18n]').forEach(el=>{
+            const key = el.getAttribute('data-i18n');
+            if (L[key] != null) el.textContent = L[key];
+        });
+        document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+        document.documentElement.lang = lang;
+        syncUI(); update();
     }
 
     freqSlider.oninput  =()=>{frequency=parseFloat(freqSlider.value)*1e9; syncUI(); update();};
@@ -368,9 +417,10 @@
         freqSlider.value="6.0"; dphixSlider.value="90"; dphiySlider.value="0"; nSlider.value="14";
         frequency=6.0e9; deltaPhiXDeg=90; deltaPhiYDeg=0; N=14; syncUI(); update();
     };
+    document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.lang)));
     window.addEventListener('resize', update);
 
-    syncUI(); update();
+    applyLang('ru');
 })();
 </script>
 </body>
