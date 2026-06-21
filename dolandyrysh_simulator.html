@@ -929,22 +929,12 @@ function updateTargets(dt){
     t.tti=t.speed>0? t.dist/t.speed : 0;
     if(t.dist>MAX_RANGE*1.4) t.dead=true;
   }
-  // авто-назначение каналов сопровождения РЛСН
-  if(S.rlsn){
-    const live=S.targets.filter(t=>!t.dead);
-    if(S.tgt1===null && live[0]) { S.tgt1=live[0].id; log('Канал TGT1 захват цели','warn'); }
-    if(S.tgt2===null && live[1]) { S.tgt2=live[1].id; log('Канал TGT2 захват цели','warn'); }
-  } else { S.tgt1=S.tgt2=null; }
-  // ── ОЭО: авто-захват ближайшего БПЛА/цели в зоне ──
-  if(S.oeo){
-    if(S.oeoLock===null || !tgtById(S.oeoLock)){
-      let best=null,bd=1e9;
-      for(const t of S.targets){ if(t.dead)continue;
-        const rng=t.drone?OEO_DRONE_RANGE:OEO_RANGE;
-        if(t.dist<rng && t.dist<bd){bd=t.dist;best=t;} }
-      if(best){ S.oeoLock=best.id; log(`ОЭО захват цели T${best.id} (${best.type})`,'warn'); }
-    }
-  } else S.oeoLock=null;
+  // Каналы РЛСН и ОЭО назначаются ВРУЧНУЮ оператором (целеуказание) — как на реальной БМ:
+  //  • РЛСН (ракета): клик по цели на радаре / в таблице, или ПКМ → «Назн стр»;
+  //  • ОЭО (пушка):   ПКМ по цели → «ЦУ ОЭО».
+  // Авто-захвата нет: без целеуказания цель не сопровождается.
+  if(!S.rlsn){ S.tgt1=S.tgt2=null; }   // без РЛСН сопровождение невозможно
+  if(!S.oeo){ S.oeoLock=null; }        // без ОЭО оптическое сопровождение невозможно
   // уборка
   S.targets=S.targets.filter(t=>!t.dead);
   if(S.tgt1!==null && !tgtById(S.tgt1)) S.tgt1=null;
@@ -979,9 +969,10 @@ function launchAllowed(t){ return t && t.iff!=='Свой' && t.dist<LAUNCH_MAX &
 
 function fire(channel){
   if(!S.power || !S.bd){ log('Пуск невозможен: нет БР','warn'); return; }
+  if(!S.rlsn){ log('Пуск невозможен: РЛСН выключена (нет наведения)','warn'); return; }
   const tid = channel===1? S.tgt1 : S.tgt2;
   const t = tgtById(tid);
-  if(!t){ log('Пуск: цель не назначена','warn'); return; }
+  if(!t){ log('Пуск: цель не назначена на РЛСН (клик по цели / «Назн стр»)','warn'); return; }
   if(!launchAllowed(t)){ log('Пуск запрещён: цель вне зоны','warn'); return; }
   const bank = channel===1? S.lpu : S.ppu;
   const slot = bank.find(s=>s.st==='ready');
@@ -997,13 +988,11 @@ function fire(channel){
 function fireGun(){
   if(!S.power || !S.bd){ log('Пушка: нет БР','warn'); return; }
   if(S.gunRounds<=0){ log('Снаряды закончились!','warn'); return; }
-  // цель пушки: захват ОЭО → иначе ближайшая в зоне пушки
-  let t = tgtById(S.oeoLock);
-  if(!t || t.dist>GUN_RANGE){
-    t=null; let bd=GUN_RANGE;
-    for(const x of S.targets){ if(!x.dead && x.dist<bd){bd=x.dist;t=x;} }
-  }
-  if(!t){ log('Пушка: нет цели в зоне (≤4км)','warn'); return; }
+  // цель пушки — ТОЛЬКО назначенная на ОЭО (ПКМ по цели → «ЦУ ОЭО»)
+  if(!S.oeo){ log('Пушка: включите ОЭО и назначьте цель (ЦУ ОЭО)','warn'); return; }
+  const t = tgtById(S.oeoLock);
+  if(!t){ log('Пушка: цель не назначена на ОЭО (ПКМ → ЦУ ОЭО)','warn'); return; }
+  if(t.dist>GUN_RANGE){ log('Пушка: цель вне зоны (≤4км)','warn'); return; }
   const rounds=Math.min(GUN_RATE,S.gunRounds);
   S.gunRounds-=rounds;
   S.tracers.push({tid:t.id, t:0});       // визуальная очередь трассеров
@@ -1118,16 +1107,21 @@ function drawTargetIcon(type,x,y,ang,col,sel){
 // ── Иконка нашей ракеты (летит к цели) ──
 function drawMissileIcon(x,y,ang){
   ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
-  // факел двигателя
-  ctx.fillStyle='#FF5020';
-  ctx.beginPath(); ctx.moveTo(-5,-1.6); ctx.lineTo(-9-Math.random()*4,0); ctx.lineTo(-5,1.6); ctx.closePath(); ctx.fill();
-  // корпус
-  ctx.fillStyle='#FFE070'; ctx.strokeStyle='#FF9030'; ctx.lineWidth=1;
-  ctx.beginPath(); ctx.moveTo(8,0); ctx.lineTo(1,-2.3); ctx.lineTo(-5,-2.3); ctx.lineTo(-5,2.3); ctx.lineTo(1,2.3); ctx.closePath(); ctx.fill();
-  // оперение
+  // приглушённый выхлоп (не яркий — серо-дымный)
+  ctx.fillStyle='rgba(130,140,105,.28)';
+  ctx.beginPath(); ctx.moveTo(-6,-1.1); ctx.lineTo(-10-Math.random()*3,0); ctx.lineTo(-6,1.1); ctx.closePath(); ctx.fill();
+  // однотонный военный силуэт ракеты (хаки, тёмно-зелёный)
+  const KHAKI='#6F7A45', OUT='#3D4524';
+  ctx.fillStyle=KHAKI; ctx.strokeStyle=OUT; ctx.lineWidth=0.8; ctx.lineJoin='round'; ctx.lineCap='round';
+  // хвостовое оперение
   ctx.beginPath();
-  ctx.moveTo(-5,-2.3); ctx.lineTo(-8,-4.6); ctx.lineTo(-5,-0.6);
-  ctx.moveTo(-5,2.3);  ctx.lineTo(-8,4.6);  ctx.lineTo(-5,0.6); ctx.fill();
+  ctx.moveTo(-6,-1.8); ctx.lineTo(-9,-4.3); ctx.lineTo(-4.5,-0.9); ctx.closePath();
+  ctx.moveTo(-6,1.8);  ctx.lineTo(-9,4.3);  ctx.lineTo(-4.5,0.9); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // корпус с заострённым носовым конусом
+  ctx.beginPath();
+  ctx.moveTo(9.5,0); ctx.lineTo(4,-1.9); ctx.lineTo(-6,-1.9); ctx.lineTo(-6,1.9); ctx.lineTo(4,1.9); ctx.closePath();
+  ctx.fill(); ctx.stroke();
   ctx.restore();
 }
 
@@ -1739,12 +1733,14 @@ function ctxAction(k,tid){
   const t=tgtById(tid); if(!t) return;
   switch(k){
     case 'Назн стр':
+      if(!S.rlsn){ log('Назначение невозможно: РЛСН выключена','warn'); break; }
       if(S.tgt1===null||S.tgt1===tid) S.tgt1=tid; else S.tgt2=tid;
-      log(`Назначение стрельбы по T${tid}`,'warn'); break;
+      log(`Назначение стрельбы по T${tid} (наведение РЛСН)`,'warn'); break;
     case 'Отк сопр':
       if(S.tgt1===tid)S.tgt1=null; if(S.tgt2===tid)S.tgt2=null; if(S.oeoLock===tid)S.oeoLock=null;
       log(`Отказ сопровождения T${tid}`,'warn'); break;
     case 'Дубл':
+      if(!S.rlsn){ log('Дублирование невозможно: РЛСН выключена','warn'); break; }
       if(S.tgt1===tid&&S.tgt2===null)S.tgt2=tid; else if(S.tgt2===tid&&S.tgt1===null)S.tgt1=tid;
       log(`Дублирование цели T${tid} на оба канала`,'warn'); break;
     case 'ЦУ ОЭО':

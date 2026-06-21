@@ -135,16 +135,23 @@ uçýan raketanyň fazasy. **Sag-klik → sopровождeniýä gatyşmak mený
    **УстТрен** → nyşan goş (görnüş/azimut/aralyk/beýiklik/tizlik) → **СТАРТ**.
    *(Diňe **БД söweş nobatçylygynda (боевое дежурство)** käwagt garaşylmadyk nyşan öz-özi peýda
    bolýar — 30–70 sek aralykda, seýrek we tötänleýin. БД ýapyk wagty awtomat nyşan ýok.)*
-5. **РЛСН вкл** — naprawleniýe radary; TGT1/TGT2 awtomat bellenýär (ýa-da radarda/tablisada özüň belle).
-6. **Подг ЛПУ** we/ýa **Подг ППУ** — raketany taýýarla (öýjük ýaşyl→sary «ГОТОВА»).
-7. **Дето Р** — predohraniteli aýyr (howpsuzlyk).
-8. Nyşan **pusk zonasyna** (1.5–25 km) girip, **Свой däl** bolanda → kartda **РазрПуск** ýanýar.
-9. **▲ ПУСК TGT1** (ýa TGT2) bas → raketa uçýar (Передающее→Отрыв→Захват→Встр) → urýar → netije.
+5. **РЛСН вкл** — naprawleniýe (sopровождeniýe) radaryny işlet.
+6. **Nyşany РЛСН-a belle (celeуказание)** — awtomat bellenmeýär, **özüň bellemeli**:
+   radarda nyşana **çep-klik** → TGT1, **sag-klik** → TGT2; ýa-da tablisada/sag-klik menýu →
+   **«Назн стр»**. (Hakyky maşyndaky «Индикаторное наведение» = nyşany РЛСН-a ugrukdyrmak.)
+   *РЛСН öçse bellenen kanallar ýitýär.*
+7. **Подг ЛПУ** we/ýa **Подг ППУ** — raketany taýýarla (öýjük ýaşyl→sary «ГОТОВА»).
+8. **Дето Р** — predohraniteli aýyr (howpsuzlyk).
+9. Nyşan **pusk zonasyna** (1.5–25 km) girip, **Свой däl** bolanda → kartda **РазрПуск** ýanýar.
+10. **▲ ПУСК TGT1** (ýa TGT2) bas → raketa uçýar (Передающее→Отрыв→Захват→Встр) → urýar → netije.
 
-> Pusk şertleri: tok + Боев вкл + БД + **Дето Р** + taýýar raketa + nyşan zonada + Свой däl.
+> Pusk şertleri: tok + Боев вкл + БД + **РЛСН açyk + nyşan РЛСН-a bellenen** + **Дето Р** +
+> taýýar raketa + nyşan zonada + Свой däl.
 
 ### B) Top bilen (ýakyn nyşan / dron)
-- Nyşan **≤4 km** bolanda **🔥 ПУШКА ОГОНЬ** bas. **ОЭО вкл** ýakyn nyşany awtomat tutýar (gije/gündiz).
+1. **ОЭО вкл** — optoelektron ulgamy işlet.
+2. **Nyşany ОЭО-a belle** — nyşana **sag-klik → «ЦУ ОЭО»** (celeуказание на ОЭО). Awtomat tutmaýar.
+3. Nyşan **≤4 km** zona girende **🔥 ПУШКА ОГОНЬ** bas — top diňe ОЭО-a bellenen nyşana atýar.
 - Dronlara garşy aýratyn täsirli.
 
 ### C) REB (elektron böwet) bilen (dronlara garşy)
@@ -193,5 +200,7 @@ Bular hakyky FK-2000-de bar, ýöne simulýatorda **entek ýok ýa-da diňe gör
 
 ## 10. ÇALT MASLAHAT
 Synap görmek üçin iň çalt ýol:
-**ОСН пит → Агр → 27В → ВХОД → Боев вкл → БД → УстТрен (nyşan goş, СТАРТ) → РЛСН вкл →
-Подг ЛПУ → Дето Р → (РазрПуск ýananda) ПУСК TGT1.**
+**Raketa:** ОСН пит → Агр → 27В → ВХОД → Боев вкл → БД → УстТрен (nyşan goş, СТАРТ) → РЛСН вкл →
+**nyşana çep-klik (TGT1 belle)** → Подг ЛПУ → Дето Р → (РазрПуск ýananda) ПУСК TGT1.
+
+**Top (dron/ýakyn):** … → БД → ОЭО вкл → nyşana **sag-klik → ЦУ ОЭО** → (≤4 km) 🔥 ПУШКА ОГОНЬ.
