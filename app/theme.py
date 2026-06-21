@@ -128,10 +128,12 @@ NAV_SECTIONS = [
     {"id": "radar_search",   "icon": "📡", "label_tm": "Radar gözleg",       "label_ru": "Поиск РЛС"},
     {"id": "radar_classify", "icon": "🎯", "label_tm": "Nyşan analizi",      "label_ru": "Анализ целей"},
     {"id": "radar_phased",   "icon": "📶", "label_tm": "FAR şöhlesi",        "label_ru": "Луч ФАР"},
+    {"id": "fire_zone",      "icon": "🔥", "label_tm": "Poraženiýa zonasy",  "label_ru": "Зона поражения"},
     {"id": "divider3",   "type": "divider"},
     {"id": "skk",        "icon": "🖥️", "label_tm": "SKK dolandyryş",         "label_ru": "СКК управление"},
     {"id": "boevoy",     "icon": "🛡️", "label_tm": "Söweş maşyny",          "label_ru": "Боевая машина"},
     {"id": "upravleniye","icon": "🎮", "label_tm": "Dolandyryş paneli",     "label_ru": "Панель управления"},
+    {"id": "dolandyrysh_sim","icon": "🎛️", "label_tm": "Dolandyryş simulýatory","label_ru": "Симулятор управления"},
     {"id": "cabin_pano", "icon": "🏠", "label_tm": "Kabina panorama",      "label_ru": "Панорама кабины"},
     {"id": "simulator",  "icon": "🎮", "label_tm": "Simulýator",         "label_ru": "Симулятор"},
     {"id": "quiz",       "icon": "📝", "label_tm": "Synag / Test",        "label_ru": "Тест / Экзамен"},
@@ -167,6 +169,14 @@ RADAR_FILES = {
     "radar_search":   "deepseek_html_20260415_0ce9a6_ru.html",
     "radar_classify": "deepseek_html_20260416_1887fb_ru.html",
     "radar_phased":   "deepseek_html_20260416_e7581e_ru.html",
+}
+
+# ── Özbaşdak HTML programmalar (section_id → çeşme ýoly, base_dir-den) ──
+# Internetsiz işleýän standalone HTML faýllar. Build edilende html_apps
+# bukjasyna goýulýar (FK2000.spec datas), dev-de çeşme ýerinden açylýar.
+HTML_APPS = {
+    "fire_zone":       "fire_zone/radar_coverage_3d_ru.html",
+    "dolandyrysh_sim": "dolandyrysh_simulator.html",
 }
 
 def apply_window_theme(root):

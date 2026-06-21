@@ -22,6 +22,8 @@ a = Analysis(
         ('exe logo.png', '.'),
         ('exe_logo.ico', '.'),
         ('radargame', 'radargame'),
+        ('fire_zone/radar_coverage_3d_ru.html', 'html_apps'),
+        ('dolandyrysh_simulator.html', 'html_apps'),
     ],
     hiddenimports=['PIL', 'PIL._tkinter_finder', 'PIL.Image', 'PIL.ImageTk'],
     hookspath=[],

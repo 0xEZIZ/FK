@@ -11,7 +11,7 @@ import time
 import threading
 from pathlib import Path
 from PIL import Image, ImageTk
-from app.theme import COLORS, FONTS, SIZES, NAV_SECTIONS, DOC_FILES, RADAR_FILES, load_fonts, apply_window_theme
+from app.theme import COLORS, FONTS, SIZES, NAV_SECTIONS, DOC_FILES, RADAR_FILES, HTML_APPS, load_fonts, apply_window_theme
 from app.i18n import t
 from app.sidebar import Sidebar
 from app.doc_viewer import DocViewer
@@ -169,6 +169,8 @@ class MainWindow:
             self._show_upravleniye()
         elif section_id in RADAR_FILES:
             self._show_radar_html(section_id)
+        elif section_id in HTML_APPS:
+            self._show_html_app(section_id)
         elif section_id in DOC_FILES:
             self._show_doc(section_id)
 
@@ -372,6 +374,66 @@ class MainWindow:
                               bg=COLORS["accent"], cursor="hand2", padx=24, pady=8)
         reopen_btn.pack(pady=20)
         reopen_btn.bind("<Button-1>", lambda e: webbrowser.open(str(filepath)))
+        reopen_btn.bind("<Enter>", lambda e: reopen_btn.config(bg=COLORS["accent_dim"]))
+        reopen_btn.bind("<Leave>", lambda e: reopen_btn.config(bg=COLORS["accent"]))
+
+    def _show_html_app(self, section_id):
+        """Özbaşdak (internetsiz) HTML programmany brauzerde açýar — Poraženiýa
+        zonasy (3D) we Dolandyryş simulýatory üçin."""
+        rel = HTML_APPS.get(section_id, "")
+        if not rel:
+            return
+
+        # Build edilende html_apps bukjasynda, dev-de çeşme ýerinde
+        if getattr(sys, 'frozen', False):
+            filepath = Path(sys._MEIPASS) / "html_apps" / Path(rel).name
+        else:
+            filepath = self.base_dir / rel
+
+        # Bölüm ady we ikony NAV_SECTIONS-dan
+        section_name = section_id
+        icon = "🌐"
+        for item in NAV_SECTIONS:
+            if item.get("id") == section_id:
+                label_key = f"label_{self.lang}"
+                section_name = item.get(label_key, item.get("label_tm", section_id))
+                icon = item.get("icon", icon)
+                break
+
+        # Maglumat paneli (mazmun çarçuwasynda)
+        info_frame = tk.Frame(self.content_frame, bg=COLORS["bg_primary"])
+        info_frame.pack(fill=tk.BOTH, expand=True)
+        center = tk.Frame(info_frame, bg=COLORS["bg_primary"])
+        center.place(relx=0.5, rely=0.42, anchor="center")
+
+        if not filepath.exists():
+            tk.Label(center, text="⚠", font=("Segoe UI Emoji", 64),
+                     fg=COLORS["danger"], bg=COLORS["bg_primary"]).pack(pady=(0, 16))
+            tk.Label(center, text="HTML faýl tapylmady" if self.lang == "tm" else "HTML файл не найден",
+                     font=FONTS["h2"], fg=COLORS["danger"], bg=COLORS["bg_primary"]).pack()
+            tk.Label(center, text=str(filepath), font=FONTS["small"],
+                     fg=COLORS["text_muted"], bg=COLORS["bg_primary"]).pack(pady=(8, 0))
+            return
+
+        # Brauzerde aç (internetsiz, file:// arkaly)
+        import webbrowser
+        webbrowser.open(filepath.as_uri())
+
+        tk.Label(center, text=icon, font=("Segoe UI Emoji", 64),
+                 bg=COLORS["bg_primary"]).pack(pady=(0, 16))
+        tk.Label(center, text=section_name, font=FONTS["h1"],
+                 fg=COLORS["accent"], bg=COLORS["bg_primary"]).pack(pady=(0, 8))
+        tk.Label(center, text="Brauzerde açyldy" if self.lang == "tm" else "Открыто в браузере",
+                 font=FONTS["body_large"], fg=COLORS["text_secondary"],
+                 bg=COLORS["bg_primary"]).pack(pady=(0, 4))
+        tk.Label(center, text=filepath.name, font=FONTS["small"],
+                 fg=COLORS["text_muted"], bg=COLORS["bg_primary"]).pack()
+
+        reopen_btn = tk.Label(center, text="🔄  Täzeden aç" if self.lang == "tm" else "🔄  Открыть снова",
+                              font=FONTS["button"], fg=COLORS["bg_primary"],
+                              bg=COLORS["accent"], cursor="hand2", padx=24, pady=8)
+        reopen_btn.pack(pady=20)
+        reopen_btn.bind("<Button-1>", lambda e: webbrowser.open(filepath.as_uri()))
         reopen_btn.bind("<Enter>", lambda e: reopen_btn.config(bg=COLORS["accent_dim"]))
         reopen_btn.bind("<Leave>", lambda e: reopen_btn.config(bg=COLORS["accent"]))
 
