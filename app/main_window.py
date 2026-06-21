@@ -534,14 +534,14 @@ class MainWindow:
                 label_key = f"label_{qlang}"
                 section_labels[item["id"]] = item.get(label_key, item.get("label_tm", item["id"]))
 
-        # ── 🎖️ Serkerde AI karty (DOLY LOKAL — internetsiz, dokumentlerden) ──
+        # ── ★ Serkerde AI karty (DOLY LOKAL — internetsiz, dokumentlerden) ──
         # AI bulut däl: gözleg motory iň gabat gelýän dokument böleklerini tapýar.
         hits = self.search_engine.local_answer(query, max_lines=3, lang=qlang)
         if hits:
             ans_card = tk.Frame(inner, bg=COLORS["bg_card"],
                                 highlightbackground=COLORS["accent"], highlightthickness=2)
             ans_card.pack(fill=tk.X, pady=(0, 12))
-            hdr = "🎖️ Serkerde AI" if is_tm else "🎖️ Командир AI"
+            hdr = "★ Serkerde AI" if is_tm else "★ Командир AI"
             sub = "resminamalara esaslanýar" if is_tm else "на основе документов"
             tk.Label(ans_card, text=hdr, font=FONTS["h3"],
                      fg=COLORS["accent"], bg=COLORS["bg_card"],
