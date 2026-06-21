@@ -76,12 +76,10 @@ class MainWindow:
         # Surat keşi — logo diňe bir gezek ýüklenýär
         self._logo_cache = {}
 
-        # Navigasiýa taryhy (← Yza düwmesi üçin)
-        self._history = []            # öňki görnüşleri täzeden çyzýan funksiýalar
-        self._current_render = None   # häzirki görnüşi täzeden çyzýan funksiýa
+        # ← Yza düwmesi: diňe gözleg → bölüm geçişinde işleýär
+        self._search_return = None    # gözlege dolanmak üçin sorag (ýa None)
 
         self._build_ui()
-        self._current_render = lambda: self._render_section("home")
         self._show_home()
 
     # ── Search index-i background-da gurmak ───────────────
@@ -161,37 +159,27 @@ class MainWindow:
 
     # ── Navigasiýa ────────────────────────────────────────
     def _on_navigate(self, section_id):
-        """Sidebar-dan navigasiýa — taryha ýazýar, soňra çyzýar."""
-        self._push_current()
-        self._current_render = lambda: self._render_section(section_id)
+        """Sidebar-dan navigasiýa — ← Yza düwmesini gizleýär."""
+        self._search_return = None
         self._render_section(section_id)
         self._update_back_btn()
 
-    # ── Navigasiýa taryhy (← Yza) ─────────────────────────
-    def _push_current(self):
-        """Häzirki görnüşi taryha goşýar (täze görnüşe geçmezden öň)."""
-        if self._current_render is not None:
-            self._history.append(self._current_render)
-            if len(self._history) > 50:
-                self._history.pop(0)
-
+    # ── ← Yza: diňe gözleg → bölüm geçişinde işleýär ──────
     def _go_back(self):
-        """Öňki görnüşe dolanýar."""
-        if not self._history:
+        """Gözleg netijelerine dolanýar (gözlegden bölüme girilen bolsa)."""
+        q = self._search_return
+        if not q:
             return
-        fn = self._history.pop()
-        self._current_render = fn
-        try:
-            fn()
-        except Exception as e:
-            print("Yza dolanyşda ýalňyş:", e)
+        self._search_return = None
+        self._clear_content()
+        self._show_search_results(q)
         self._update_back_btn()
 
     def _update_back_btn(self):
-        """Taryh boş däl bolsa ← Yza düwmesini görkezýär."""
+        """← Yza düwmesini DIŇE gözlegden bölüme girilende görkezýär."""
         if not hasattr(self, "back_btn"):
             return
-        if self._history:
+        if self._search_return:
             self.back_btn.config(text="← Yza" if self.lang == "tm" else "← Назад")
             self.back_btn.place(x=SIZES["sidebar_width"] + 14, y=10)
             self.back_btn.lift()
@@ -244,7 +232,8 @@ class MainWindow:
         # DocViewer-iň docs_dir üýtgände file_cache awtomatik arassalanýar (property)
         self.doc_viewer.docs_dir = self.docs_dir
 
-        # Dil çalşanda häzirki görnüşi gaýtadan çyz (taryha goşmazdan)
+        # Dil çalşanda häzirki bölümi gaýtadan çyz, Yza düwmesini gizle
+        self._search_return = None
         self._render_section(self.sidebar._current_id)
         self._update_back_btn()
 
@@ -256,8 +245,7 @@ class MainWindow:
             print(f"[DEBUG] Indeks ululygy: {self.search_engine.total_entries}")
         except:
             pass
-        self._push_current()
-        self._current_render = lambda q=query: (self._clear_content(), self._show_search_results(q))
+        self._search_return = None   # gözleg sahypasynda Yza düwmesi bolmaly däl
         self._clear_content()
         self._show_search_results(query)
         self._update_back_btn()
@@ -550,15 +538,25 @@ class MainWindow:
                      fg=COLORS["text_muted"], bg=COLORS["bg_card"],
                      anchor="w", padx=12).pack(fill=tk.X, pady=(0, 6))
             for h in hits:
+                # Her jogap bölegi — basylanda kitapdaky şol ýere bökýär (highlight bilen)
+                hit = tk.Frame(ans_card, bg=COLORS["bg_card"], cursor="hand2")
+                hit.pack(fill=tk.X, pady=(2, 8))
                 friendly = section_labels.get(h.get("section_id", ""), h.get("heading", ""))
                 if friendly:
-                    tk.Label(ans_card, text=f"📄 {friendly}", font=FONTS["small"],
+                    tk.Label(hit, text=f"›  {friendly}", font=FONTS["small"],
                              fg="#9ACD32", bg=COLORS["bg_card"],
-                             anchor="w", padx=12).pack(fill=tk.X, pady=(4, 0))
-                tk.Label(ans_card, text=h["text"], font=FONTS["body"],
+                             anchor="w", padx=12).pack(fill=tk.X, pady=(2, 0))
+                tk.Label(hit, text=h["text"], font=FONTS["body"],
                          fg=COLORS["text_primary"], bg=COLORS["bg_card"],
                          anchor="w", padx=12, wraplength=720,
-                         justify=tk.LEFT).pack(fill=tk.X, pady=(0, 6))
+                         justify=tk.LEFT).pack(fill=tk.X, pady=(0, 2))
+                hsec = h.get("section_id", "")
+                hlang = h.get("lang", qlang)
+                hhead = h.get("heading", "")
+                jump = (lambda e, s=hsec, q=query, lg=hlang, hd=hhead:
+                        self._jump_to_doc(s, q, lg, hd))
+                for w in (hit, *hit.winfo_children()):
+                    w.bind("<Button-1>", jump)
 
         for r in results:
             card = tk.Frame(inner, bg=COLORS["bg_card"], cursor="hand2",
@@ -611,9 +609,9 @@ class MainWindow:
                            lambda e: canvas.yview_scroll(int(-1 * (e.delta / 120)), "units"))
 
     def _jump_to_doc(self, section_id, query=None, lang=None, heading=None):
-        """Gözleg netijesinden dokumente geçýär — taryha ýazyp (← Yza işlär)."""
-        self._push_current()
-        self._current_render = lambda: self._render_doc_jump(section_id, query, lang, heading)
+        """Gözleg netijesinden dokumente geçýär; ← Yza düwmesini açýar."""
+        if query:
+            self._search_return = query
         self._render_doc_jump(section_id, query, lang, heading)
         self._update_back_btn()
 

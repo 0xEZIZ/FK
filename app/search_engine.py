@@ -273,7 +273,8 @@ class SearchEngine:
         "razmer": "olceg", "razmery": "olceg", "gabarit": "olceg",
         "davlenie": "basys", "moshchnost": "kuwwat",
         # Tehnika atlary / abbreviaturalar
-        "rlsn": "rls", "boevoy": "sowes", "boevaya": "sowes", "boevoye": "sowes",
+        "rlsn": "rls", "rlso": "rls", "рлсн": "рлс", "рлсо": "рлс",
+        "boevoy": "sowes", "boevaya": "sowes", "boevoye": "sowes",
         "mashina": "masyn", "mashiny": "masyn", "bm": "sm",
         "raketa": "raketa", "rakety": "raketa", "raket": "raketa",
         "pushka": "top", "pushki": "top", "snaryad": "ok", "snaryady": "ok",
@@ -381,6 +382,11 @@ class SearchEngine:
         wants_number = ('?' in query) or any(t in qn for t in self._INTENT_WORDS)
         n_q = len(qwords)
 
+        # Niýet/maksat soragy ("esasy niýetlenişi", "näme üçin", "назначение")
+        purpose_query = any(p in qn for p in self._PURPOSE_Q)
+        # Soragdaky subýekt (rlsn/rlso) — dogry faýla gönükdirmek üçin
+        q_subjects = {v for k, v in self._SUBJECTS.items() if k in qn}
+
         scored: list[tuple[float, dict]] = []
         for entry, m in matched:
             distinct = set(m)
@@ -397,41 +403,147 @@ class SearchEngine:
             fterm = self._file_term(entry.get("section_id", ""))
             if any(len(w) >= 3 and w in fterm for w in distinct):
                 s += 2.5
-            # San/ölçeg soragy üçin sanly/birlikli setirler öňe
+            tl = entry["text"].lower()
+            tlnorm = self._normalize(entry["text"])
             tlen = len(entry["text"])
+            # Subýekt-faýl gabatlygy: "rlso" soragy 06_rlso faýlyna gönükdirilýär,
+            # "rlsn" → 05_rlsn. Nädogry radar faýly jezalandyrylýar.
+            sid = (entry.get("section_id", "") or "").lower()
+            subj_ok = (not q_subjects) or any(v in sid for v in q_subjects)
+            if q_subjects:
+                if any(v in sid for v in q_subjects):
+                    s += 6.0
+                elif 'rlsn' in sid or 'rlso' in sid:
+                    s -= 6.0
+            # Niýet/maksat soragy üçin: "Umumy maglumat / Назначение" bölümini
+            # we "niýetlenen / предназначен / служит" prosa setirlerini öňe çykar
+            if purpose_query:
+                if any(mk in tlnorm for mk in self._PURPOSE_MARK):
+                    s += 3.0
+                # Intro/назначение sözbaşysy — diňe degişli faýlda boost berilýär
+                if subj_ok and any(hk in heading_norm for hk in self._PURPOSE_HEAD):
+                    s += 8.0
+                # Tehniki hyzmat / ulanyş bölümleri esasy niýet däl
+                if any(neg in heading_norm for neg in self._PURPOSE_NEG):
+                    s -= 8.0
+                # Resminamanyň başyndaky abzaslar (intro = esasy niýet) güýçli öňe
+                # — käbir resminamada "Umumy maglumat" # başlyk däl (ýönekeý tekst)
+                if subj_ok:
+                    s += max(0.0, 8.0 - entry.get("line_num", 999) / 10.0)
+                if self._UNIT_RE.search(tl) and tlen < 60:
+                    s -= 2.0
+            # San/ölçeg soragy üçin sanly/birlikli setirler öňe
             if wants_number:
-                tl = entry["text"].lower()
                 if self._NUM_RE.search(tl):
                     s += 1.2
                     if self._UNIT_RE.search(tl):
                         s += 1.8
                         # Gysga spesifikasiýa setiri (mysal: "aralyk: ≥ 26 km")
-                        # — uzyn sanaw setirlerinden has gowy jogap
                         if tlen <= 140:
                             s += 2.5
             # Aşa uzyn enumerasiýa setirleri köplenç anyk jogap däl
-            if tlen > 220:
+            # (ýöne niýet soragynda doly sözlem gerek — jezalandyrmaýarys)
+            if tlen > 220 and not purpose_query:
                 s -= 1.5
             scored.append((s, entry))
         scored.sort(key=lambda x: -x[0])
 
+        # Her bölümden (heading) DIŇE BIR jogap — "bulam-bujar" bolmaz —
+        # we setir däl-de, faýldan bitewi abzas görkezilýär.
         out: list = []
-        seen: set = set()
+        seen_sec: set = set()
         for _, entry in scored:
-            txt = entry["text"].strip()
-            key = self._normalize(txt)
-            if txt and key not in seen:
-                seen.add(key)
-                out.append({
-                    "heading": entry.get("heading", ""),
-                    "text": txt,
-                    "section_id": entry.get("section_id", ""),
-                    "file": entry.get("file", ""),
-                    "lang": entry.get("lang", lang),
-                })
+            sec_key = (entry.get("file", ""), entry.get("heading", ""))
+            if sec_key in seen_sec:
+                continue
+            text = self._coherent_snippet(entry)
+            if not text:
+                continue
+            seen_sec.add(sec_key)
+            out.append({
+                "heading": entry.get("heading", ""),
+                "text": text,
+                "section_id": entry.get("section_id", ""),
+                "file": entry.get("file", ""),
+                "lang": entry.get("lang", lang),
+            })
             if len(out) >= max_lines:
                 break
         return out
+
+    # Niýet/maksat soragyny tanaýan sözler we abzas belgileri
+    _PURPOSE_Q = ('niyet', 'esasy', 'naznach', 'prednaznach', 'wezipe',
+                  'maksat', 'funks', 'rol ', 'name uc', 'предназнач', 'назначен')
+    _PURPOSE_MARK = ('prednaznach', 'niyetlen', 'wezipe', 'maksat',
+                     'amala asyr', 'upjun', 'mumkincilik ber', 'предназнач',
+                     'назначен', 'служит', 'обеспечивает', 'осуществляет',
+                     'выполняет', 'является', 'позволяет')
+    # Intro/maksat sözbaşylary (boost) we tehniki-hyzmat sözbaşylary (jeza)
+    _PURPOSE_HEAD = ('umumy maglumat', 'umumy', 'naznach', 'назначен',
+                     'общие свед', 'обще свед', 'niyet')
+    _PURPOSE_NEG = ('tehniki hyzmat', 'ulanys', 'эксплуатац', 'обслужив',
+                    'barlag tertib', 'hyzmaty')
+    # Soragdaky subýekt → faýl bölümi (latyn + kiril)
+    _SUBJECTS = {'rlsn': 'rlsn', 'rlso': 'rlso', 'рлсн': 'rlsn', 'рлсо': 'rlso'}
+
+    def _coherent_snippet(self, entry: dict, max_lines: int = 4,
+                          max_chars: int = 340) -> str:
+        """Faýldan gabat gelen setirden başlap bitewi abzas ýygnaýar.
+
+        Setir-setir bölek däl-de, okalýan doly jogap (suratlar/tablisa
+        bölüjiler taşlanýar, indiki sözbaşyda durýar).
+        """
+        root = self._docs_root()
+        lg = entry.get("lang", "")
+        fname = entry.get("file", "")
+        ln0 = entry.get("line_num", 0) - 1
+        try:
+            lines = (root / lg / fname).read_text(encoding="utf-8").splitlines()
+        except Exception:
+            return entry.get("text", "").strip()
+        if ln0 < 0 or ln0 >= len(lines):
+            return entry.get("text", "").strip()
+
+        parts: list[str] = []
+        total = 0
+        i = ln0
+        while i < len(lines) and len(parts) < max_lines:
+            raw = lines[i].strip()
+            i += 1
+            if not raw:
+                # Boş setir: doly sözlem ýygnalýança (≥40 simwol) dowam et —
+                # başlyk + soňky abzasy birikdirmek üçin
+                if parts and total >= 40:
+                    break
+                continue
+            if raw.startswith('!['):
+                continue           # surat
+            if set(raw) <= set('|:-= '):
+                continue           # tablisa bölüji / çyzyk
+            if raw.startswith('#'):
+                if parts and total >= 40:
+                    break          # indiki sözbaşy → dur
+                raw = raw.lstrip('#').strip()
+            # Bölüm bellikleri ("ГЛАВА1", "BAB 2", "UMUMY MAGLUMATLAR" ...) —
+            # bularyň özi jogap däl, hakyky abzasa geçýäris
+            low = raw.lower()
+            if (re.match(r'^(глава|bab|раздел|часть|bölüm|bolum)\b', low)
+                    or (raw.isupper() and len(raw) < 45)):
+                continue
+            if raw.startswith('|') and raw.endswith('|'):
+                cells = [c.strip().strip('*').strip()
+                         for c in raw.strip('|').split('|')]
+                cells = [c for c in cells if c]
+                raw = ' — '.join(cells)
+            raw = raw.replace('**', '').replace('`', '').strip()
+            if len(raw) < 2:
+                continue
+            parts.append(raw)
+            total += len(raw)
+            if total >= max_chars:
+                break
+        text = ' '.join(parts).strip()
+        return text or entry.get("text", "").strip()
 
     # ── RAG kontekst (zerur bolsa bulut LLM üçin; lang-aware) ──
     def get_context(self, query: str, max_chars: int = 9000, window: int = 3,
