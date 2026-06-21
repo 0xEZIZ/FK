@@ -844,7 +844,7 @@ const S = {
   // пусковые установки: 6 ЛПУ (P1-P6) + 6 ППУ (P7-P12)
   lpu:[], ppu:[],
   msgs:[], sweep:0, nextTid:1, nextMid:1,
-  lastSpawn:0, secAz:310,                   // азимут оси сектора РЛСН (плавно)
+  lastSpawn:0, nextSpawnGap:40, secAz:310,  // дежурство: пауза до след. случайной цели; азимут оси сектора РЛСН
   trainMode:'group',
   scenario:[
     {type:'Вертолет',    az:320, rng:28, alt:3000, spd:120, hdg:140},
@@ -902,10 +902,13 @@ function spawnTarget(forceType){
 function tgtById(id){ return S.targets.find(t=>t.id===id); }
 
 function updateTargets(dt){
-  if(S.rlso && now()-S.lastSpawn>6 && S.targets.length<7){
+  // Авто-цели появляются ТОЛЬКО в боевом дежурстве (БД) и изредка, непредсказуемо.
+  // В обычном режиме (без БД) цели добавляются вручную через УстТрен (СТАРТ).
+  if(S.bd && S.rlso && S.targets.length<6 && now()-S.lastSpawn>S.nextSpawnGap){
     const dr = Math.random()<0.45;          // часто появляются БПЛА
     spawnTarget(dr?'БПЛА':null); S.lastSpawn=now();
-    log(dr?'Обнаружен БПЛА (малая цель)':'Обнаружена новая цель','warn');
+    S.nextSpawnGap = 30 + Math.random()*40; // следующая случайная цель через 30–70 c
+    log(dr?'Дежурство: обнаружен БПЛА (малая цель)':'Дежурство: обнаружена новая цель','warn');
   }
   for(const t of S.targets){
     // ── РЭБ/Помеха: подавление БПЛА в радиусе ──
@@ -1367,9 +1370,9 @@ function tryToggle(key, label){
   if(key==='bd'){
     // переключение режима: нельзя при ракете в воздухе
     if(!S.bd && S.missiles.length){ log('Смена режима невозможна: ракета в воздухе','warn'); return; }
-    S.bd=!S.bd; log(S.bd?'Режим работы переключен → БР':'Режим → ТО'); return;
+    S.bd=!S.bd; if(S.bd){S.lastSpawn=now(); S.nextSpawnGap=30+Math.random()*40;} log(S.bd?'Режим работы переключен → БР (боевое дежурство)':'Режим → ТО'); return;
   }
-  if(key==='rlso'){ S.rlso=!S.rlso; if(S.rlso)S.lastSpawn=now()-7; log(S.rlso?'РЛСО включена — поиск':'РЛСО выключена'); return; }
+  if(key==='rlso'){ S.rlso=!S.rlso; if(S.rlso){S.lastSpawn=now(); S.nextSpawnGap=30+Math.random()*40;} log(S.rlso?'РЛСО включена — поиск':'РЛСО выключена'); return; }
   if(key==='rlsn'){ S.rlsn=!S.rlsn; log(S.rlsn?'РЛСН включена — сопровождение':'РЛСН выключена'); return; }
   if(key==='oeo'){ S.oeo=!S.oeo; log(S.oeo?'ОЭО включена — оптич. сопровождение (день/ночь)':'ОЭО выключена'); return; }
   if(key==='jam'){ S.jammer=!S.jammer; log(S.jammer?'Помеха (РЭБ) АКТИВНА — подавление БПЛА':'Помеха (РЭБ) выключена','warn'); return; }

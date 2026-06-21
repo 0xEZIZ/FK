@@ -131,8 +131,10 @@ uçýan raketanyň fazasy. **Sag-klik → sopровождeniýä gatyşmak mený
 1. **Elektrik**: ОСН пит → Агр → 27В → ВХОД.
 2. **Боев вкл** — ulgamy işlet.
 3. **БД** — söweş tertibine geç (РежРабот «ТО»→«БР-БД» bolýar).
-4. **РЛСО вкл** — gözleg radary, nyşanlar peýda bolup başlaýar.
-   *(ýa-da)* **УстТрен** → nyşan goş (görnüş/azimut/aralyk/beýiklik/tizlik) → **СТАРТ**.
+4. **РЛСО вкл** — gözleg radary işleýär. **Nyşanlar awtomat çykmaýar** — olary özüň çykarmaly:
+   **УстТрен** → nyşan goş (görnüş/azimut/aralyk/beýiklik/tizlik) → **СТАРТ**.
+   *(Diňe **БД söweş nobatçylygynda (боевое дежурство)** käwagt garaşylmadyk nyşan öz-özi peýda
+   bolýar — 30–70 sek aralykda, seýrek we tötänleýin. БД ýapyk wagty awtomat nyşan ýok.)*
 5. **РЛСН вкл** — naprawleniýe radary; TGT1/TGT2 awtomat bellenýär (ýa-da radarda/tablisada özüň belle).
 6. **Подг ЛПУ** we/ýa **Подг ППУ** — raketany taýýarla (öýjük ýaşyl→sary «ГОТОВА»).
 7. **Дето Р** — predohraniteli aýyr (howpsuzlyk).
