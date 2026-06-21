@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FK-2000 · ФАР — формирование и электронное управление лучом</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+        background: linear-gradient(160deg, #070b14 0%, #0d1426 60%, #0a1322 100%);
+        color: #c8d6f0; min-height: 100vh; padding: 64px 22px 40px;
+    }
+    /* ── Премиум-заголовок ── */
+    .app-title { position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+        text-align: center; z-index: 20; pointer-events: none; user-select: none; }
+    .app-title .wordmark { font-size: 1.7rem; font-weight: 700; letter-spacing: 0.4em;
+        padding-left: 0.4em; color: #e2ecff; line-height: 1;
+        text-shadow: 0 0 22px rgba(86,140,235,0.45), 0 2px 7px rgba(0,0,0,0.65); }
+    .app-title .wordmark b { color: #6fa0ff; }
+    .app-title .rule { width: 220px; height: 1px; margin: 7px auto 5px;
+        background: linear-gradient(90deg, transparent, #3f63b8 16%, #7fa8ff 50%, #3f63b8 84%, transparent); }
+    .app-title .subtitle { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.22em;
+        padding-left: 0.22em; text-transform: uppercase; color: #93acdb; }
+
+    .credit { position: fixed; left: 18px; bottom: 13px; z-index: 20;
+        font-size: 0.72rem; letter-spacing: 0.05em; color: #6f86b3;
+        pointer-events: none; user-select: none; text-shadow: 0 1px 4px rgba(0,0,0,0.75); }
+    .credit b { color: #b6ceff; font-weight: 600; }
+
+    .card { max-width: 1320px; margin: 0 auto;
+        background: rgba(12, 18, 32, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border: 1px solid #2a3f6d; border-radius: 22px;
+        box-shadow: 0 18px 44px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(60,90,150,0.25);
+        padding: 22px 24px 26px; }
+    .card-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+        border-bottom: 1px solid #1f3460; padding-bottom: 12px; margin-bottom: 18px; }
+    .card-head h1 { font-size: 1.18rem; font-weight: 500; letter-spacing: 0.4px; color: #b6ceff; }
+    .card-head .tag { font-size: 0.7rem; color: #8fb0e0; background: #14213f;
+        border: 1px solid #2f4a7a; border-radius: 40px; padding: 3px 12px; margin-left: auto; }
+    .card-head .desc { flex-basis: 100%; font-size: 0.82rem; color: #8aa2cc;
+        border-left: 3px solid #2f7cf0; padding-left: 14px; margin-top: 4px; }
+
+    .main-panel { display: flex; flex-wrap: wrap; gap: 18px; }
+    .vis-col { flex: 2; min-width: 540px; display: flex; flex-direction: column; gap: 18px; }
+    .control-col { flex: 1.1; min-width: 290px; }
+
+    .pane { background: rgba(10,16,30,0.6); border: 1px solid #243a64;
+        border-radius: 16px; padding: 14px 16px 12px;
+        box-shadow: inset 0 0 26px rgba(0,0,0,0.4); }
+    .pane-head { display: flex; justify-content: space-between; align-items: center;
+        color: #acc4ec; font-size: 0.82rem; margin-bottom: 9px; }
+    .pane-head .badge { font-size: 0.72rem; color: #cfe0ff; background: #1a2c4c;
+        border: 1px solid #345787; border-radius: 30px; padding: 2px 11px; }
+    canvas { display: block; margin: 0 auto; border-radius: 12px; background: #040810;
+        box-shadow: 0 0 0 1px #233c60, inset 0 0 22px #000; width: 100%; height: auto; }
+    #arrayCanvas { aspect-ratio: 1/1; }
+    #beamCanvas  { aspect-ratio: 1.18/1; }
+
+    .legend { display: flex; align-items: center; gap: 14px; margin-top: 9px;
+        flex-wrap: wrap; font-size: 0.72rem; color: #8aa2cc; }
+    .phase-bar { width: 130px; height: 12px; border-radius: 20px; border: 1px solid #345787;
+        background: linear-gradient(to right,#ff3b3b,#ffe23b,#3bff7a,#3be0ff,#3b6bff,#e03bff,#ff3b3b); }
+    .legend .sw { width: 22px; height: 3px; border-radius: 3px; display: inline-block; }
+
+    .control-col .pane { padding: 16px; }
+    .ctl-title { color: #cfe0ff; font-size: 0.96rem; font-weight: 500;
+        border-bottom: 1px dashed #34527f; padding-bottom: 10px; margin-bottom: 16px; }
+    .slider-group { margin-bottom: 18px; }
+    .slider-group label { display: flex; justify-content: space-between; align-items: center;
+        color: #aec4ea; font-size: 0.82rem; margin-bottom: 7px; letter-spacing: 0.2px; }
+    .slider-group input[type=range] { width: 100%; height: 5px; border-radius: 10px;
+        background: #16263f; accent-color: #6fa0ff; cursor: pointer; }
+    .val { font-family: 'Cascadia Code','JetBrains Mono',monospace; font-size: 0.78rem;
+        color: #cfe6ff; background: #15243f; padding: 2px 11px; border-radius: 30px; border: 1px solid #2a4670; }
+    .note { font-size: 0.7rem; color: #6f88b4; margin-top: 4px; }
+
+    .readout { background: #0a1626; border: 1px solid #25456e; border-radius: 14px;
+        padding: 12px 14px; margin: 4px 0 18px; }
+    .readout .row { display: flex; justify-content: space-between; align-items: center;
+        color: #a8c0e6; font-size: 0.82rem; padding: 4px 0; }
+    .readout .row + .row { border-top: 1px solid #142540; }
+
+    .btn-row { display: flex; gap: 10px; margin: 6px 0 14px; }
+    button { flex: 1; background: #15233f; border: 1px solid #345787; color: #d6e6ff;
+        padding: 9px 12px; border-radius: 30px; font-size: 0.82rem; cursor: pointer;
+        transition: all 0.15s; letter-spacing: 0.3px; }
+    button:hover { background: #1e3661; border-color: #6fa0ff; box-shadow: 0 0 12px rgba(47,124,240,0.4); }
+    button.primary { background: #1c3f33; border-color: #2f7c58; color: #c6f5da; }
+    button.primary:hover { background: #245038; border-color: #39d98a; box-shadow: 0 0 12px rgba(57,217,138,0.4); }
+
+    .info { background: #0a1626; border-left: 3px solid #2f7cf0; border-radius: 12px;
+        padding: 13px 15px; margin-top: 4px; }
+    .info h4 { color: #cfe0ff; font-size: 0.82rem; font-weight: 600; margin-bottom: 7px; letter-spacing: 0.3px; }
+    .info p { color: #93acd6; font-size: 0.78rem; line-height: 1.5; margin: 4px 0; }
+    .info code { font-family: 'Cascadia Code','JetBrains Mono',monospace; color: #9fd0ff;
+        background: #10203a; padding: 1px 6px; border-radius: 6px; font-size: 0.74rem; }
+
+    @media (max-width: 980px) {
+        .vis-col, .control-col { min-width: 100%; }
+        .app-title .wordmark { font-size: 1.3rem; letter-spacing: 0.28em; padding-left: 0.28em; }
+        .credit { display: none; }
+    }
+</style>
+</head>
+<body>
+
+<div class="app-title">
+    <div class="wordmark">FK<b>-</b>2000</div>
+    <div class="rule"></div>
+    <div class="subtitle">ФАР · электронное управление лучом</div>
+</div>
+
+<div class="credit">Разработчик:&nbsp; <b>Эзиз Ысмаилов</b></div>
+
+<div class="card">
+    <div class="card-head">
+        <h1>Фазированная антенная решётка (ФАР / АФАР)</h1>
+        <span class="tag">C-диапазон · РЛС обнаружения/наведения FK-2000</span>
+        <div class="desc">Управление разностью фаз Δφ между соседними элементами поворачивает луч
+            без механического вращения антенны. ДН пересчитывается в реальном времени.</div>
+    </div>
+
+    <div class="main-panel">
+        <!-- Визуализация -->
+        <div class="vis-col">
+            <div class="pane">
+                <div class="pane-head">
+                    <span>Полотно излучателей N×N — цвет = фаза элемента (0…2π)</span>
+                    <span class="badge" id="arraySizeLabel">12 × 12</span>
+                </div>
+                <canvas id="arrayCanvas" width="540" height="540"></canvas>
+                <div class="legend">
+                    <span class="phase-bar"></span>
+                    <span>фаза 0 → 2π</span>
+                    <span style="margin-left:auto;color:#c9b06a;">— направление сканирования</span>
+                </div>
+            </div>
+            <div class="pane">
+                <div class="pane-head">
+                    <span>Диаграмма направленности — сечение в плоскости сканирования</span>
+                    <span class="badge" id="beamDirDisplay">θ = 0.0°</span>
+                </div>
+                <canvas id="beamCanvas" width="560" height="475"></canvas>
+                <div class="legend">
+                    <span><span class="sw" style="background:#39d98a;"></span> главный лепесток</span>
+                    <span><span class="sw" style="background:#c9b06a;"></span> ось луча</span>
+                    <span style="margin-left:auto;">кольца — норм. амплитуда (0…1)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Управление -->
+        <div class="control-col">
+            <div class="pane">
+                <div class="ctl-title">Управление разностью фаз Δφ</div>
+
+                <div class="slider-group">
+                    <label>Частота f <span class="val" id="freqVal">6.00 ГГц</span></label>
+                    <input type="range" id="freqSlider" min="1.0" max="8.0" value="6.0" step="0.1">
+                    <div class="note">λ = c/f, шаг решётки d = λ/2 (без побочных лепестков)</div>
+                </div>
+
+                <div class="slider-group">
+                    <label>Δφx — сдвиг по X <span class="val" id="dphixVal">0.0°</span></label>
+                    <input type="range" id="dphixSlider" min="-180" max="180" value="0" step="0.5">
+                    <div class="note">разность фаз между соседними столбцами</div>
+                </div>
+
+                <div class="slider-group">
+                    <label>Δφy — сдвиг по Y <span class="val" id="dphiyVal">0.0°</span></label>
+                    <input type="range" id="dphiySlider" min="-180" max="180" value="0" step="0.5">
+                    <div class="note">разность фаз между соседними строками</div>
+                </div>
+
+                <div class="slider-group">
+                    <label>Размер решётки N <span class="val" id="nVal">12</span></label>
+                    <input type="range" id="nSlider" min="4" max="20" value="12" step="1">
+                    <div class="note">N × N элементов — определяет ширину луча</div>
+                </div>
+
+                <div class="readout">
+                    <div class="row"><span>Угол отклонения θ (от нормали)</span><span class="val" id="calcTheta">0.0°</span></div>
+                    <div class="row"><span>Азимут плоскости φ</span><span class="val" id="calcPhi">0.0°</span></div>
+                    <div class="row"><span>Ширина луча Δθ (−3 дБ)</span><span class="val" id="bwVal">8.5°</span></div>
+                    <div class="row"><span>Уровень боковых (УБЛ)</span><span class="val" id="sllVal">−13.2 дБ</span></div>
+                    <div class="row"><span>λ / d</span><span class="val" id="lambdaInfo">0.050 / 0.025 м</span></div>
+                </div>
+
+                <div class="btn-row">
+                    <button id="resetBtn">Сброс (Δφ = 0)</button>
+                    <button id="defaultBtn" class="primary">Типовое отклонение</button>
+                </div>
+
+                <div class="info">
+                    <h4>Принцип электронного сканирования</h4>
+                    <p>Фаза элемента: <code>ψ(m,n) = m·Δφx + n·Δφy</code></p>
+                    <p>Связь с углом: <code>Δφ = −k·d·sinθ</code>, &nbsp;<code>k = 2π/λ</code></p>
+                    <p>Луч формируется там, где волны элементов синфазны. Меняя Δφ, поворачиваем
+                       луч за микросекунды — без поворота антенны.</p>
+                    <p>При отклонении луч <b>расширяется</b> как <code>Δθ ∝ 1/cosθ</code> (потери сканирования);
+                       рабочий сектор ФАР ограничен ≈ ±60°.</p>
+                    <p>Шаг <code>d = λ/2</code> исключает побочные (grating) лепестки; УБЛ
+                       равномерной решётки ≈ −13 дБ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function(){
+    "use strict";
+    const C = 3e8;
+    const $ = id => document.getElementById(id);
+
+    const arrayCanvas = $('arrayCanvas'), beamCanvas = $('beamCanvas');
+    const ax = arrayCanvas.getContext('2d'), bx = beamCanvas.getContext('2d');
+    const freqSlider=$('freqSlider'), dphixSlider=$('dphixSlider'), dphiySlider=$('dphiySlider'), nSlider=$('nSlider');
+
+    let frequency = 6.0e9, deltaPhiXDeg = 0, deltaPhiYDeg = 0, N = 12;
+    let lambda = C/frequency, k = 2*Math.PI/lambda, d = lambda/2;
+    let theta = 0, phi = 0;                 // угол отклонения и азимут плоскости (град)
+    let positions = [], phases = [];
+    const SAMPLES = 361;
+    let pattern = new Float32Array(SAMPLES);
+    let psiPeak = 0, beamWidth = 0, sllDb = 0;
+
+    const SCAN_LIMIT = 60;                  // рабочий сектор ФАР, ±°
+
+    function derived(){
+        lambda = C/frequency; k = 2*Math.PI/lambda; d = lambda/2;
+        $('lambdaInfo').innerText = `${lambda.toFixed(3)} / ${d.toFixed(3)} м`;
+    }
+    function genPositions(n){
+        const p=[], off=(n-1)*d/2;
+        for(let i=0;i<n;i++) for(let j=0;j<n;j++) p.push({x:i*d-off, y:j*d-off});
+        return p;
+    }
+    // Δφ → угол отклонения θ (от нормали) и азимут плоскости φ
+    function anglesFromPhase(){
+        const dx = deltaPhiXDeg*Math.PI/180, dy = deltaPhiYDeg*Math.PI/180;
+        const kd = k*d;                     // = π при d=λ/2
+        const u = -dx/kd, v = -dy/kd;       // направляющие косинусы (x,y)
+        let sinT = Math.hypot(u,v);
+        let th = Math.asin(Math.min(1, sinT))*180/Math.PI;
+        if (th > SCAN_LIMIT) th = SCAN_LIMIT;   // рабочий сектор ±60°
+        const ph = (sinT>1e-9) ? Math.atan2(v,u)*180/Math.PI : 0;
+        return { th, ph };
+    }
+    function phasesFromAngles(){
+        const tR=theta*Math.PI/180, pR=phi*Math.PI/180;
+        const ux=Math.sin(tR)*Math.cos(pR), uy=Math.sin(tR)*Math.sin(pR);
+        return positions.map(p=>{
+            let ph = -k*(p.x*ux + p.y*uy);
+            return ((ph%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+        });
+    }
+    // ДН в плоскости X–Z (сечение через нормаль и ось X решётки).
+    // Луч всегда виден как карандашный лепесток; пик там, где ψ совпадает с проекцией луча.
+    function computePattern(){
+        const tR=theta*Math.PI/180, pR=phi*Math.PI/180;
+        const uxb=Math.sin(tR)*Math.cos(pR), uyb=Math.sin(tR)*Math.sin(pR);
+        const ntot=positions.length;
+        const pat=new Float32Array(SAMPLES);
+        for(let i=0;i<SAMPLES;i++){
+            const psi=(-90 + i*180/(SAMPLES-1))*Math.PI/180;
+            const uxo=Math.sin(psi);
+            let re=0, im=0;
+            for(const p of positions){
+                const ph=k*(p.x*(uxo-uxb) + p.y*(0-uyb));
+                re+=Math.cos(ph); im+=Math.sin(ph);
+            }
+            pat[i]=Math.hypot(re,im)/ntot;
+        }
+        return pat;
+    }
+    // Характеристики луча: положение пика, ширина −3 дБ, УБЛ
+    function analysePattern(){
+        let peak=0, pi=0;
+        for(let i=0;i<SAMPLES;i++) if(pattern[i]>peak){peak=pattern[i]; pi=i;}
+        psiPeak = -90 + pi*180/(SAMPLES-1);
+        const half = peak/Math.SQRT2;       // −3 дБ
+        let li=pi, ri=pi;
+        while(li>0 && pattern[li]>half) li--;
+        while(ri<SAMPLES-1 && pattern[ri]>half) ri++;
+        beamWidth = (ri-li)*180/(SAMPLES-1);
+        // УБЛ: максимум вне главного лепестка
+        let side=0;
+        for(let i=0;i<SAMPLES;i++){ if(i<li-1||i>ri+1){ if(pattern[i]>side) side=pattern[i]; } }
+        sllDb = (side>0 && peak>0) ? 20*Math.log10(side/peak) : -40;
+    }
+
+    /* ── Полотно излучателей ── */
+    function drawArray(){
+        const w=arrayCanvas.width, h=arrayCanvas.height;
+        ax.clearRect(0,0,w,h);
+        if(!positions.length) return;
+        let mnX=Infinity,mxX=-Infinity,mnY=Infinity,mxY=-Infinity;
+        positions.forEach(p=>{mnX=Math.min(mnX,p.x);mxX=Math.max(mxX,p.x);mnY=Math.min(mnY,p.y);mxY=Math.max(mxY,p.y);});
+        const m=d*0.8, pMnX=mnX-m,pMxX=mxX+m,pMnY=mnY-m,pMxY=mxY+m;
+        const sc=Math.min((w-50)/(pMxX-pMnX),(h-50)/(pMxY-pMnY));
+        const ox=(w-(pMxX-pMnX)*sc)/2, oy=(h-(pMxY-pMnY)*sc)/2;
+        const TX=x=>ox+(x-pMnX)*sc, TY=y=>oy+(y-pMnY)*sc;
+        // сетка
+        ax.strokeStyle="#162a47"; ax.lineWidth=0.8;
+        for(let i=0;i<=N;i++){
+            const gx=TX(mnX-m+i*(mxX-mnX+2*m)/N);
+            ax.beginPath(); ax.moveTo(gx,TY(pMnY)); ax.lineTo(gx,TY(pMxY)); ax.stroke();
+            const gy=TY(mnY-m+i*(mxY-mnY+2*m)/N);
+            ax.beginPath(); ax.moveTo(TX(pMnX),gy); ax.lineTo(TX(pMxX),gy); ax.stroke();
+        }
+        const r=Math.max(3.5, sc*d*0.26);
+        positions.forEach((p,idx)=>{
+            const hue=(phases[idx]/(2*Math.PI))*360;
+            const cx=TX(p.x), cy=TY(p.y);
+            ax.shadowColor=`hsl(${hue},85%,65%)`; ax.shadowBlur=10;
+            ax.beginPath(); ax.arc(cx,cy,r,0,2*Math.PI);
+            ax.fillStyle=`hsl(${hue},88%,58%)`; ax.fill();
+            ax.shadowBlur=0; ax.lineWidth=1; ax.strokeStyle="#0a1322"; ax.stroke();
+            ax.beginPath(); ax.arc(cx,cy,r*0.4,0,2*Math.PI); ax.fillStyle="#ffffffcc"; ax.fill();
+        });
+        // стрелка направления сканирования
+        const cx0=TX(0), cy0=TY(0);
+        const tR=theta*Math.PI/180, pR=phi*Math.PI/180;
+        const len=Math.min(w,h)*0.34*Math.sin(tR)+6;
+        const axx=cx0+Math.cos(pR)*len, ayy=cy0+Math.sin(pR)*len;
+        ax.strokeStyle="#c9b06a"; ax.lineWidth=3; ax.shadowBlur=14; ax.shadowColor="#e6c878";
+        ax.beginPath(); ax.moveTo(cx0,cy0); ax.lineTo(axx,ayy); ax.stroke();
+        const ang=Math.atan2(ayy-cy0,axx-cx0), as=11;
+        if(theta>0.3){
+            ax.beginPath(); ax.moveTo(axx,ayy);
+            ax.lineTo(axx-as*Math.cos(ang-0.7), ayy-as*Math.sin(ang-0.7));
+            ax.lineTo(axx-as*Math.cos(ang+0.7), ayy-as*Math.sin(ang+0.7));
+            ax.closePath(); ax.fillStyle="#e6c878"; ax.fill();
+        }
+        ax.shadowBlur=0;
+    }
+
+    /* ── ДН (верхний полусектор, нормаль вверх) ── */
+    function drawBeam(){
+        const w=beamCanvas.width, h=beamCanvas.height;
+        bx.clearRect(0,0,w,h);
+        const cx=w/2, cy=h*0.93, R=Math.min(w/2.05, h*0.86);
+        bx.font="11px 'Segoe UI'";
+        // кольца амплитуды
+        bx.strokeStyle="#1d3556"; bx.lineWidth=1;
+        for(const lv of [0.25,0.5,0.75,1.0]){
+            bx.beginPath(); bx.arc(cx,cy,R*lv,Math.PI,2*Math.PI); bx.stroke();
+        }
+        bx.fillStyle="#5d77a4";
+        for(const lv of [0.5,1.0]) bx.fillText(lv.toFixed(2), cx+4, cy-R*lv+12);
+        // угловые лучи и подписи ψ
+        for(let psi=-90; psi<=90; psi+=15){
+            const a=(psi-90)*Math.PI/180;
+            const x2=cx+Math.cos(a)*R, y2=cy+Math.sin(a)*R;
+            bx.beginPath(); bx.moveTo(cx,cy); bx.lineTo(x2,y2);
+            bx.strokeStyle = (psi%30===0)? "#21406a" : "#15294a"; bx.stroke();
+            if(psi%30===0){
+                const lx=cx+Math.cos(a)*(R+20), ly=cy+Math.sin(a)*(R+20);
+                bx.fillStyle="#7f9fcf";
+                bx.fillText((psi>0?"+":"")+psi+"°", lx-11, ly+4);
+            }
+        }
+        // граница рабочего сектора ±60°
+        bx.setLineDash([5,5]); bx.strokeStyle="#5a4a2a";
+        for(const s of [-SCAN_LIMIT, SCAN_LIMIT]){
+            const a=(s-90)*Math.PI/180;
+            bx.beginPath(); bx.moveTo(cx,cy); bx.lineTo(cx+Math.cos(a)*R, cy+Math.sin(a)*R); bx.stroke();
+        }
+        bx.setLineDash([]);
+        // нормаль (boresight)
+        bx.setLineDash([3,4]); bx.strokeStyle="#39507a";
+        bx.beginPath(); bx.moveTo(cx,cy); bx.lineTo(cx,cy-R); bx.stroke(); bx.setLineDash([]);
+        // кривая ДН
+        bx.beginPath();
+        for(let i=0;i<SAMPLES;i++){
+            const psi=-90+i*180/(SAMPLES-1);
+            const a=(psi-90)*Math.PI/180, rr=pattern[i]*R;
+            const x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a);
+            i?bx.lineTo(x,y):bx.moveTo(x,y);
+        }
+        bx.strokeStyle="#39d98a"; bx.lineWidth=2.6;
+        bx.shadowBlur=12; bx.shadowColor="#39d98a"; bx.stroke();
+        bx.lineTo(cx,cy); bx.closePath();
+        bx.fillStyle="rgba(57,217,138,0.12)"; bx.fill(); bx.shadowBlur=0;
+        // ось главного луча
+        const ab=(psiPeak-90)*Math.PI/180;
+        bx.beginPath(); bx.moveTo(cx,cy); bx.lineTo(cx+Math.cos(ab)*R, cy+Math.sin(ab)*R);
+        bx.strokeStyle="#c9b06a"; bx.lineWidth=2; bx.shadowBlur=10; bx.shadowColor="#e6c878"; bx.stroke();
+        bx.shadowBlur=0;
+        // маркер пика
+        const pr=R*(pattern.length?Math.max(...pattern):1);
+        bx.beginPath(); bx.arc(cx+Math.cos(ab)*pr, cy+Math.sin(ab)*pr, 5,0,2*Math.PI);
+        bx.fillStyle="#ffd966"; bx.shadowBlur=14; bx.shadowColor="#ffbf47"; bx.fill(); bx.shadowBlur=0;
+    }
+
+    function update(){
+        derived();
+        const a = anglesFromPhase(); theta=a.th; phi=a.ph;
+        positions = genPositions(N);
+        phases = phasesFromAngles();
+        pattern = computePattern();
+        analysePattern();
+        drawArray(); drawBeam();
+        $('arraySizeLabel').innerText = `${N} × ${N}`;
+        $('calcTheta').innerText = theta.toFixed(1)+'°';
+        $('calcPhi').innerText = phi.toFixed(1)+'°';
+        $('bwVal').innerText = (beamWidth>0?beamWidth.toFixed(1):'—')+'°';
+        $('sllVal').innerText = (isFinite(sllDb)?sllDb.toFixed(1):'—')+' дБ';
+        $('beamDirDisplay').innerText = `θ = ${theta.toFixed(1)}°  ·  φ = ${phi.toFixed(0)}°`;
+    }
+    function syncUI(){
+        $('freqVal').innerText=(frequency/1e9).toFixed(2)+' ГГц';
+        $('dphixVal').innerText=deltaPhiXDeg.toFixed(1)+'°';
+        $('dphiyVal').innerText=deltaPhiYDeg.toFixed(1)+'°';
+        $('nVal').innerText=N;
+    }
+
+    freqSlider.oninput  =()=>{frequency=parseFloat(freqSlider.value)*1e9; syncUI(); update();};
+    dphixSlider.oninput =()=>{deltaPhiXDeg=parseFloat(dphixSlider.value); syncUI(); update();};
+    dphiySlider.oninput =()=>{deltaPhiYDeg=parseFloat(dphiySlider.value); syncUI(); update();};
+    nSlider.oninput     =()=>{N=parseInt(nSlider.value,10); syncUI(); update();};
+    $('resetBtn').onclick=()=>{dphixSlider.value="0"; dphiySlider.value="0"; deltaPhiXDeg=0; deltaPhiYDeg=0; syncUI(); update();};
+    $('defaultBtn').onclick=()=>{
+        freqSlider.value="6.0"; dphixSlider.value="90"; dphiySlider.value="0"; nSlider.value="14";
+        frequency=6.0e9; deltaPhiXDeg=90; deltaPhiYDeg=0; N=14; syncUI(); update();
+    };
+    window.addEventListener('resize', update);
+
+    syncUI(); update();
+})();
+</script>
+</body>
+</html>
