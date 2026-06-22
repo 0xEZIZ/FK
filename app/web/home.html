@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="tm">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FK-2000 Bilim Merkezi</title>
+<style>
+  /* ===== FK-2000 — Executive (harby haki + brass), arka fon radar ===== */
+  :root{
+    --bg-0:#080b06; --bg-1:#0d130a; --bg-2:#131b0e;
+    --khaki:#7c8a52; --khaki-l:#a7b676; --olive-d:#26331a;
+    --gold:#cca94f; --gold-l:#ecd089;
+    --line:rgba(140,160,90,.18);
+    --text:#eaf0df; --text-dim:#9bab84; --text-mute:#69784e;
+    --ok:#6fbf63; --warn:#e0b85a; --bad:#e06a6a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",Roboto,system-ui,sans-serif; color:var(--text); overflow:hidden;
+    background:
+      radial-gradient(140% 90% at 85% -10%, rgba(124,138,82,.18), transparent 45%),
+      radial-gradient(120% 80% at 0% 110%, rgba(204,169,79,.07), transparent 45%),
+      linear-gradient(160deg,var(--bg-1),var(--bg-0));
+  }
+  #bgradar{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
+  .app{display:grid; grid-template-columns:268px 1fr; grid-template-rows:minmax(0,1fr); height:100%; position:relative; z-index:1}
+
+  /* sidebar */
+  aside{
+    background:linear-gradient(180deg,rgba(19,27,14,.9),rgba(8,11,6,.9));
+    backdrop-filter:blur(10px); border-right:1px solid var(--line);
+    display:flex; flex-direction:column; padding:20px 14px;
+    min-height:0; overflow:hidden;
+  }
+  .logo{display:flex; align-items:center; justify-content:center; padding:4px 8px 16px; border-bottom:1px solid var(--line)}
+  #brandLogo{width:215px; max-width:100%; height:auto; filter:drop-shadow(0 5px 16px rgba(0,0,0,.55))}
+  nav{margin-top:10px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; flex:1; min-height:0; padding-right:4px}
+  nav::-webkit-scrollbar{width:8px}
+  nav::-webkit-scrollbar-thumb{background:rgba(140,160,90,.25);border-radius:4px}
+  nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:9px;cursor:pointer;
+    color:var(--text-dim);font-size:13px;letter-spacing:.3px;transition:.15s; border:1px solid transparent}
+  nav a .i{width:24px;height:24px;flex:none;display:grid;place-items:center;opacity:.85}
+  nav a .i svg{width:23px;height:23px}
+  nav a:hover{background:rgba(140,160,90,.12); color:var(--text)}
+  nav a:hover .i{opacity:1}
+  nav a.active{background:linear-gradient(90deg,rgba(204,169,79,.18),rgba(204,169,79,.02));
+    color:var(--gold-l); border-color:rgba(204,169,79,.34)}
+  nav a.active .i{opacity:1; color:var(--gold-l)}
+  .navlabel{font-size:9.5px;letter-spacing:3px;color:var(--text-mute);padding:14px 11px 5px}
+  /* ── Gözleg gutusy ── */
+  .search{display:flex;align-items:center;gap:8px;margin:10px 2px 4px;padding:8px 11px;border-radius:10px;
+    background:rgba(8,11,6,.6);border:1px solid var(--line);transition:.15s}
+  .search:focus-within{border-color:rgba(204,169,79,.45);box-shadow:0 0 0 2px rgba(204,169,79,.08)}
+  .search .sic{color:var(--khaki-l);display:grid;place-items:center;flex:none}
+  .search .sic svg{width:16px;height:16px}
+  .search input{flex:1;min-width:0;background:none;border:0;color:var(--text);font-size:13px;font-family:inherit;outline:none}
+  .search input::placeholder{color:var(--text-mute)}
+  .search .sclear{color:var(--text-mute);cursor:pointer;font-size:12px;display:none;flex:none}
+  .search .sclear.show{display:block}
+  /* ── Gözleg netijeleri ── */
+  .searchwrap{max-width:880px}
+  .ai-card{background:linear-gradient(160deg,rgba(38,51,26,.7),rgba(13,18,9,.5));border:1px solid rgba(204,169,79,.4);
+    border-radius:14px;padding:15px 18px;margin-bottom:18px}
+  .ai-head{display:flex;align-items:center;gap:9px;color:var(--gold-l);font-weight:600;font-size:14px}
+  .ai-head .star{color:var(--gold);font-size:15px}
+  .ai-sub{font-size:11px;color:var(--text-mute);margin:2px 0 8px;letter-spacing:.5px}
+  .ai-item{padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+  .ai-item.f{border-top:0}
+  .ai-item .ai-sec{font-size:12px;color:var(--khaki-l);margin-bottom:3px}
+  .ai-item .ai-text{font-size:13px;color:var(--text);line-height:1.6}
+  .ai-item:hover .ai-text{color:#fff}
+  .res-count{font-size:11px;letter-spacing:2px;color:var(--text-mute);margin:4px 0 12px}
+  .res{background:rgba(8,14,26,.5);border:1px solid var(--line);border-radius:11px;padding:11px 15px;margin-bottom:9px;cursor:pointer;transition:.15s}
+  .res:hover{border-color:rgba(204,169,79,.45);transform:translateX(3px)}
+  .res .res-sec{font-size:12px;color:var(--khaki-l);margin-bottom:4px}
+  .res .res-sec b{color:var(--gold-l)}
+  .res .res-snip{font-size:13px;color:var(--text-dim);line-height:1.6}
+  mark{background:rgba(204,169,79,.4);color:#fff;border-radius:3px;padding:0 2px}
+
+  /* main */
+  main{overflow-y:auto; min-height:0; padding:0}
+  main::-webkit-scrollbar{width:9px}
+  main::-webkit-scrollbar-thumb{background:rgba(140,160,90,.22);border-radius:4px}
+  header{display:flex;align-items:center;gap:16px;padding:18px 34px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;backdrop-filter:blur(10px);background:rgba(8,11,6,.65);z-index:5}
+  header .crumb{font-size:11px;letter-spacing:2px;color:var(--text-mute)}
+  header h2{font-size:20px;font-weight:600;letter-spacing:.5px}
+  .spacer{flex:1}
+  .clock{font-variant-numeric:tabular-nums;letter-spacing:1.5px;color:var(--text-dim);font-size:13px}
+  .langs{display:flex;gap:5px;background:rgba(140,160,90,.10);padding:4px;border-radius:9px;border:1px solid var(--line)}
+  .langs button{background:transparent;border:0;color:var(--text-dim);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px;letter-spacing:1.5px;transition:.15s;font-family:inherit}
+  .langs button.active{background:linear-gradient(145deg,var(--khaki),#37471f);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+
+  .content{padding:26px 34px 40px}
+
+  /* hero */
+  .hero{position:relative;border-radius:18px;overflow:hidden;padding:32px 38px;margin-bottom:22px;
+    background:linear-gradient(120deg,rgba(38,51,26,.92),rgba(13,19,10,.78));
+    border:1px solid var(--line); box-shadow:0 20px 50px -20px rgba(0,0,0,.75);
+    display:flex; align-items:center; gap:32px}
+  .hero::after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(204,169,79,.2),transparent 70%);filter:blur(8px);z-index:0}
+  .hero-text{flex:1; min-width:0; position:relative; z-index:1}
+  .hero-img{position:relative; z-index:1; width:340px; max-width:38%; height:auto; border-radius:14px;
+    border:1px solid rgba(204,169,79,.3); box-shadow:0 16px 40px -16px rgba(0,0,0,.8)}
+  .hero .tag{display:inline-block;font-size:11px;letter-spacing:3px;color:var(--gold);
+    border:1px solid rgba(204,169,79,.4);padding:5px 12px;border-radius:20px;margin-bottom:15px}
+  .hero h3{font-size:28px;font-weight:600;letter-spacing:.5px;line-height:1.25;max-width:680px}
+  .hero p{margin-top:12px;color:var(--text-dim);max-width:560px;font-size:14px;line-height:1.7}
+  .hero .cta{margin-top:20px;display:flex;gap:12px}
+  .btn{padding:11px 22px;border-radius:10px;font-size:13px;letter-spacing:1px;cursor:pointer;border:1px solid transparent;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
+  .btn svg{width:17px;height:17px}
+  .btn.primary{background:linear-gradient(145deg,var(--gold),#9c7e2e);color:#1c1605;font-weight:600;box-shadow:0 8px 22px -8px rgba(204,169,79,.6)}
+  .btn.primary:hover{transform:translateY(-2px)}
+  .btn.ghost{background:rgba(140,160,90,.10);color:var(--text);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--khaki-l)}
+
+  /* stat şerit */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .stat{background:linear-gradient(160deg,rgba(38,51,26,.62),rgba(13,18,9,.5));border:1px solid var(--line);
+    border-radius:14px;padding:17px 20px;position:relative;overflow:hidden}
+  .stat .v{font-size:25px;font-weight:700;letter-spacing:1px;color:var(--gold-l)}
+  .stat .l{font-size:11px;letter-spacing:1.5px;color:var(--text-dim);margin-top:4px}
+  .stat .bar{height:3px;border-radius:3px;margin-top:11px;background:rgba(140,160,90,.18);overflow:hidden}
+  .stat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--khaki-l),var(--gold))}
+
+  /* modul kartlar */
+  .secttitle{font-size:12px;letter-spacing:3px;color:var(--text-mute);margin:4px 0 14px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:linear-gradient(160deg,rgba(38,51,26,.6),rgba(13,18,9,.45));border:1px solid var(--line);
+    border-radius:14px;padding:19px 18px 21px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-4px);border-color:rgba(204,169,79,.45);box-shadow:0 18px 36px -16px rgba(0,0,0,.75)}
+  .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--khaki-l);
+    background:linear-gradient(145deg,rgba(124,138,82,.5),rgba(38,51,26,.5));border:1px solid var(--line)}
+  .card .ic svg{width:24px;height:24px}
+  .card:hover .ic{color:var(--gold-l)}
+  .card .t{margin-top:14px;font-size:14px;font-weight:600;letter-spacing:.4px}
+  .card .d{margin-top:5px;font-size:12px;color:var(--text-dim);line-height:1.5}
+  .card .arrow{position:absolute;top:18px;right:18px;color:var(--text-mute);transition:.2s}
+  .card:hover .arrow{color:var(--gold);transform:translateX(3px)}
+
+  /* ── Kitap (doc) görnüşi ── */
+  .docback{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;cursor:pointer;
+    color:var(--text-dim);font-size:13px;letter-spacing:.5px;border:1px solid var(--line);
+    padding:8px 14px;border-radius:9px;background:rgba(140,160,90,.06);transition:.18s}
+  .docback:hover{color:var(--gold-l);border-color:rgba(204,169,79,.4)}
+  .docback svg{width:16px;height:16px}
+  .doc{max-width:920px}
+  .doc h1{font-size:25px;color:var(--gold-l);font-weight:600;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);line-height:1.3}
+  .doc h2{font-size:19px;color:var(--khaki-l);font-weight:600;margin:28px 0 10px}
+  .doc h3{font-size:16px;color:var(--text);font-weight:600;margin:20px 0 8px}
+  .doc p{line-height:1.8;color:var(--text);margin:11px 0;font-size:14px}
+  .doc ul,.doc ol{margin:10px 0 14px 22px;line-height:1.9}
+  .doc li{color:var(--text-dim);margin:3px 0}
+  .doc li::marker{color:var(--gold)}
+  .doc strong{color:var(--text);font-weight:600}
+  .doc a{color:var(--gold-l)}
+  .doc img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:18px 0;box-shadow:0 14px 34px -14px rgba(0,0,0,.7)}
+  .doc hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+  .doc table{border-collapse:collapse;width:100%;margin:18px 0;font-size:13px;
+    background:rgba(38,51,26,.4);border-radius:10px;overflow:hidden}
+  .doc th,.doc td{border:1px solid var(--line);padding:9px 13px;text-align:left;vertical-align:top}
+  .doc th{background:rgba(204,169,79,.14);color:var(--gold-l);letter-spacing:.4px;font-weight:600}
+  .doc td{color:var(--text-dim)}
+  .doc tr:hover td{background:rgba(140,160,90,.05)}
+  .doc blockquote{border-left:3px solid var(--gold);padding:8px 16px;margin:14px 0;color:var(--text-dim);background:rgba(140,160,90,.06);border-radius:0 8px 8px 0}
+  .doc code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:4px;font-size:13px;color:var(--khaki-l)}
+  .doc pre{background:rgba(0,0,0,.35);padding:14px;border-radius:10px;overflow:auto;border:1px solid var(--line);margin:14px 0}
+  .doc pre code{background:none;padding:0}
+  .docloading{color:var(--text-dim);font-size:14px;letter-spacing:1px;padding:40px 0}
+
+  /* ── Synag (quiz) ── */
+  .quizwrap{display:flex;justify-content:center;padding-top:14px}
+  .quizcard{max-width:560px;width:100%;text-align:center;background:linear-gradient(160deg,rgba(38,51,26,.6),rgba(13,18,9,.45));border:1px solid var(--line);border-radius:16px;padding:36px 34px}
+  .quizcard .qic{width:60px;height:60px;margin:0 auto 14px;color:var(--gold-l);display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(124,138,82,.5),rgba(38,51,26,.5))}
+  .quizcard .qic svg{width:30px;height:30px}
+  .quizcard h3{font-size:22px;color:var(--gold-l);font-weight:600;margin-bottom:8px}
+  .quizcard p{color:var(--text-dim);font-size:13.5px;line-height:1.7;margin-bottom:22px}
+  .qcount-label{font-size:11px;letter-spacing:2px;color:var(--text-mute);margin-bottom:10px}
+  .qcounts{display:flex;gap:8px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+  .qcount{width:50px;height:42px;border-radius:9px;border:1px solid var(--line);background:rgba(140,160,90,.08);color:var(--text-dim);cursor:pointer;font-size:14px;font-family:inherit;transition:.15s}
+  .qcount:hover{color:var(--text)}
+  .qcount.active{background:linear-gradient(145deg,var(--khaki),#37471f);color:#fff;border-color:rgba(204,169,79,.4)}
+  .qstart{margin:0 auto}
+  .quizq{max-width:780px}
+  .qprog{height:5px;border-radius:3px;background:rgba(140,160,90,.15);overflow:hidden;margin-bottom:18px}
+  .qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--khaki-l),var(--gold));transition:width .3s}
+  .qnum{font-size:11px;letter-spacing:2px;color:var(--text-mute);margin-bottom:10px}
+  .qtext{font-size:18px;line-height:1.5;color:var(--text);margin-bottom:20px;font-weight:500}
+  .qopts{display:flex;flex-direction:column;gap:10px}
+  .qopt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);background:rgba(38,51,26,.4);cursor:pointer;transition:.15s}
+  .qopt:hover{border-color:var(--khaki-l)}
+  .qopt.sel{border-color:var(--gold);background:rgba(204,169,79,.12)}
+  .qlet{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:7px;background:rgba(140,160,90,.15);color:var(--gold-l);font-weight:600;font-size:13px}
+  .qopt.sel .qlet{background:var(--gold);color:#1c1605}
+  .qfoot{display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:16px}
+  .qwarn{color:var(--warn);font-size:13px}
+  /* ── Synag netijesi ── */
+  .qresult{max-width:820px}
+  .qscore{display:flex;align-items:center;gap:30px;background:linear-gradient(160deg,rgba(38,51,26,.6),rgba(13,18,9,.45));border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin-bottom:18px}
+  .qscircle{width:118px;height:118px;flex:none;border-radius:50%;display:grid;place-items:center;border:4px solid var(--c);box-shadow:0 0 30px -8px var(--c)}
+  .qscircle span{font-size:30px;font-weight:700;color:var(--c)}
+  .qstats{display:flex;gap:34px}
+  .qstat .v{font-size:24px;font-weight:700;color:var(--text)}
+  .qstat .l{font-size:11px;letter-spacing:1px;color:var(--text-dim);margin-top:3px}
+  .qmotiv{text-align:center;font-weight:600;letter-spacing:1px;line-height:1.7;margin:6px 0 18px;font-size:14px}
+  .qweak{background:rgba(224,106,106,.08);border:1px solid rgba(224,106,106,.25);border-radius:10px;padding:12px 16px;margin-bottom:18px;color:var(--text-dim);font-size:13px}
+  .qweak b{color:var(--gold-l)}
+  .qdetails{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+  .qrow{border-radius:10px;padding:12px 15px;border:1px solid var(--line)}
+  .qrow.ok{background:rgba(111,191,99,.07);border-color:rgba(94,124,58,.4)}
+  .qrow.bad{background:rgba(224,106,106,.06);border-color:rgba(224,106,106,.3)}
+  .qrh{font-size:14px;color:var(--text);line-height:1.5}
+  .qra{font-size:13px;color:var(--ok);margin-top:6px}
+  .qre{font-size:12.5px;color:var(--text-dim);margin-top:5px;line-height:1.6}
+  /* ── Netijeler tablisasy ── */
+  .restable{border-collapse:collapse;width:100%;font-size:13px;background:rgba(38,51,26,.4);border-radius:10px;overflow:hidden;margin-top:6px}
+  .restable th,.restable td{border:1px solid var(--line);padding:10px 13px;text-align:left}
+  .restable th{background:rgba(204,169,79,.14);color:var(--gold-l);letter-spacing:.4px;font-weight:600}
+  .restable td{color:var(--text-dim)}
+  .pill{display:inline-block;padding:3px 11px;border-radius:20px;border:1px solid var(--c);color:var(--c);font-weight:600;font-size:12px}
+  /* ── Programma barada ── */
+  .about{max-width:640px;margin:0 auto;text-align:center}
+  .aboutlogo img{width:250px;max-width:80%;height:auto;filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))}
+  .aboutlogo .ver{font-size:11px;letter-spacing:2px;color:var(--text-mute);margin-top:6px}
+  .aboutdesc{background:linear-gradient(160deg,rgba(38,51,26,.6),rgba(13,18,9,.45));border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:22px 0;color:var(--text);line-height:1.8;font-size:14px}
+  .devcard{background:linear-gradient(160deg,rgba(38,51,26,.7),rgba(13,18,9,.5));border:1px solid rgba(204,169,79,.3);border-radius:16px;padding:30px;margin-top:8px}
+  .devcard .stars{color:var(--gold);font-size:22px;letter-spacing:6px}
+  .devname{font-size:22px;font-weight:700;color:#fff;margin-top:10px}
+  .devrole{font-size:14px;color:var(--gold-l);margin-top:2px}
+  .devdetails{margin-top:18px;display:flex;flex-direction:column;gap:6px;color:var(--text-dim);font-size:13px}
+  .aboutfoot{margin:26px 0;color:var(--text-mute);font-size:12px;letter-spacing:1px}
+</style>
+</head>
+<body class="bg-none">
+<canvas id="bgradar"></canvas>
+<div class="app">
+  <aside>
+    <div class="logo">
+      <img id="brandLogo" alt="FK-2000 Bilim Merkezi" />
+    </div>
+    <div class="search">
+      <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+      <input id="searchInput" type="text" autocomplete="off" placeholder="Gözleg...">
+      <span class="sclear" id="searchClear">✕</span>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <div class="crumb" data-i="crumb">BAŞ SAHYPA</div>
+        <h2 data-i="pageTitle">Dolandyryş paneli</h2>
+      </div>
+      <div class="spacer"></div>
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="langs">
+        <button data-lang="tm" class="active">TM</button>
+        <button data-lang="ru">RU</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<script>
+/* ============ Professional çyzyk (line) ikonlar — section_id boýunça ============ */
+const S=(p)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS={
+  home:        S('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),
+  umumy:       S('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+  zrk_prez:    S('<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M12 17v4M8 21h8"/>'),
+  tech_prop:   S('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>'),
+  sowes:       S('<rect x="1" y="7" width="13" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
+  zrpk:        S('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>'),
+  top:         S('<path d="M3 15l13-5 4 4-11 6z"/><circle cx="5" cy="17" r="2.2"/><path d="M16 10l3-3"/>'),
+  raketa:      S('<path d="M12 2c2.5 2 4 5.5 4 9l-4 4-4-4c0-3.5 1.5-7 4-9z"/><path d="M8 15l-3 5M16 15l3 5"/><circle cx="12" cy="9" r="1.3"/>'),
+  rlsn:        S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l8-4.5"/><circle cx="12" cy="12" r="1"/>'),
+  rlso:        S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l8-4.5"/><circle cx="12" cy="12" r="1"/>'),
+  ld2:         S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l8-4.5"/><circle cx="12" cy="12" r="1"/>'),
+  dolandyrys:  S('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>'),
+  aragatnasyk: S('<path d="M12 4v17"/><path d="M8.5 8a5 5 0 0 1 7 0M5.5 5a9 9 0 0 1 13 0"/><circle cx="12" cy="12" r="1.6"/>'),
+  elektrik:    S('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+  oeo:         S('<circle cx="11" cy="11" r="7"/><path d="M11 7.5v7M7.5 11h7"/><path d="M16 16l5 5"/>'),
+  mpr:         S('<path d="M15 6a4 4 0 0 0-5.5 5L3 17.5 6.5 21l6.5-6.5A4 4 0 0 0 18 9l-2.5 2.5-2-2z"/>'),
+  zyp:         S('<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>'),
+  tzm:         S('<rect x="1" y="7" width="13" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
+  ups:         S('<rect x="3" y="8" width="15" height="9" rx="1"/><path d="M18 11h3v3h-3"/><path d="M8 10.5v4M10 12.5h-4"/>'),
+  shassi:      S('<path d="M4 14l2-5h10l3 5"/><path d="M2 14h20v3H2z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>'),
+  radar_search:S('<circle cx="12" cy="12" r="9"/><path d="M12 12l8-4.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>'),
+  radar_classify:S('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>'),
+  radar_phased:S('<path d="M3 12a9 9 0 0 1 18 0"/><path d="M6.5 12a5.5 5.5 0 0 1 11 0"/><circle cx="12" cy="12" r="1.6"/>'),
+  fire_zone:   S('<path d="M12 2C9.5 6.5 6.5 8.5 6.5 13a5.5 5.5 0 0 0 11 0c0-2-1-3.5-2-4.5-.3 1.8-1.3 2.2-2.2 2.2.4-3.2-.6-6.7-1.3-8.7z"/>'),
+  skk:         S('<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>'),
+  boevoy:      S('<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+  upravleniye: S('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>'),
+  dolandyrysh_sim:S('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>'),
+  cabin_pano:  S('<path d="M3 8c6-2 12-2 18 0v8c-6 2-12 2-18 0z"/><circle cx="12" cy="12" r="2.2"/>'),
+  simulator:   S('<rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 11v2.5M5.8 12.2h2.4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/>'),
+  quiz:        S('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M9 12l2 2 4-4"/>'),
+  dashboard:   S('<path d="M5 20V11M11 20V5M17 20v-7"/><path d="M3 20h18"/>'),
+  about:       S('<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".4"/>'),
+  start:       S('<path d="M6 4l14 8-14 8z"/>'),
+  back:        S('<path d="M15 19l-7-7 7-7"/>'),
+  doc:         S('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>'),
+  default:     S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>')
+};
+const icon=(id)=> ICONS[id] || ICONS.default;
+
+/* ============ Maglumat: pywebview API (bar bolsa) ýa-da preview fallback ============ */
+const STR={
+ tm:{subtitle:"BILIM MERKEZI",crumb:"BAŞ SAHYPA",pageTitle:"Dolandyryş paneli",navlabel:"NAWIGASIÝA",
+   heroTag:"ZRPK · ÝOKARY TEHNOLOGIÝALY GORANYŞ",heroTitle:"FK-2000 ASMANA ATYJY RAKETA-ARTILLERIÝA TOPLUMY",
+   heroDesc:"Interaktiw bilim platformasy: ulgamyň gurluşy, radar tehnologiýalary, poraženiýa zonasy we söweş simulýatorlary — hemmesi bir ýerde.",
+   ctaPrimary:"Tanyşdyryşy başlat",ctaGhost:"Tehniki teklip",modulesTitle:"INTERAKTIW MODULLAR",
+   crumbQuiz:"SYNAG",quizTitle:"Synag / Test",quizInstr:"Her sorag üçin dogry jogaby saýlaň. Synag tamamlananda netijeler görkeziler.",
+   selectCount:"Sorag sany",startQuiz:"Synagy başla",question:"Sorag",nextQuestion:"Indiki →",finishQuiz:"✓ Tamamla",pickAnswer:"⚠ Jogap saýlaň!",
+   quizResult:"Synag netijesi",correct:"Dogry",incorrect:"Ýalňyş",timeSpent:"Wagt",correctAns:"Dogry jogap",advice:"Gowşak bölümler",tryAgain:"Täzeden synanyş",
+   crumbResults:"NETIJELER",resultsTitle:"Netijeler",totalTests:"Jemi synag",avgScore:"Ortaça bal",bestScore:"Iň ýokary",statsTitle:"Statistika",recentTitle:"Soňky netijeler",noTests:"Heniz synag geçirilmedi.",noData:"Maglumat ýok",
+   thDate:"Sene",thSection:"Bölüm",thQ:"Sorag",thCorrect:"Dogry",thScore:"Bal",thTime:"Wagt",
+   crumbAbout:"MAGLUMAT",aboutTitle:"Programma barada",developer:"DÖREDIJI",
+   searchPlaceholder:"Gözleg...",searchCrumb:"GÖZLEG",aiTitle:"Serkerde AI",aiSub:"resminamalara esaslanýar",resultsFound:"netije tapyldy",noResults:"Netije tapylmady",
+   stats:[["18","Modul bölümi",85],["6","Interaktiw modul",100],["3","Dil (TM/RU/EN)",100],["100%","Internetsiz",100]]},
+ ru:{subtitle:"НАУЧНЫЙ ЦЕНТР",crumb:"ГЛАВНАЯ",pageTitle:"Панель управления",navlabel:"НАВИГАЦИЯ",
+   heroTag:"ЗРПК · ВЫСОКОТЕХНОЛОГИЧНАЯ ОБОРОНА",heroTitle:"ЗРПК FK-2000 — зенитный ракетно-пушечный комплекс",
+   heroDesc:"Интерактивная образовательная платформа: устройство системы, радарные технологии, зона поражения и боевые симуляторы — всё в одном месте.",
+   ctaPrimary:"Начать презентацию",ctaGhost:"Техническое предложение",modulesTitle:"ИНТЕРАКТИВНЫЕ МОДУЛИ",
+   crumbQuiz:"ТЕСТ",quizTitle:"Тест / Экзамен",quizInstr:"Выберите правильный ответ для каждого вопроса. По завершении теста будут показаны результаты.",
+   selectCount:"Количество вопросов",startQuiz:"Начать тест",question:"Вопрос",nextQuestion:"Далее →",finishQuiz:"✓ Завершить",pickAnswer:"⚠ Выберите ответ!",
+   quizResult:"Результат теста",correct:"Верно",incorrect:"Неверно",timeSpent:"Время",correctAns:"Правильный ответ",advice:"Слабые разделы",tryAgain:"Попробовать снова",
+   crumbResults:"РЕЗУЛЬТАТЫ",resultsTitle:"Результаты",totalTests:"Всего тестов",avgScore:"Средний балл",bestScore:"Лучший",statsTitle:"Статистика",recentTitle:"Последние результаты",noTests:"Тесты ещё не проводились.",noData:"Нет данных",
+   thDate:"Дата",thSection:"Раздел",thQ:"Вопр.",thCorrect:"Верно",thScore:"Балл",thTime:"Время",
+   crumbAbout:"О ПРОГРАММЕ",aboutTitle:"О программе",developer:"РАЗРАБОТЧИК",
+   searchPlaceholder:"Поиск...",searchCrumb:"ПОИСК",aiTitle:"Командир AI",aiSub:"на основе документов",resultsFound:"результатов найдено",noResults:"Ничего не найдено",
+   stats:[["18","Разделов",85],["6","Интеракт. модуля",100],["3","Языка",100],["100%","Без интернета",100]]},
+ en:{subtitle:"SCIENCE CENTER",crumb:"HOME",pageTitle:"Dashboard",navlabel:"NAVIGATION",
+   heroTag:"ADGMS · ADVANCED DEFENSE TECHNOLOGY",heroTitle:"FK-2000 Air-Defense Gun-Missile System",
+   heroDesc:"Interactive learning platform: system architecture, radar technologies, engagement zone and combat simulators — all in one place.",
+   ctaPrimary:"Start presentation",ctaGhost:"Technical proposal",modulesTitle:"INTERACTIVE MODULES",
+   crumbQuiz:"QUIZ",quizTitle:"Quiz / Exam",quizInstr:"Choose the correct answer for each question. Results are shown when the quiz is finished.",
+   selectCount:"Number of questions",startQuiz:"Start quiz",question:"Question",nextQuestion:"Next →",finishQuiz:"✓ Finish",pickAnswer:"⚠ Select an answer!",
+   quizResult:"Quiz result",correct:"Correct",incorrect:"Wrong",timeSpent:"Time",correctAns:"Correct answer",advice:"Weak sections",tryAgain:"Try again",
+   crumbResults:"RESULTS",resultsTitle:"Results",totalTests:"Total tests",avgScore:"Average",bestScore:"Best",statsTitle:"Statistics",recentTitle:"Recent results",noTests:"No tests taken yet.",noData:"No data",
+   thDate:"Date",thSection:"Section",thQ:"Q.",thCorrect:"Correct",thScore:"Score",thTime:"Time",
+   crumbAbout:"ABOUT",aboutTitle:"About",developer:"DEVELOPER",
+   searchPlaceholder:"Search...",searchCrumb:"SEARCH",aiTitle:"Commander AI",aiSub:"based on documents",resultsFound:"results found",noResults:"Nothing found",
+   stats:[["18","Sections",85],["6","Interactive modules",100],["3","Languages",100],["100%","Offline",100]]}
+};
+// Preview üçin nav (pywebview bolmasa). pywebview-de theme.py-dan doly NAV gelýär.
+const NAV_PREVIEW=[
+ {id:"home",tm:"Baş sahypa",ru:"Главная",en:"Home"},
+ {div:1},
+ {id:"umumy",tm:"Umumy maglumat",ru:"Общие сведения",en:"Overview"},
+ {id:"sowes",tm:"Söweş maşyny",ru:"Боевая машина",en:"Combat Vehicle"},
+ {id:"zrpk",tm:"ZRPK ulgamy",ru:"ЗРПК",en:"ADGMS System"},
+ {id:"top",tm:"Top ulgamy",ru:"Пушка",en:"Gun System"},
+ {id:"raketa",tm:"Raketa ulgamy",ru:"Ракета в ТПК",en:"Missile System"},
+ {id:"rlsn",tm:"Gözleg radary",ru:"РЛСН",en:"Search Radar"},
+ {id:"oeo",tm:"Optoelektron ulgamy",ru:"Система ОЭО",en:"EO System"},
+ {div:1},
+ {id:"radar_search",tm:"Radar gözleg",ru:"Поиск РЛС",en:"Radar Search"},
+ {id:"radar_classify",tm:"Nyşan analizi",ru:"Анализ целей",en:"Target Analysis"},
+ {id:"radar_phased",tm:"FAR şöhlesi",ru:"Луч ФАР",en:"Phased Array Beam"},
+ {id:"fire_zone",tm:"Poraženiýa zonasy",ru:"Зона поражения",en:"Engagement Zone"},
+ {div:1},
+ {id:"skk",tm:"SKK dolandyryş",ru:"СКК управление",en:"BCC Control"},
+ {id:"upravleniye",tm:"Dolandyryş paneli",ru:"Панель управления",en:"Control Panel"},
+ {id:"dolandyrysh_sim",tm:"Dolandyryş simulýatory",ru:"Симулятор управления",en:"Control Simulator"},
+ {id:"cabin_pano",tm:"Kabina panorama",ru:"Панорама кабины",en:"Cabin Panorama"},
+ {id:"simulator",tm:"Simulýator",ru:"Симулятор",en:"Simulator"},
+ {id:"quiz",tm:"Synag / Test",ru:"Тест / Экзамен",en:"Quiz / Exam"},
+ {id:"dashboard",tm:"Netijeler",ru:"Результаты",en:"Results"},
+ {id:"about",tm:"Programma barada",ru:"О программе",en:"About"},
+];
+const CARDS_PREVIEW=[
+ {id:"radar_search",tm:["Radar gözleg","Nyşan gözlegi we klassifikasiýa"],ru:["Поиск РЛС","Поиск и классификация целей"],en:["Radar Search","Target detection"]},
+ {id:"fire_zone",tm:["Poraženiýa zonasy","3D parametrik zona modeli"],ru:["Зона поражения","3D параметрическая модель"],en:["Engagement Zone","3D parametric model"]},
+ {id:"radar_phased",tm:["FAR şöhlesi","Fazaly antenna görkezme"],ru:["Луч ФАР","Фазированная антенна"],en:["Phased Array Beam","AESA visualization"]},
+ {id:"dolandyrysh_sim",tm:["Dolandyryş simulýatory","Operator söweş paneli"],ru:["Симулятор управления","Боевая панель оператора"],en:["Control Simulator","Operator panel"]},
+ {id:"simulator",tm:["Simulýator","Söweş tälim režimi"],ru:["Симулятор","Режим тренировки"],en:["Simulator","Combat training"]},
+ {id:"cabin_pano",tm:["Kabina panorama","360° kabina görnüşi"],ru:["Панорама кабины","Обзор кабины 360°"],en:["Cabin Panorama","360° cabin view"]},
+ {id:"skk",tm:["SKK dolandyryş","Söweş dolandyryş kompleksi"],ru:["СКК управление","Комплекс боевого управления"],en:["BCC Control","Battle control complex"]},
+ {id:"quiz",tm:["Synag / Test","Bilim barlagy"],ru:["Тест / Экзамен","Проверка знаний"],en:["Quiz / Exam","Knowledge test"]},
+];
+
+let lang="tm";
+let NAV=NAV_PREVIEW, CARDS=CARDS_PREVIEW;
+let current={type:"home", id:"home"};
+let ASSETS={logo:"", heroImg:""};
+
+const api = () => (window.pywebview && window.pywebview.api) ? window.pywebview.api : null;
+const HTML_IDS=new Set(["fire_zone","radar_phased","dolandyrysh_sim","radar_search","radar_classify"]);
+const APP_IDS=new Set(["skk","boevoy","upravleniye","cabin_pano","simulator"]);
+function kindOf(it){
+  if(it.kind) return it.kind;
+  const id=it.id;
+  if(id==="home")return "home";
+  if(id==="quiz")return "quiz";
+  if(id==="dashboard")return "results";
+  if(id==="about")return "about";
+  if(HTML_IDS.has(id))return "html";
+  if(APP_IDS.has(id))return "app";
+  return "doc";
+}
+const stripABCD=(o)=> /^[A-D]\)/.test(o) ? o.slice(2).trim() : o;
+function L(obj){ return obj[lang] || obj.tm; }
+
+async function loadData(){
+  if(api() && api().get_sections){
+    try{ const data=await api().get_sections();
+      if(data){ NAV=data.nav||NAV; CARDS=data.cards||CARDS;
+        if(data.logo) ASSETS.logo=data.logo;
+        if(data.heroImg) ASSETS.heroImg=data.heroImg; } }
+    catch(e){ console.warn("get_sections error",e); }
+  }
+  const lg=document.getElementById("brandLogo");
+  if(lg){ if(ASSETS.logo){ lg.src=ASSETS.logo; lg.style.display="block"; } else { lg.style.display="none"; } }
+  buildNav();
+  bindSearch();
+  showDashboard();
+}
+
+function buildNav(){
+  const s=STR[lang];
+  const nav=document.getElementById("nav");
+  nav.innerHTML=`<div class="navlabel">${s.navlabel}</div>`;
+  NAV.forEach(n=>{
+    if(n.div){ const d=document.createElement("div"); d.style.cssText="height:1px;background:var(--line);margin:8px 11px"; nav.appendChild(d); return; }
+    const a=document.createElement("a"); a.dataset.id=n.id;
+    a.innerHTML=`<span class="i">${icon(n.id)}</span><span>${L(n)}</span>`;
+    a.onclick=()=>navigate(n.id, kindOf(n));
+    nav.appendChild(a);
+  });
+  setActive(current.id);
+  document.documentElement.lang=lang;
+}
+function setActive(id){
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active', a.dataset.id===id));
+}
+
+function showDashboard(){
+  current={type:"home", id:"home"}; setActive("home");
+  const s=STR[lang];
+  document.querySelector('.crumb').textContent=s.crumb;
+  document.querySelector('header h2').textContent=s.pageTitle;
+  let statsHtml=""; s.stats.forEach(v=>{ statsHtml+=`<div class="stat"><div class="v">${v[0]}</div><div class="l">${v[1]}</div><div class="bar"><i style="width:${v[2]}%"></i></div></div>`; });
+  let cardsHtml=""; CARDS.forEach(c=>{ const t=L(c); cardsHtml+=`<div class="card" data-id="${c.id}" data-kind="${kindOf(c)}"><div class="ic">${icon(c.id)}</div><div class="arrow">→</div><div class="t">${t[0]}</div><div class="d">${t[1]}</div></div>`; });
+  const heroImgHtml = ASSETS.heroImg ? `<img class="hero-img" src="${ASSETS.heroImg}" alt="FK-2000">` : "";
+  document.getElementById("content").innerHTML=`
+    <div class="hero">
+      <div class="hero-text">
+        <span class="tag">${s.heroTag}</span>
+        <h3>${s.heroTitle}</h3>
+        <p>${s.heroDesc}</p>
+        <div class="cta">
+          <button class="btn primary" id="ctaPrimary">${icon("start")}<span>${s.ctaPrimary}</span></button>
+          <button class="btn ghost" id="ctaGhost">${icon("tech_prop")}<span>${s.ctaGhost}</span></button>
+        </div>
+      </div>
+      ${heroImgHtml}
+    </div>
+    <div class="stats">${statsHtml}</div>
+    <div class="secttitle">${s.modulesTitle}</div>
+    <div class="cards">${cardsHtml}</div>`;
+  document.querySelectorAll("#content .card").forEach(el=>{ el.onclick=()=>navigate(el.dataset.id, el.dataset.kind); });
+  document.getElementById("ctaPrimary").onclick=()=>navigate("umumy","doc");
+  document.getElementById("ctaGhost").onclick=()=>navigate("tech_prop","doc");
+  document.querySelector('main').scrollTop=0;
+}
+
+async function showDoc(id, opts){
+  opts = opts || {};
+  setActive(id);
+  document.querySelector('.crumb').textContent = (lang==="ru"?"КНИГА":lang==="en"?"DOCUMENT":"KITAP");
+  const c=document.getElementById("content");
+  c.innerHTML=`<div class="docloading">${lang==="ru"?"Загрузка…":lang==="en"?"Loading…":"Ýüklenýär…"}</div>`;
+  let data=null;
+  if(api() && api().get_doc){ try{ data=await api().get_doc(id); }catch(e){ console.warn("get_doc",e); } }
+  if(!data){
+    document.querySelector('header h2').textContent="—";
+    c.innerHTML=`<div class="docloading">${lang==="ru"?"Доступно в приложении":lang==="en"?"Available in app":"Programmada elýeterli"}</div>`;
+    return;
+  }
+  current={type:"doc", id};
+  document.querySelector('header h2').textContent=data.title||"";
+  const backTxt = opts.fromSearch
+    ? (lang==="ru"?"К поиску":lang==="en"?"To search":"Gözlege")
+    : (lang==="ru"?"На главную":lang==="en"?"Dashboard":"Baş sahypa");
+  c.innerHTML=`<div class="docback" id="docback">${icon("back")}<span>${backTxt}</span></div><article class="doc">${data.html||""}</article>`;
+  document.getElementById("docback").onclick = opts.fromSearch && lastSearch
+    ? ()=>showSearch(lastSearch.data, lastSearch.q)
+    : ()=>showDashboard();
+  document.querySelector('main').scrollTop=0;
+  if(opts.query){
+    const art=c.querySelector('.doc');
+    const m=highlightEl(art, opts.query);
+    if(m) setTimeout(()=>m.scrollIntoView({block:'center', behavior:'smooth'}), 80);
+  }
+}
+
+/* match sözlerini <mark> bilen belleýär */
+function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function highlightEl(root, query){
+  const words=(query||"").split(/\s+/).filter(w=>w.length>=3).map(escapeRe);
+  if(!words.length) return null;
+  const re=new RegExp('('+words.join('|')+')','gi');
+  let first=null;
+  (function walk(node){
+    if(node.nodeType===3){
+      if(re.test(node.nodeValue)){
+        re.lastIndex=0;
+        const span=document.createElement('span');
+        span.innerHTML=node.nodeValue.replace(re,'<mark>$1</mark>');
+        node.parentNode.replaceChild(span,node);
+      }
+    } else if(node.nodeType===1 && !/(MARK|SCRIPT|STYLE)/.test(node.tagName)){
+      Array.from(node.childNodes).forEach(walk);
+    }
+  })(root);
+  return root.querySelector('mark');
+}
+
+/* ===================== Gözleg ===================== */
+let lastSearch=null;
+function showSearch(data, q){
+  current={type:"search", id:null}; setActive(null);
+  lastSearch={data, q};
+  const s=STR[lang];
+  document.querySelector('.crumb').textContent=s.searchCrumb;
+  document.querySelector('header h2').textContent=`"${q}"`;
+  const c=document.getElementById("content");
+  if((!data.answer||!data.answer.length) && (!data.results||!data.results.length)){
+    c.innerHTML=`<div class="searchwrap"><div class="docloading">${s.noResults}</div></div>`;
+    document.querySelector('main').scrollTop=0; return;
+  }
+  let ai="";
+  if(data.answer && data.answer.length){
+    const items=data.answer.map((a,i)=>`<div class="ai-item${i===0?' f':''}" data-id="${a.doc_id||a.section_id}"><div class="ai-sec">› ${a.section||''}</div><div class="ai-text">${a.text||''}</div></div>`).join('');
+    ai=`<div class="ai-card"><div class="ai-head"><span class="star">★</span>${s.aiTitle}</div><div class="ai-sub">${s.aiSub}</div>${items}</div>`;
+  }
+  let res="";
+  if(data.results && data.results.length){
+    res=`<div class="res-count">${data.results.length} ${s.resultsFound}</div>` +
+      data.results.map(r=>`<div class="res" data-id="${r.doc_id||r.section_id}"><div class="res-sec"><b>${r.section||''}</b> › ${r.heading||''}</div><div class="res-snip">${r.snippet||''}</div></div>`).join('');
+  }
+  c.innerHTML=`<div class="searchwrap">${ai}${res}</div>`;
+  c.querySelectorAll('.ai-item, .res').forEach(el=>el.onclick=()=>{
+    if(el.dataset.id) showDoc(el.dataset.id, {query:q, fromSearch:true});
+  });
+  document.querySelector('main').scrollTop=0;
+}
+
+let searchTimer=null;
+function bindSearch(){
+  const inp=document.getElementById("searchInput");
+  const clr=document.getElementById("searchClear");
+  if(!inp) return;
+  inp.placeholder = STR[lang].searchPlaceholder;
+  inp.oninput=()=>{
+    const q=inp.value.trim();
+    clr.classList.toggle('show', q.length>0);
+    if(searchTimer) clearTimeout(searchTimer);
+    if(q.length<2){ if(current.type==="search") showDashboard(); return; }
+    searchTimer=setTimeout(async()=>{
+      if(!(api() && api().search_docs)){ console.log("search preview:", q); return; }
+      let data=null; try{ data=await api().search_docs(q); }catch(e){ console.warn(e); }
+      if(data) showSearch(data, q);
+    }, 350);
+  };
+  clr.onclick=()=>{ inp.value=""; clr.classList.remove('show'); inp.focus(); if(current.type==="search") showDashboard(); };
+}
+
+/* ===== Programma barada ===== */
+async function showAbout(){
+  current={type:"about", id:"about"}; setActive("about");
+  const s=STR[lang];
+  document.querySelector('.crumb').textContent=s.crumbAbout;
+  document.querySelector('header h2').textContent=s.aboutTitle;
+  const c=document.getElementById("content");
+  c.innerHTML=`<div class="docloading">…</div>`;
+  let d=null; if(api()&&api().get_about){ try{ d=await api().get_about(); }catch(e){ console.warn(e); } }
+  if(!d){ c.innerHTML=`<div class="docloading">${s.aboutTitle}</div>`; return; }
+  c.innerHTML=`
+    <div class="about">
+      <div class="aboutlogo">${d.logo?`<img src="${d.logo}" alt="FK-2000">`:''}<div class="ver">v${d.version}</div></div>
+      <div class="aboutdesc">${d.app_description}</div>
+      <div class="secttitle" style="text-align:center">${s.developer}</div>
+      <div class="devcard">
+        <div class="stars">★ ★</div>
+        <div class="devname">${d.dev_name}</div>
+        <div class="devrole">${d.dev_role}</div>
+        <div class="devdetails"><div>${d.dev_dept}</div><div>${d.dev_spec}</div><div>2026</div></div>
+      </div>
+      <div class="aboutfoot">© 2026 FK-2000 Bilim Merkezi</div>
+    </div>`;
+  document.querySelector('main').scrollTop=0;
+}
+
+/* ===== Netijeler (dashboard) ===== */
+async function showResults(){
+  current={type:"results", id:"dashboard"}; setActive("dashboard");
+  const s=STR[lang];
+  document.querySelector('.crumb').textContent=s.crumbResults;
+  document.querySelector('header h2').textContent=s.resultsTitle;
+  const c=document.getElementById("content");
+  c.innerHTML=`<div class="docloading">…</div>`;
+  let d=null; if(api()&&api().get_dashboard){ try{ d=await api().get_dashboard(); }catch(e){ console.warn(e); } }
+  if(!d){ c.innerHTML=`<div class="docloading">${s.noData}</div>`; return; }
+  const cards=`<div class="stats">
+      <div class="stat"><div class="v">${d.total_tests}</div><div class="l">${s.totalTests}</div></div>
+      <div class="stat"><div class="v">${d.avg_score}</div><div class="l">${s.avgScore}</div><div class="bar"><i style="width:${d.avg_score}%"></i></div></div>
+      <div class="stat"><div class="v" style="color:var(--ok)">${d.best_score}</div><div class="l">${s.bestScore}</div><div class="bar"><i style="width:${d.best_score}%"></i></div></div>
+    </div>`;
+  let table;
+  if(!d.recent.length){ table=`<div class="docloading">${s.noTests}</div>`; }
+  else {
+    const rows=d.recent.map(r=>{ const col=r.score>=80?'var(--ok)':r.score>=50?'var(--warn)':'var(--bad)';
+      const mm=Math.floor(r.time/60), ss=r.time%60;
+      return `<tr><td>${r.date}</td><td>${r.section}</td><td>${r.total}</td><td>${r.correct}</td><td><span class="pill" style="--c:${col}">${r.score}%</span></td><td>${mm}:${String(ss).padStart(2,'0')}</td></tr>`; }).join('');
+    table=`<table class="restable"><thead><tr><th>${s.thDate}</th><th>${s.thSection}</th><th>${s.thQ}</th><th>${s.thCorrect}</th><th>${s.thScore}</th><th>${s.thTime}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  c.innerHTML=`<div class="secttitle">${s.statsTitle}</div>${cards}<div class="secttitle">${s.recentTitle}</div>${table}`;
+  document.querySelector('main').scrollTop=0;
+}
+
+/* ===== Synag ===== */
+let quizState=null;
+function showQuiz(){
+  current={type:"quiz", id:"quiz"}; setActive("quiz");
+  const s=STR[lang];
+  document.querySelector('.crumb').textContent=s.crumbQuiz;
+  document.querySelector('header h2').textContent=s.quizTitle;
+  const counts=[5,10,20,30,40,50];
+  document.getElementById("content").innerHTML=`
+    <div class="quizwrap"><div class="quizcard">
+      <div class="qic">${icon('quiz')}</div>
+      <h3>${s.quizTitle}</h3>
+      <p>${s.quizInstr}</p>
+      <div class="qcount-label">${s.selectCount}</div>
+      <div class="qcounts" id="qcounts">${counts.map((c,i)=>`<button class="qcount${i===1?' active':''}" data-c="${c}">${c}</button>`).join('')}</div>
+      <button class="btn primary qstart" id="qstart">${icon('start')}<span>${s.startQuiz}</span></button>
+    </div></div>`;
+  let sel=10;
+  document.querySelectorAll('#qcounts .qcount').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#qcounts .qcount').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); sel=parseInt(b.dataset.c); });
+  document.getElementById('qstart').onclick=()=>startQuiz(sel);
+  document.querySelector('main').scrollTop=0;
+}
+async function startQuiz(count){
+  if(!(api()&&api().start_quiz)){ console.log("quiz preview"); return; }
+  const data=await api().start_quiz(count);
+  quizState={questions:data.questions, total:data.total, answers:new Array(data.total).fill(-1), idx:0};
+  renderQuestion();
+}
+function renderQuestion(){
+  const s=STR[lang], st=quizState, q=st.questions[st.idx], letters="ABCD";
+  const pct=Math.round((st.idx+1)/st.total*100);
+  document.querySelector('header h2').textContent=`${s.question} ${st.idx+1} / ${st.total}`;
+  document.getElementById("content").innerHTML=`
+    <div class="quizq">
+      <div class="qprog"><i style="width:${pct}%"></i></div>
+      <div class="qnum">${s.question} ${st.idx+1} / ${st.total}</div>
+      <div class="qtext">${q.question}</div>
+      <div class="qopts" id="qopts">${q.options.map((o,i)=>`<div class="qopt${st.answers[st.idx]===i?' sel':''}" data-i="${i}"><span class="qlet">${letters[i]}</span><span>${stripABCD(o)}</span></div>`).join('')}</div>
+      <div class="qfoot"><span class="qwarn" id="qwarn"></span><button class="btn primary" id="qnext"><span>${st.idx===st.total-1? s.finishQuiz : s.nextQuestion}</span></button></div>
+    </div>`;
+  document.querySelectorAll('#qopts .qopt').forEach(el=>el.onclick=()=>{
+    st.answers[st.idx]=parseInt(el.dataset.i);
+    document.querySelectorAll('#qopts .qopt').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel'); document.getElementById('qwarn').textContent=''; });
+  document.getElementById('qnext').onclick=nextQuestion;
+  document.querySelector('main').scrollTop=0;
+}
+function nextQuestion(){
+  const s=STR[lang], st=quizState;
+  if(st.answers[st.idx]===-1){ document.getElementById('qwarn').textContent=s.pickAnswer; return; }
+  if(st.idx<st.total-1){ st.idx++; renderQuestion(); } else finishQuiz();
+}
+async function finishQuiz(){
+  const r=await api().submit_quiz(quizState.answers);
+  showQuizResults(r);
+}
+function showQuizResults(r){
+  const s=STR[lang], letters="ABCD";
+  document.querySelector('.crumb').textContent=s.crumbQuiz;
+  document.querySelector('header h2').textContent=s.quizResult;
+  const col=r.score>=80?'var(--ok)':r.score>=50?'var(--warn)':'var(--bad)';
+  const mins=Math.floor(r.time_seconds/60), secs=Math.round(r.time_seconds%60);
+  const details=r.details.map((d,i)=>{ const ok=d.is_correct;
+    return `<div class="qrow ${ok?'ok':'bad'}"><div class="qrh">${ok?'✓':'✕'} ${i+1}. ${d.question}</div>`+
+      (!ok?`<div class="qra">${s.correctAns}: ${letters[d.correct_answer]}) ${stripABCD(d.options[d.correct_answer]||'')}</div>`:'')+
+      (d.explanation?`<div class="qre">${d.explanation}</div>`:'')+`</div>`; }).join('');
+  const weak=(r.weak&&r.weak.length)?`<div class="qweak"><b>${s.advice}:</b> ${r.weak.join(' · ')}</div>`:'';
+  document.getElementById("content").innerHTML=`
+    <div class="qresult">
+      <div class="qscore">
+        <div class="qscircle" style="--c:${col}"><span>${r.score}%</span></div>
+        <div class="qstats">
+          <div class="qstat"><div class="v" style="color:var(--ok)">${r.correct}/${r.total}</div><div class="l">${s.correct}</div></div>
+          <div class="qstat"><div class="v" style="color:var(--bad)">${r.total-r.correct}</div><div class="l">${s.incorrect}</div></div>
+          <div class="qstat"><div class="v">${mins}:${String(secs).padStart(2,'0')}</div><div class="l">${s.timeSpent}</div></div>
+        </div>
+      </div>
+      <div class="qmotiv" style="color:${col}">${(r.motiv||'').replace(/\n/g,'<br>')}</div>
+      ${weak}
+      <div class="qdetails">${details}</div>
+      <button class="btn primary" id="qretry">${icon('start')}<span>${s.tryAgain}</span></button>
+    </div>`;
+  document.getElementById('qretry').onclick=()=>showQuiz();
+  document.querySelector('main').scrollTop=0;
+}
+
+function navigate(id, kind){
+  kind = kind || "app";
+  if(kind==="home"){ showDashboard(); return; }
+  if(kind==="doc"){ showDoc(id); return; }
+  if(kind==="quiz"){ showQuiz(); return; }
+  if(kind==="results"){ showResults(); return; }
+  if(kind==="about"){ showAbout(); return; }
+  // html modul / Tkinter bölüm → Python tarapy açýar (täze penjire / klassik)
+  if(api() && api().navigate){ api().navigate(id); }
+  else { console.log("ext navigate →", id, kind); }
+}
+
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".langs button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); lang=b.dataset.lang;
+  if(api() && api().set_lang) api().set_lang(lang);
+  buildNav();
+  const si=document.getElementById('searchInput'); if(si) si.placeholder=STR[lang].searchPlaceholder;
+  if(current.type==="doc") showDoc(current.id);
+  else if(current.type==="quiz") showQuiz();
+  else if(current.type==="results") showResults();
+  else if(current.type==="about") showAbout();
+  else if(current.type==="search" && lastSearch) showSearch(lastSearch.data, lastSearch.q);
+  else showDashboard();
+});
+
+function tick(){const n=new Date(),p=x=>String(x).padStart(2,"0");
+  document.getElementById("clock").textContent=`${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;}
+setInterval(tick,1000);tick();
+
+window.addEventListener('pywebviewready', loadData);
+loadData();
+</script>
+
+<script>
+/* ===== Arka fon radar — bitewi sektor, ýuwaş, az görünýän ===== */
+(function(){
+  const c=document.getElementById("bgradar"), x=c.getContext("2d");
+  const K="167,182,118", G="204,169,79";
+  let BW,BH,cx,cy,R,dpr;
+  const SIDEBAR=268;   // sidebar giňligi (px) — radary görünýän mazmun zonasynda ortala
+  function size(){ dpr=window.devicePixelRatio||1;
+    c.width=innerWidth*dpr; c.height=innerHeight*dpr;
+    BW=c.width; BH=c.height;
+    cx=(SIDEBAR*dpr + BW)/2;   // sidebar-dan soňky zonaň ortasy
+    cy=BH*0.5;
+    R=Math.min(BW,BH)*0.66; }
+  addEventListener("resize",size); size();
+
+  let blips=[];
+  function spawn(){ blips.push({ang:Math.random()*Math.PI*2, dist:(0.28+Math.random()*0.66)*R, presence:0, target:1, life:0}); }
+  for(let i=0;i<3;i++){ spawn(); blips[i].presence=0.6; }
+  setInterval(()=>{ if(blips.length<5 && Math.random()<0.55) spawn(); }, 4200);
+  setInterval(()=>{ if(blips.length>2 && Math.random()<0.5){ blips[Math.floor(Math.random()*blips.length)].target=0; } }, 6500);
+
+  let sweep=Math.random()*Math.PI*2;
+  function frame(){
+    x.clearRect(0,0,BW,BH);
+    x.lineWidth=1*dpr;
+    for(let i=1;i<=3;i++){ x.strokeStyle=`rgba(${K},0.055)`; x.beginPath(); x.arc(cx,cy,R*i/3,0,7); x.stroke(); }
+    x.strokeStyle=`rgba(${K},0.08)`;
+    x.beginPath(); x.moveTo(cx-7*dpr,cy); x.lineTo(cx+7*dpr,cy); x.moveTo(cx,cy-7*dpr); x.lineTo(cx,cy+7*dpr); x.stroke();
+    sweep=(sweep+0.0058)%(Math.PI*2);
+    const span=Math.PI*0.27;
+    x.fillStyle=`rgba(${K},0.085)`;
+    x.beginPath(); x.moveTo(cx,cy); x.arc(cx,cy,R,sweep-span,sweep); x.closePath(); x.fill();
+    x.strokeStyle=`rgba(${K},0.2)`; x.lineWidth=1.5*dpr;
+    x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(sweep)*R,cy+Math.sin(sweep)*R); x.stroke();
+    for(const b of blips){
+      b.presence += (b.target-b.presence)*0.02;
+      let diff=(sweep-b.ang+Math.PI*2)%(Math.PI*2);
+      if(diff<0.07) b.life=1; else b.life*=0.986;
+      const x0=cx+Math.cos(b.ang)*b.dist, y0=cy+Math.sin(b.ang)*b.dist;
+      const a=b.presence*(0.12+0.6*b.life);
+      if(a>0.01){ x.beginPath(); x.arc(x0,y0,(2+b.life*2.2)*dpr,0,7);
+        x.fillStyle=`rgba(${G},${a})`; x.shadowBlur=12*b.life; x.shadowColor=`rgba(${G},${b.life*0.9})`;
+        x.fill(); x.shadowBlur=0; }
+    }
+    blips=blips.filter(b=>!(b.target===0 && b.presence<0.02));
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>

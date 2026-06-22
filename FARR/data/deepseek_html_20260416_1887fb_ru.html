@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FK-2000 · Обнаружение, классификация и сопровождение целей</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Segoe UI','Roboto',system-ui,sans-serif;
+    background:linear-gradient(160deg,#070b14 0%,#0c1322 60%,#0a1120 100%);
+    color:#c8d6f0; overflow:hidden;
+    display:flex; flex-direction:column; gap:10px; padding:12px 16px 8px;
+  }
+  /* ── Topbar (FAR maşgala stili) ── */
+  .topbar{flex-shrink:0; display:flex; align-items:center; gap:18px; border-bottom:1px solid #1f3460; padding-bottom:9px}
+  .brand{font-size:1.5rem; font-weight:700; letter-spacing:.3em; padding-left:.3em; color:#e2ecff; white-space:nowrap;
+    text-shadow:0 0 20px rgba(86,140,235,.45),0 2px 6px rgba(0,0,0,.6)}
+  .brand b{color:#5fe08a}
+  .brand-sep{width:1px; height:32px; background:#2a3f6d}
+  .titles{min-width:0}
+  .titles h1{font-size:1.02rem; font-weight:500; color:#bfe6cc; letter-spacing:.3px}
+  .titles .desc{font-size:.75rem; color:#8aa2cc; margin-top:3px}
+  .topbar .tag{font-size:.7rem; color:#8fe0aa; margin-left:auto; background:#10241a; border:1px solid #2f6a45;
+    border-radius:40px; padding:4px 13px; white-space:nowrap}
+  .lang-switch{display:flex; gap:5px; flex-shrink:0}
+  .lang-btn{font-size:.72rem; color:#8aa2cc; background:#12203c; border:1px solid #28406a; border-radius:30px;
+    padding:4px 11px; cursor:pointer; transition:all .15s}
+  .lang-btn:hover{border-color:#5fe08a; color:#cfe0ff}
+  .lang-btn.active{background:#163a28; color:#daffe9; border-color:#39d98a}
+
+  .viz{flex:1; min-height:0; display:flex; gap:14px}
+  .pane{background:rgba(10,16,30,.6); border:1px solid #243a64; border-radius:16px; padding:11px 14px 10px;
+    box-shadow:inset 0 0 26px rgba(0,0,0,.4); display:flex; flex-direction:column; min-height:0}
+  .pane-left{flex:0 0 auto; align-items:center}
+  .pane-right{flex:1; min-width:0; gap:11px; overflow-y:auto}
+  .pane-right::-webkit-scrollbar{width:8px}
+  .pane-right::-webkit-scrollbar-thumb{background:#1f3a5a; border-radius:4px}
+  .pane-head{flex-shrink:0; display:flex; justify-content:space-between; align-items:center; color:#acc4ec;
+    font-size:.8rem; margin-bottom:8px; gap:10px}
+  .pane-head .badge{font-size:.72rem; color:#cfe0ff; background:#1a2c4c; border:1px solid #345787; border-radius:30px;
+    padding:2px 11px; white-space:nowrap}
+  .scope-wrap{flex:1; min-height:0; display:flex; align-items:center; justify-content:center}
+  #scope{max-width:100%; max-height:100%; width:auto; height:auto; border-radius:50%;
+    background:#020703; box-shadow:0 0 0 2px #14361f, 0 0 34px #0c3a1c, inset 0 0 26px #000; cursor:crosshair}
+
+  .scope-readout{flex-shrink:0; display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; justify-content:center}
+  .scope-btns{flex-shrink:0; display:flex; gap:8px; justify-content:center; margin-top:9px; flex-wrap:wrap}
+  .hint{flex-shrink:0; text-align:center; font-size:.67rem; color:#6f88b4; margin-top:7px}
+  kbd{background:#16335a; color:#cfe0ff; padding:1px 7px; border-radius:20px; font-family:monospace; font-size:.66rem}
+
+  /* ── Karta blok (right pane) ── */
+  .card{background:rgba(8,14,26,.7); border:1px solid #213a5e; border-radius:14px; padding:12px 14px; flex-shrink:0}
+  .card-title{color:#9fdcb6; font-size:.82rem; font-weight:600; letter-spacing:.4px; margin-bottom:9px;
+    border-bottom:1px dashed #2f5a44; padding-bottom:6px; display:flex; justify-content:space-between; align-items:center}
+  .card-title .badge2{font-size:.68rem; color:#8fb0e0; background:#13233f; border:1px solid #2a4670; border-radius:30px; padding:2px 9px}
+
+  #echoCanvas{width:100%; height:104px; background:#020703; border-radius:10px; border:1px solid #1c4a2c}
+
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:9px}
+  .chip{font-size:.73rem; color:#9db6df; background:#0e1c33; border:1px solid #244670; border-radius:30px; padding:4px 11px}
+  .chip b{color:#cfe6ff; font-family:'Cascadia Code','JetBrains Mono',monospace; font-weight:600}
+  .chip.good b{color:#5fe08a}.chip.warn b{color:#ffcf6a}.chip.bad b{color:#ff7a7a}
+
+  .classbox{display:flex; align-items:center; gap:12px; margin-top:11px; padding:10px 12px; border-radius:11px;
+    background:linear-gradient(120deg,#0f2418,#0a1626); border:1px solid #2c6a45}
+  .classbox .cls-ic{font-size:1.7rem; line-height:1}
+  .classbox .cls-main{font-size:1.05rem; font-weight:700; color:#daffe9}
+  .classbox .cls-sub{font-size:.7rem; color:#86b89c; margin-top:2px}
+  .pd-bar{flex:1; height:8px; border-radius:6px; background:#10243a; overflow:hidden; border:1px solid #20405e}
+  .pd-bar i{display:block; height:100%; background:linear-gradient(90deg,#39d98a,#bfff6a); transition:width .25s}
+
+  .grid2{display:grid; grid-template-columns:auto 1fr; gap:7px 10px; align-items:center; margin-top:4px}
+  .grid2 span{font-size:.74rem; color:#9fb6d6}
+  .inp, select{background:#0f1d33; border:1px solid #2a4670; color:#d6eaff; padding:5px 9px; border-radius:9px;
+    font-family:inherit; font-size:.76rem; width:100%}
+  .inp:focus, select:focus{outline:none; border-color:#39d98a}
+  .row-btns{display:flex; gap:7px; flex-wrap:wrap; margin-top:10px}
+  button{background:#15233f; border:1px solid #345787; color:#d6e6ff; padding:7px 13px; border-radius:30px;
+    font-size:.74rem; cursor:pointer; transition:all .15s; font-family:inherit; white-space:nowrap}
+  button:hover{background:#1e3661; border-color:#6fa0ff}
+  button.green{background:#143226; border-color:#2f7c58; color:#c6f5da}
+  button.green:hover{background:#1c4533; border-color:#39d98a; box-shadow:0 0 12px rgba(57,217,138,.4)}
+  button.amber{background:#33280f; border-color:#7c5a2f; color:#f5e0c6}
+  button.amber:hover{background:#45380f; border-color:#d9a839}
+
+  .footer{flex-shrink:0; display:flex; justify-content:space-between; align-items:center; font-size:.7rem;
+    color:#6f86b3; padding:0 4px; gap:12px}
+  .footer b{color:#9fdcb6}
+  .footer .formula{font-family:'Cascadia Code','JetBrains Mono',monospace; color:#7f99c4; text-align:right}
+
+  @media(max-width:980px){ body{overflow:auto} .viz{flex-direction:column} .pane-left{flex:1} .brand{font-size:1.2rem} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">FK<b>·</b>2000</div>
+  <div class="brand-sep"></div>
+  <div class="titles">
+    <h1 data-i18n="h1">Обнаружение, классификация и сопровождение воздушных целей</h1>
+    <div class="desc" data-i18n="desc">Обзорная РЛС · ЭПР, доплеровский сдвиг и автоматическая классификация целей</div>
+  </div>
+  <span class="tag" data-i18n="tag">РЛС обнаружения FK-2000 · дальность 100 км</span>
+  <div class="lang-switch">
+    <button class="lang-btn active" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="tm">TM</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+</header>
+
+<div class="viz">
+  <!-- ЛЕВО: индикатор кругового обзора -->
+  <section class="pane pane-left">
+    <div class="pane-head" style="width:100%">
+      <span data-i18n="scopeHead">Индикатор кругового обзора (ИКО)</span>
+      <span class="badge" id="azBadge">АЗ 000°</span>
+    </div>
+    <div class="scope-wrap"><canvas id="scope" width="600" height="600"></canvas></div>
+    <div class="scope-readout">
+      <span class="chip"><span data-i18n="cTargets">Целей</span> <b id="rTargets">0</b></span>
+      <span class="chip"><span data-i18n="cTracked">Сопровожд.</span> <b id="rTracked">0/2</b></span>
+      <span class="chip"><span data-i18n="cMissiles">ЗУР</span> <b id="rMissiles">8</b></span>
+    </div>
+    <div class="scope-btns">
+      <button class="amber" id="btnClear" data-i18n="btnClear">✖ Снять сопровождение</button>
+      <button class="green" id="btnFire" data-i18n="btnFire">🚀 Пуск ЗУР</button>
+    </div>
+    <div class="hint"><kbd>ЛКМ</kbd> <span data-i18n="hintLock">захват/сброс цели</span> · <kbd>Shift+F</kbd> <span data-i18n="hintFire">пуск</span> · <kbd>Esc</kbd> <span data-i18n="hintClear">сброс</span></div>
+  </section>
+
+  <!-- ПРАВО: анализ -->
+  <section class="pane pane-right">
+    <!-- Сигнал/эхо -->
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="echoTitle">Зондирующий импульс и эхо-сигнал</span>
+        <span class="badge2" id="freqBadge">f₀ = 3.0 ГГц</span>
+      </div>
+      <canvas id="echoCanvas" width="520" height="104"></canvas>
+      <div class="grid2" style="margin-top:9px">
+        <span data-i18n="lFreq">Несущая частота f₀ (ГГц)</span>
+        <input type="range" id="freq" class="inp" min="1" max="10" step="0.1" value="3.0">
+      </div>
+      <div class="chips">
+        <span class="chip"><span data-i18n="cDelay">Задержка</span> <b id="rDelay">— мкс</b></span>
+        <span class="chip"><span data-i18n="cRange">Дальность</span> <b id="rRange">— км</b></span>
+        <span class="chip"><span data-i18n="cDoppler">Доплер f_d</span> <b id="rDoppler">— кГц</b></span>
+      </div>
+    </div>
+
+    <!-- Параметры цели + классификация -->
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="tgtTitle">Сопровождаемая цель · параметры</span>
+        <span class="badge2" id="trkId">—</span>
+      </div>
+      <div class="classbox">
+        <span class="cls-ic" id="clsIc">🎯</span>
+        <div style="min-width:120px">
+          <div class="cls-main" id="clsMain" data-i18n="noLock">Цель не захвачена</div>
+          <div class="cls-sub" id="clsSub" data-i18n="clickToLock">Кликните по отметке на ИКО</div>
+        </div>
+        <div class="pd-bar"><i id="pdBar" style="width:0%"></i></div>
+      </div>
+      <div class="chips">
+        <span class="chip"><span data-i18n="cAz">Азимут</span> <b id="rAz">—</b></span>
+        <span class="chip"><span data-i18n="cAlt">Высота</span> <b id="rAlt">—</b></span>
+        <span class="chip"><span data-i18n="cVr">Рад. скорость</span> <b id="rVr">—</b></span>
+        <span class="chip"><span data-i18n="cRcs">ЭПР σ</span> <b id="rRcs">—</b></span>
+        <span class="chip"><span data-i18n="cSnr">ОСШ</span> <b id="rSnr">—</b></span>
+        <span class="chip"><span data-i18n="cPd">P_обн</span> <b id="rPd">—</b></span>
+      </div>
+    </div>
+
+    <!-- Ввод цели -->
+    <div class="card">
+      <div class="card-title"><span data-i18n="injTitle">Ввод воздушной цели</span></div>
+      <div class="grid2">
+        <span data-i18n="fType">Тип</span>
+        <select id="fType" class="inp">
+          <option value="auto">— авто / awto / auto —</option>
+          <option value="missile">🚀 ракета / raketa</option>
+          <option value="aircraft">✈️ самолёт / uçar</option>
+          <option value="uav">🛩️ БПЛА / UUA</option>
+          <option value="helicopter">🚁 вертолёт / dikuçar</option>
+        </select>
+        <span data-i18n="fRcs">ЭПР σ (м²)</span><input type="number" id="fRcs" class="inp" value="5" min="0.01" max="100" step="0.1">
+        <span data-i18n="fAlt">Макс. высота (м)</span><input type="number" id="fAlt" class="inp" value="6000" min="50" max="20000" step="100">
+        <span data-i18n="fSpeed">Скорость (м/с)</span><input type="number" id="fSpeed" class="inp" value="250" min="40" max="1000" step="10">
+        <span data-i18n="fAz">Азимут входа (°)</span><input type="number" id="fAz" class="inp" value="315" min="0" max="359" step="1">
+        <span data-i18n="fCourse">Курс (°)</span><input type="number" id="fCourse" class="inp" value="135" min="0" max="359" step="1">
+      </div>
+      <div class="row-btns">
+        <button id="btnRandom" data-i18n="btnRandom">🎲 Случайная</button>
+        <button class="green" id="btnCreate" data-i18n="btnCreate">＋ Создать цель</button>
+        <button class="amber" id="btnManeuver" data-i18n="btnManeuver">↻ Манёвр захваченной</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <span><b>FK-2000</b> · <span data-i18n="footL">режим обнаружения / классификации</span></span>
+  <span class="formula">f_d = 2·V_r·f₀ / c &nbsp;|&nbsp; ОСШ ∝ σ / R⁴ &nbsp;|&nbsp; P_обн = f(ОСШ)</span>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== i18n ===================== */
+const I18N = {
+  ru:{ h1:"Обнаружение, классификация и сопровождение воздушных целей",
+    desc:"Обзорная РЛС · ЭПР, доплеровский сдвиг и автоматическая классификация целей",
+    tag:"РЛС обнаружения FK-2000 · дальность 100 км",
+    scopeHead:"Индикатор кругового обзора (ИКО)", cTargets:"Целей", cTracked:"Сопровожд.", cMissiles:"ЗУР",
+    btnClear:"✖ Снять сопровождение", btnFire:"🚀 Пуск ЗУР",
+    hintLock:"захват/сброс цели", hintFire:"пуск", hintClear:"сброс",
+    echoTitle:"Зондирующий импульс и эхо-сигнал", lFreq:"Несущая частота f₀ (ГГц)",
+    cDelay:"Задержка", cRange:"Дальность", cDoppler:"Доплер f_d",
+    tgtTitle:"Сопровождаемая цель · параметры", noLock:"Цель не захвачена", clickToLock:"Кликните по отметке на ИКО",
+    cAz:"Азимут", cAlt:"Высота", cVr:"Рад. скорость", cRcs:"ЭПР σ", cSnr:"ОСШ", cPd:"P_обн",
+    injTitle:"Ввод воздушной цели", fType:"Тип", optAuto:"— авто-классификация —",
+    fRcs:"ЭПР σ (м²)", fAlt:"Макс. высота (м)", fSpeed:"Скорость (м/с)", fAz:"Азимут входа (°)", fCourse:"Курс (°)",
+    btnRandom:"🎲 Случайная", btnCreate:"＋ Создать цель", btnManeuver:"↻ Манёвр захваченной",
+    footL:"режим обнаружения / классификации",
+    cls:{missile:"Ракета", aircraft:"Самолёт", uav:"БПЛА", helicopter:"Вертолёт"},
+    approaching:"сближение", receding:"удаление",
+    units:{km:"км", m:"м", ms:"м/с", us:"мкс", khz:"кГц", deg:"°"} },
+  tm:{ h1:"Howa nyşanlaryny tapmak, klassifikasiýa we yzarlamak",
+    desc:"Gözleg radary · EÇP (ЭПР), Dopler süýşmesi we nyşanlaryň awtomatik klassifikasiýasy",
+    tag:"FK-2000 gözleg radary · uzaklyk 100 km",
+    scopeHead:"Tegelek gözleg indikatory (TGI)", cTargets:"Nyşan", cTracked:"Yzarlanýan", cMissiles:"ZUR",
+    btnClear:"✖ Yzarlamany aýyr", btnFire:"🚀 ZUR pusk",
+    hintLock:"nyşany tut/aýyr", hintFire:"pusk", hintClear:"aýyr",
+    echoTitle:"Zondlaýjy impuls we eho signaly", lFreq:"Göteriji ýygylyk f₀ (GGs)",
+    cDelay:"Gijä galma", cRange:"Uzaklyk", cDoppler:"Dopler f_d",
+    tgtTitle:"Yzarlanýan nyşan · parametrler", noLock:"Nyşan tutulmady", clickToLock:"TGI-de nyşana basyň",
+    cAz:"Azimut", cAlt:"Beýiklik", cVr:"Radial tizlik", cRcs:"EÇP σ", cSnr:"SNR", cPd:"P_tap",
+    injTitle:"Howa nyşanyny girizmek", fType:"Görnüş", optAuto:"— awto-klassifikasiýa —",
+    fRcs:"EÇP σ (m²)", fAlt:"Maks. beýiklik (m)", fSpeed:"Tizlik (m/s)", fAz:"Giriş azimuty (°)", fCourse:"Ugur (°)",
+    btnRandom:"🎲 Tötänleýin", btnCreate:"＋ Nyşan döret", btnManeuver:"↻ Tutulanyň manýowry",
+    footL:"tapmak / klassifikasiýa režimi",
+    cls:{missile:"Raketa", aircraft:"Uçar", uav:"UUA (PUA)", helicopter:"Dikuçar"},
+    approaching:"ýakynlaşýar", receding:"daşlaşýar",
+    units:{km:"km", m:"m", ms:"m/s", us:"mks", khz:"kGs", deg:"°"} },
+  en:{ h1:"Air target detection, classification and tracking",
+    desc:"Surveillance radar · RCS, Doppler shift and automatic target classification",
+    tag:"FK-2000 surveillance radar · range 100 km",
+    scopeHead:"Plan Position Indicator (PPI)", cTargets:"Targets", cTracked:"Tracked", cMissiles:"SAM",
+    btnClear:"✖ Drop track", btnFire:"🚀 Launch SAM",
+    hintLock:"lock/drop target", hintFire:"launch", hintClear:"clear",
+    echoTitle:"Transmitted pulse and echo", lFreq:"Carrier frequency f₀ (GHz)",
+    cDelay:"Delay", cRange:"Range", cDoppler:"Doppler f_d",
+    tgtTitle:"Tracked target · parameters", noLock:"No target locked", clickToLock:"Click a blip on the PPI",
+    cAz:"Azimuth", cAlt:"Altitude", cVr:"Radial speed", cRcs:"RCS σ", cSnr:"SNR", cPd:"P_det",
+    injTitle:"Inject air target", fType:"Type", optAuto:"— auto-classify —",
+    fRcs:"RCS σ (m²)", fAlt:"Max altitude (m)", fSpeed:"Speed (m/s)", fAz:"Entry azimuth (°)", fCourse:"Course (°)",
+    btnRandom:"🎲 Random", btnCreate:"＋ Create target", btnManeuver:"↻ Maneuver tracked",
+    footL:"detection / classification mode",
+    cls:{missile:"Missile", aircraft:"Aircraft", uav:"UAV", helicopter:"Helicopter"},
+    approaching:"closing", receding:"receding",
+    units:{km:"km", m:"m", ms:"m/s", us:"µs", khz:"kHz", deg:"°"} }
+};
+let lang = "ru";
+function applyLang(){
+  const d = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(d[k]!==undefined && typeof d[k]==="string") el.textContent = d[k];
+  });
+  document.documentElement.lang = lang;
+}
+document.querySelectorAll(".lang-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".lang-btn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); lang=b.dataset.lang; applyLang();
+});
+
+/* ===================== Физика / константы ===================== */
+const C_LIGHT = 3e8;                 // скорость света, м/с
+const RANGE_M = 100000;              // дальность РЛС, 100 км
+const CX = 300, CY = 300, R_PX = 262;
+const MPP = RANGE_M / R_PX;          // метров на пиксель (наклонная ≈ горизонт. для визуализации)
+const PPM = R_PX / RANGE_M;          // пикселей на метр
+const FPS = 60, DT = 1/FPS;
+const BEAM_W = 0.30;                 // ширина луча (рад)
+const SCAN_SPEED = 0.020;            // рад/кадр  (~5.5 с/оборот)
+let freqGHz = 3.0;
+
+let scanAngle = 0;
+let targets = [];
+let missiles = [];
+let trackedIds = [];                 // ID сопровождаемых (макс 2)
+let missileStock = 8;
+let nextId = 1;
+
+const scope = document.getElementById("scope"), ctx = scope.getContext("2d");
+const echo = document.getElementById("echoCanvas"), ectx = echo.getContext("2d");
+
+/* ── Радарное уравнение: относительное ОСШ (дБ) ── */
+function snrDb(rcs, slantKm, fGHz){
+  // ОСШ ∝ σ / R⁴ ; усиление антенны ∝ f²; нормировано: σ=1м², R=45км, f=3ГГц → 12 дБ
+  const r = Math.max(slantKm, 1);
+  return 12 + 10*Math.log10(rcs) - 40*Math.log10(r/45) + 20*Math.log10(fGHz/3);
+}
+function detectProb(snr){ return 1/(1+Math.exp(-(snr-10)/2.5)); }   // логистическая Pd(ОСШ)
+
+/* ── Автоматическая классификация по ЭПР / скорости / высоте ── */
+function classify(rcs, speed, alt){
+  if(speed >= 550 && rcs < 2.5)      return "missile";
+  if(rcs >= 4)                        return "aircraft";
+  if(speed <= 110 && alt <= 3000)     return "helicopter";
+  if(rcs < 1.6 && speed <= 280)       return "uav";
+  if(speed >= 250)                    return "aircraft";
+  return "uav";
+}
+const CLS_ICON = {missile:"🚀", aircraft:"✈️", uav:"🛩️", helicopter:"🚁"};
+
+/* ===================== Цели ===================== */
+function makeTarget(o){
+  // o: {type, rcs, maxAlt, speed, azDeg(вход), courseDeg}
+  const azR = (90 - o.azDeg) * Math.PI/180;          // 0°=N, по часовой
+  const gx = Math.cos(azR) * (RANGE_M*0.96);
+  const gy = Math.sin(azR) * (RANGE_M*0.96);
+  const crs = (90 - o.courseDeg) * Math.PI/180;
+  return {
+    id: nextId++,
+    type: o.type==="auto" ? null : o.type,
+    rcs: o.rcs, maxAlt: o.maxAlt, speed: o.speed,
+    gx, gy, z: 300 + Math.random()*400, climbing:true,
+    vx: Math.cos(crs)*o.speed, vy: Math.sin(crs)*o.speed, vz: 35,
+    glow: 0, trail: []
+  };
+}
+function randomTarget(){
+  const presets = [
+    {type:"missile",    rcs:0.3+Math.random()*1.0,  maxAlt:1500+Math.random()*4000, speed:600+Math.random()*350},
+    {type:"aircraft",   rcs:4+Math.random()*12,     maxAlt:6000+Math.random()*6000, speed:230+Math.random()*250},
+    {type:"uav",        rcs:0.1+Math.random()*1.0,  maxAlt:1000+Math.random()*3500, speed:90+Math.random()*150},
+    {type:"helicopter", rcs:2+Math.random()*4,      maxAlt:300+Math.random()*1800,  speed:50+Math.random()*70},
+  ];
+  const p = presets[Math.floor(Math.random()*presets.length)];
+  return makeTarget({type:"auto", rcs:p.rcs, maxAlt:p.maxAlt, speed:p.speed,
+                     azDeg:Math.random()*360, courseDeg:Math.random()*360});
+}
+for(let i=0;i<7;i++) targets.push(randomTarget());
+
+function slantRangeM(t){ return Math.hypot(t.gx, t.gy, t.z); }
+function radialVel(t){   // м/с, + = удаление, − = сближение
+  const R = slantRangeM(t) || 1;
+  return (t.gx*t.vx + t.gy*t.vy + t.z*t.vz) / R;
+}
+function azimuthDeg(t){
+  let a = (90 - Math.atan2(t.gy, t.gx)*180/Math.PI);
+  a %= 360; return a < 0 ? a+360 : a;
+}
+function typeOf(t){ return t.type || classify(t.rcs, t.speed, t.z); }
+
+function updateTargets(){
+  for(let i=targets.length-1;i>=0;i--){
+    const t = targets[i];
+    t.gx += t.vx*DT; t.gy += t.vy*DT;
+    if(t.climbing){ t.z += t.vz*DT; if(t.z >= t.maxAlt){ t.z = t.maxAlt; t.climbing=false; } }
+    else { t.z -= t.vz*0.4*DT; if(t.z < 150) t.z = 150; }
+    t.glow *= 0.965;
+    // след
+    if(scanAngle % 0.25 < SCAN_SPEED){ t.trail.push({x:t.gx, y:t.gy}); if(t.trail.length>6) t.trail.shift(); }
+    const rGround = Math.hypot(t.gx, t.gy);
+    if(rGround > RANGE_M*1.04){ removeTarget(i); }
+  }
+  if(targets.length < 6 && Math.random() < 0.012) targets.push(randomTarget());
+}
+function removeTarget(i){
+  const id = targets[i].id;
+  trackedIds = trackedIds.filter(x=>x!==id);
+  targets.splice(i,1);
+}
+function targetById(id){ return targets.find(t=>t.id===id); }
+
+/* ===================== ЗУР ===================== */
+function updateMissiles(){
+  for(let i=missiles.length-1;i>=0;i--){
+    const m = missiles[i];
+    const t = targetById(m.targetId);
+    if(!t){ missiles.splice(i,1); continue; }
+    const dx=t.gx-m.gx, dy=t.gy-m.gy, dz=t.z-m.z, dist=Math.hypot(dx,dy,dz)||1;
+    if(dist < 600){
+      const idx = targets.indexOf(t);
+      if(idx>=0) removeTarget(idx);
+      missiles.splice(i,1); continue;
+    }
+    const step = 1100; // м/с
+    m.gx += dx/dist*step*DT; m.gy += dy/dist*step*DT; m.z += dz/dist*step*DT;
+  }
+}
+function fire(){
+  if(!trackedIds.length || missileStock<=0) return;
+  for(const id of trackedIds){
+    if(missileStock<=0) break;
+    if(!targetById(id)) continue;
+    missiles.push({gx:0, gy:0, z:60, targetId:id});
+    missileStock--;
+  }
+}
+
+/* ===================== Отрисовка ИКО ===================== */
+function drawGrid(){
+  ctx.save();
+  ctx.lineWidth = 1;
+  [25,50,75,100].forEach(km=>{
+    const r = km*1000*PPM;
+    ctx.beginPath(); ctx.arc(CX,CY,r,0,2*Math.PI);
+    ctx.strokeStyle = km===100 ? "#1f6f3f" : "#11421f"; ctx.stroke();
+    ctx.fillStyle = "#3f8f5f"; ctx.font = "10px 'Cascadia Code',monospace";
+    ctx.fillText(km+" km", CX+4, CY - r + 12);
+  });
+  for(let deg=0; deg<360; deg+=30){
+    const a = (90-deg)*Math.PI/180;
+    ctx.beginPath();
+    ctx.moveTo(CX+10*Math.cos(a), CY-10*Math.sin(a));
+    ctx.lineTo(CX+R_PX*Math.cos(a), CY-R_PX*Math.sin(a));
+    ctx.strokeStyle = "#0e3a1c"; ctx.stroke();
+    const lr = R_PX+0;
+    ctx.fillStyle = "#2f6f45"; ctx.font = "9px 'Cascadia Code',monospace";
+    if(deg%90!==0){ ctx.fillText(deg.toString().padStart(3,"0"),
+        CX+(R_PX-20)*Math.cos(a)-8, CY-(R_PX-20)*Math.sin(a)+3); }
+  }
+  ctx.font = "bold 14px 'Segoe UI'"; ctx.fillStyle = "#7fe0a0";
+  ctx.textAlign="center";
+  ctx.fillText("С", CX, CY-R_PX-6); ctx.fillText("Ю", CX, CY+R_PX+16);
+  ctx.fillText("В", CX+R_PX+12, CY+5); ctx.fillText("З", CX-R_PX-12, CY+5);
+  ctx.textAlign="start";
+  ctx.restore();
+}
+
+function drawSweep(){
+  ctx.save();
+  const a = (90-0)*0; // beam in math coords: use scanAngle directly (rad, screen)
+  const c = scanAngle;
+  const start = c - BEAM_W, end = c;
+  const g = ctx.createRadialGradient(CX,CY,8,CX,CY,R_PX);
+  g.addColorStop(0,"rgba(60,255,130,0.02)");
+  g.addColorStop(0.7,"rgba(50,230,110,0.10)");
+  g.addColorStop(1,"rgba(40,220,90,0.20)");
+  ctx.beginPath(); ctx.moveTo(CX,CY);
+  ctx.arc(CX,CY,R_PX,-end,-start); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
+  // ведущая линия
+  ctx.beginPath(); ctx.moveTo(CX,CY);
+  ctx.lineTo(CX+R_PX*Math.cos(c), CY-R_PX*Math.sin(c));
+  ctx.strokeStyle="#9bffc0"; ctx.lineWidth=2; ctx.shadowBlur=14; ctx.shadowColor="#2fdf5f";
+  ctx.stroke(); ctx.shadowBlur=0;
+  ctx.restore();
+}
+
+function drawTargets(){
+  ctx.save();
+  ctx.font = "9px 'Cascadia Code',monospace";
+  targets.forEach(t=>{
+    const px = CX + t.gx*PPM, py = CY - t.gy*PPM;
+    // луч освещает цель → вспышка
+    const theta = Math.atan2(t.gy, t.gx);
+    let diff = Math.abs(((theta - scanAngle + Math.PI)%(2*Math.PI)) - Math.PI);
+    if(diff < BEAM_W*0.6) t.glow = 1;
+    const tracked = trackedIds.includes(t.id);
+    const snr = snrDb(t.rcs, slantRangeM(t)/1000, freqGHz);
+    const pd = detectProb(snr);
+    const vis = Math.max(t.glow, tracked?0.85:0) * (0.35 + 0.65*pd);
+    if(vis < 0.04 && !tracked) return;
+
+    // след
+    if(t.trail.length>1 && (t.glow>0.1||tracked)){
+      ctx.beginPath();
+      t.trail.forEach((p,k)=>{ const x=CX+p.x*PPM,y=CY-p.y*PPM; k?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+      ctx.strokeStyle=`rgba(120,230,150,${0.18*vis})`; ctx.lineWidth=1; ctx.stroke();
+    }
+    // отметка
+    const r = tracked?6.5:5;
+    const gr = ctx.createRadialGradient(px,py,1,px,py,r+3);
+    gr.addColorStop(0, `rgba(190,255,200,${vis})`);
+    gr.addColorStop(1, `rgba(40,200,80,${vis*0.15})`);
+    ctx.beginPath(); ctx.arc(px,py,r,0,2*Math.PI); ctx.fillStyle=gr; ctx.fill();
+
+    if(tracked){
+      ctx.beginPath(); ctx.arc(px,py,11,0,2*Math.PI);
+      ctx.strokeStyle="#ffcf5a"; ctx.lineWidth=1.6; ctx.stroke();
+      // углы захвата
+      ctx.strokeStyle="#ffcf5a"; ctx.lineWidth=1.4;
+      [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{
+        ctx.beginPath(); ctx.moveTo(px+sx*13,py+sy*7); ctx.lineTo(px+sx*13,py+sy*13);
+        ctx.lineTo(px+sx*7,py+sy*13); ctx.stroke();
+      });
+      ctx.fillStyle="#ffe08a";
+      ctx.fillText(`#${t.id} ${I18N[lang].cls[typeOf(t)]}`, px+14, py-8);
+    } else if(t.glow>0.3){
+      ctx.fillStyle=`rgba(180,255,190,${t.glow})`;
+      ctx.fillText(`${Math.round(t.speed)}`, px+8, py-7);
+    }
+  });
+  ctx.restore();
+}
+
+function drawMissiles(){
+  ctx.save();
+  missiles.forEach(m=>{
+    const px=CX+m.gx*PPM, py=CY-m.gy*PPM;
+    ctx.beginPath(); ctx.arc(px,py,4,0,2*Math.PI);
+    ctx.fillStyle="#ffd27a"; ctx.shadowBlur=14; ctx.shadowColor="#ff9b2f"; ctx.fill();
+  });
+  ctx.shadowBlur=0; ctx.restore();
+}
+
+/* ===================== Эхо-осциллограмма ===================== */
+function drawEcho(t){
+  const W=echo.width, H=echo.height;
+  ectx.clearRect(0,0,W,H);
+  ectx.fillStyle="#020703"; ectx.fillRect(0,0,W,H);
+  // ось
+  ectx.strokeStyle="#16401f"; ectx.lineWidth=1;
+  ectx.beginPath(); ectx.moveTo(8,H/2); ectx.lineTo(W-8,H/2); ectx.stroke();
+  // зондирующий импульс
+  ectx.beginPath(); const px0=20;
+  for(let x=px0;x<=px0+46;x++){ const r=x-px0;
+    const y=H/2 - 22*Math.exp(-r/16)*Math.sin(r*0.7); x===px0?ectx.moveTo(x,y):ectx.lineTo(x,y); }
+  ectx.strokeStyle="#6fef8f"; ectx.lineWidth=2; ectx.stroke();
+  ectx.fillStyle="#7fcf8f"; ectx.font="9px 'Cascadia Code',monospace";
+  ectx.fillText(lang==="ru"?"импульс":lang==="en"?"pulse":"impuls", px0, 14);
+
+  if(t){
+    const slantKm = slantRangeM(t)/1000;
+    const tau = 2*slantKm*1000 / C_LIGHT;       // задержка, с (двусторонняя)
+    const delayUs = tau*1e6;
+    const startX = px0 + 70 + Math.min(W-px0-150, slantKm*3.4);
+    const snr = snrDb(t.rcs, slantKm, freqGHz);
+    const amp = Math.max(4, Math.min(24, 8 + snr*0.9));
+    ectx.beginPath();
+    for(let x=startX;x<=startX+50;x++){ const r=x-startX;
+      const y=H/2 - amp*Math.exp(-r/20)*Math.sin(r*0.85); x===startX?ectx.moveTo(x,y):ectx.lineTo(x,y); }
+    ectx.strokeStyle="#ffbb44"; ectx.lineWidth=2.2; ectx.stroke();
+    ectx.fillStyle="#ffbb44"; ectx.fillText(lang==="ru"?"эхо":lang==="en"?"echo":"eho", startX+4, 14);
+    // шумовая дорожка
+    ectx.strokeStyle="rgba(120,200,140,0.25)"; ectx.lineWidth=0.7; ectx.beginPath();
+    for(let x=8;x<W-8;x+=3){ ectx.lineTo(x, H/2 + (Math.random()-0.5)*Math.max(2,10-snr*0.3)); }
+    ectx.stroke();
+    return {delayUs, slantKm};
+  }
+  return null;
+}
+
+/* ===================== Панель цели ===================== */
+const $ = id => document.getElementById(id);
+function updatePanels(){
+  const d = I18N[lang], U = d.units;
+  freqGHz = parseFloat($("freq").value)||3.0;
+  $("freqBadge").textContent = `f₀ = ${freqGHz.toFixed(1)} ${U.km==="km"?"GGs":"ГГц"}`;
+  $("azBadge").textContent = `${lang==="ru"?"АЗ":lang==="en"?"AZ":"AZ"} ${Math.round((90-scanAngle*180/Math.PI)%360+360)%360}°`.replace("NaN","000");
+
+  $("rTargets").textContent = targets.length;
+  $("rTracked").textContent = `${trackedIds.length}/2`;
+  $("rMissiles").textContent = missileStock;
+
+  const t = targetById(trackedIds[0]);
+  const echoInfo = drawEcho(t);
+  if(!t){
+    $("trkId").textContent = "—";
+    $("clsIc").textContent = "🎯";
+    $("clsMain").textContent = d.noLock; $("clsSub").textContent = d.clickToLock;
+    $("pdBar").style.width = "0%";
+    ["rAz","rAlt","rVr","rRcs","rSnr","rPd","rDelay","rRange","rDoppler"].forEach(k=>$(k).textContent="—");
+    return;
+  }
+  const slantKm = slantRangeM(t)/1000;
+  const vr = radialVel(t);                              // + удаление, − сближение
+  const fd = 2 * (-vr) * (freqGHz*1e9) / C_LIGHT;       // Гц, сближение → +
+  const snr = snrDb(t.rcs, slantKm, freqGHz);
+  const pd = detectProb(snr);
+  const cls = typeOf(t);
+
+  $("trkId").textContent = `#${t.id}`;
+  $("clsIc").textContent = CLS_ICON[cls];
+  $("clsMain").textContent = d.cls[cls];
+  $("clsSub").textContent = (vr<0? d.approaching : d.receding) + ` · ${Math.round(t.speed)} ${U.ms}`;
+  $("pdBar").style.width = (pd*100).toFixed(0)+"%";
+
+  $("rAz").textContent  = azimuthDeg(t).toFixed(0)+U.deg;
+  $("rAlt").textContent = Math.round(t.z)+" "+U.m;
+  $("rVr").textContent  = (vr<0?"−":"+")+Math.abs(Math.round(vr))+" "+U.ms;
+  $("rRcs").textContent = t.rcs.toFixed(2)+" m²";
+  $("rSnr").textContent = snr.toFixed(1)+" dB";
+  $("rPd").textContent  = (pd*100).toFixed(0)+"%";
+  $("rDelay").textContent = echoInfo? echoInfo.delayUs.toFixed(1)+" "+U.us : "—";
+  $("rRange").textContent = slantKm.toFixed(1)+" "+U.km;
+  $("rDoppler").textContent = (fd>=0?"+":"−")+Math.abs(fd/1000).toFixed(2)+" "+U.khz;
+
+  // цвет чипа ОСШ / Pd
+  $("rSnr").parentElement.className = "chip " + (snr>15?"good":snr>8?"warn":"bad");
+  $("rPd").parentElement.className  = "chip " + (pd>0.8?"good":pd>0.4?"warn":"bad");
+}
+
+/* ===================== Главный цикл ===================== */
+function loop(){
+  scanAngle = (scanAngle + SCAN_SPEED) % (2*Math.PI);
+  updateTargets(); updateMissiles();
+  ctx.clearRect(0,0,600,600);
+  ctx.fillStyle="#020703"; ctx.fillRect(0,0,600,600);
+  drawGrid(); drawTargets(); drawMissiles(); drawSweep();
+  updatePanels();
+  requestAnimationFrame(loop);
+}
+
+/* ===================== Взаимодействие ===================== */
+scope.addEventListener("click", e=>{
+  const rect = scope.getBoundingClientRect();
+  const sx = scope.width/rect.width, sy = scope.height/rect.height;
+  const mx = (e.clientX-rect.left)*sx, my = (e.clientY-rect.top)*sy;
+  let best=22, sel=null;
+  targets.forEach(t=>{
+    const px=CX+t.gx*PPM, py=CY-t.gy*PPM;
+    const dd=Math.hypot(px-mx,py-my); if(dd<best){best=dd; sel=t.id;}
+  });
+  if(sel===null) return;
+  if(trackedIds.includes(sel)) trackedIds = trackedIds.filter(x=>x!==sel);
+  else { if(trackedIds.length>=2) trackedIds.shift(); trackedIds.push(sel); }
+});
+window.addEventListener("keydown", e=>{
+  if(e.shiftKey && e.code==="KeyF"){ e.preventDefault(); fire(); }
+  if(e.code==="Escape" || (e.shiftKey && e.code==="KeyC")){ e.preventDefault(); trackedIds=[]; }
+});
+$("btnClear").onclick = ()=> trackedIds=[];
+$("btnFire").onclick  = fire;
+$("freq").oninput     = ()=>{};
+
+function readForm(){
+  return { type:$("fType").value, rcs:+$("fRcs").value, maxAlt:+$("fAlt").value,
+           speed:+$("fSpeed").value, azDeg:+$("fAz").value, courseDeg:+$("fCourse").value };
+}
+$("btnRandom").onclick = ()=>{
+  const types=["missile","aircraft","uav","helicopter"];
+  $("fType").value = types[Math.floor(Math.random()*4)];
+  $("fRcs").value = (0.2+Math.random()*9).toFixed(1);
+  $("fAlt").value = Math.round(800+Math.random()*9000);
+  $("fSpeed").value = Math.round(60+Math.random()*800);
+  $("fAz").value = Math.round(Math.random()*359);
+  $("fCourse").value = Math.round(Math.random()*359);
+};
+$("btnCreate").onclick = ()=>{ if(targets.length<14) targets.push(makeTarget(readForm())); };
+$("btnManeuver").onclick = ()=>{
+  const t = targetById(trackedIds[0]); if(!t) return;
+  const crs = (90 - (+$("fCourse").value))*Math.PI/180;
+  t.vx=Math.cos(crs)*(+$("fSpeed").value); t.vy=Math.sin(crs)*(+$("fSpeed").value);
+  t.speed=+$("fSpeed").value; t.climbing=true; t.maxAlt=+$("fAlt").value;
+};
+
+applyLang();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

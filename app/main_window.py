@@ -30,7 +30,8 @@ from app.upravleniye_panel import UprPanel
 class MainWindow:
     """FK-2000 Bilim Merkezi — esasy penjire."""
 
-    def __init__(self):
+    def __init__(self, start_section=None):
+        self._start_section = start_section
         load_fonts()
         self.root = tk.Tk()
         self.root.title("FK-2000 Bilim Merkezi")
@@ -80,7 +81,15 @@ class MainWindow:
         self._search_return = None    # gözlege dolanmak üçin sorag (ýa None)
 
         self._build_ui()
-        self._show_home()
+        # Launcher-den belli bir bölüm bilen açylan bolsa, şoňa geç
+        if self._start_section and self._start_section != "home":
+            try:
+                self.sidebar.set_active(self._start_section)
+                self._render_section(self._start_section)
+            except Exception:
+                self._show_home()
+        else:
+            self._show_home()
 
     # ── Search index-i background-da gurmak ───────────────
     def _build_search_index_async(self):
