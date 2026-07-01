@@ -223,9 +223,9 @@ class BoevoyMashynPanel(tk.Frame):
         l.create_text(lw - 20, y, text=f"{s['ammo_missile']}/12", fill=BM["white_cream"],
                      anchor="e", font=("Consolas", 8, "bold"))
 
-        # Top
+        # Puşka
         y += 30
-        l.create_text(20, y, text="30mm Top:", fill=BM["text_light"], anchor="w", font=("Segoe UI", 8))
+        l.create_text(20, y, text="30mm Puşka:", fill=BM["text_light"], anchor="w", font=("Segoe UI", 8))
         clr = BM["green_bright"] if s["gun_ready"] else BM["red_indicator"]
         l.create_oval(lw - 60, y - 8, lw - 48, y + 4, fill=clr, outline=BM["border"], width=1)
         l.create_text(lw - 76, y, text="TAYYAR", fill=BM["text_medium"],
@@ -375,7 +375,7 @@ class BoevoyMashynPanel(tk.Frame):
             ("RLSO AÇ/ÝAP", s["rlso"]),
             ("SOWEŞ MODU", s["combat"]),
             ("RAKETA TAÝÝAR", s["missile_ready"]),
-            ("TOP ATYŞ", s["gun_ready"]),
+            ("OT ATYŞ", s["gun_ready"]),
             ("AWTO ZEŇZIRLE", True),
         ]
 

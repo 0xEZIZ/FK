@@ -387,13 +387,13 @@ SCENARIO_3 = Scenario(
         ScenarioStep(
             step_number=7,
             title="Wertolety Ýok Etmek",
-            description="Eger raketa degmedik bolsa, top bilen uruň (1.5km ýakynlaşanda)",
+            description="Eger raketa degmedik bolsa, puşka bilen uruň (1.5km ýakynlaşanda)",
             required_actions=["fire_cannon"],
             time_limit=30,
             points=600,
             hints=[
-                "💡 Eger nyşan ýakynlaşsa TOP ATYŞ ulanyň",
-                "💡 Top aralygy: 1.5 km",
+                "💡 Eger nyşan ýakynlaşsa OT ATYŞ ulanyň",
+                "💡 Puşka aralygy: 1.5 km",
                 "💡 Ýa-da NYŞAN DÖRET bilen ýakyn nyşan dörediň we uruň",
             ]
         ),

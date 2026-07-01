@@ -10,7 +10,7 @@ Real tehniki parametrler:
 - RLSN: Gözleg radary (C-band, 0.2-60km, 30 nyşan)
 - RLSO: Yzarlaýyş radary (Ku-band, AFAR, 4 nyşan/8 raketa)
 - Raketa: 12 sany, 1.2-25km, 15m-12km beýiklik
-- Top: 30mm, 1400 ok, 1.5km aralyk
+- Puşka: 30mm, 1400 snarýad, 1.5km aralyk
 - OEO: IR kamera 16km, lazer 15km, görünýän şöhle kamerasy
 """
 
@@ -221,7 +221,7 @@ class FK2000SimulatorV2(tk.Frame):
             row=2, col=0, color="#8B0000", active_color="#B22222")
 
         self.button_refs['fire_cannon'] = self._create_control_button(
-            buttons, "TOP ATYŞ", self._fire_cannon,
+            buttons, "OT ATYŞ", self._fire_cannon,
             row=2, col=1, color="#8B0000", active_color="#B22222")
 
         self._create_control_button(
@@ -581,7 +581,7 @@ class FK2000SimulatorV2(tk.Frame):
         # Aralyk barlagy
         d = self.target["distance"]
         if d < MISSILE_MIN_RANGE:
-            safe_print(f"[!] Nyşan gaty ýakyn! ({d}m < {MISSILE_MIN_RANGE}m) — TOP ulanyň!")
+            safe_print(f"[!] Nyşan gaty ýakyn! ({d}m < {MISSILE_MIN_RANGE}m) — PUŞKA ulanyň!")
             return
         if d > MISSILE_MAX_RANGE:
             safe_print(f"[!] Nyşan gaty uzak! ({d}m > {MISSILE_MAX_RANGE}m)")
@@ -612,7 +612,7 @@ class FK2000SimulatorV2(tk.Frame):
         self._update_all_displays()
 
     # ══════════════════════════════════════════════════════════
-    #  TOP ATYŞ (30mm, 1.5km, 1400 ok)
+    #  OT ATYŞ (30mm, 1.5km, 1400 snarýad)
     # ══════════════════════════════════════════════════════════
 
     def _fire_cannon(self):
@@ -626,19 +626,19 @@ class FK2000SimulatorV2(tk.Frame):
             safe_print("[!] Nyşan tutulmadyk!")
             return
         if self.cannon_ammo < CANNON_BURST:
-            safe_print(f"[!] TOP OKY ÝETERLIK DÄL! ({self.cannon_ammo}/{CANNON_TOTAL})")
+            safe_print(f"[!] SNARÝAD ÝETERLIK DÄL! ({self.cannon_ammo}/{CANNON_TOTAL})")
             return
 
         d = self.target["distance"]
         if d > CANNON_RANGE:
-            safe_print(f"[!] Nyşan top aralygynyň daşynda! ({d}m > {CANNON_RANGE}m) — RAKETA ulanyň!")
+            safe_print(f"[!] Nyşan puşka aralygynyň daşynda! ({d}m > {CANNON_RANGE}m) — RAKETA ulanyň!")
             return
 
         self.cannon_ammo -= CANNON_BURST
-        safe_print(f"[SIM] TOP ATYLDY! 30mm x {CANNON_BURST} ok (Galdy: {self.cannon_ammo}/{CANNON_TOTAL})")
+        safe_print(f"[SIM] OT AÇYLDY! 30mm x {CANNON_BURST} snarýad (Galdy: {self.cannon_ammo}/{CANNON_TOTAL})")
         self._notify_action("fire_cannon")
 
-        # Ýakyn aralykda top has netijeli
+        # Ýakyn aralykda puşka has netijeli
         if random.random() < 0.7:
             self._destroy_target()
         else:
@@ -661,7 +661,7 @@ class FK2000SimulatorV2(tk.Frame):
         spd_lo, spd_hi = t_info["speed"]
         alt_lo, alt_hi = t_info["alt"]
 
-        # Ýakyn aralyk (top üçin) ýa-da adaty aralyk
+        # Ýakyn aralyk (puşka üçin) ýa-da adaty aralyk
         if close_range:
             distance = random.randint(800, 1400)
             altitude = random.randint(max(alt_lo, 15), min(alt_hi, 1500))
@@ -921,7 +921,7 @@ class FK2000SimulatorV2(tk.Frame):
             ("", ""),
             # Ýarag-ok sanawy
             ("RAKETA", f"{self.missile_count}/{MISSILE_TOTAL}"),
-            ("TOP OKY", f"{self.cannon_ammo}/{CANNON_TOTAL}"),
+            ("SNARÝAD", f"{self.cannon_ammo}/{CANNON_TOTAL}"),
             ("", ""),
         ]
 
@@ -1028,7 +1028,7 @@ class FK2000SimulatorV2(tk.Frame):
             else:
                 self.button_refs['fire_missile'].config(bg="#8B0000", relief=tk.FLAT)
 
-        # Top düwmesi
+        # Puşka düwmesi
         if 'fire_cannon' in self.button_refs:
             can_cannon = (self.system_state["combat_mode"] and
                           self.system_state["target_locked"] and

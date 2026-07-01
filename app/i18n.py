@@ -66,7 +66,7 @@ TRANSLATIONS = {
         # ── Bölüm atlary ──
         "sec_umumy":        "Umumy maglumatlar",
         "sec_sowes":        "Söweş maşyny",
-        "sec_top":          "Artilleriýa (top) ulgamy",
+        "sec_top":          "Puşka ulgamy",
         "sec_raketa":       "Raketa ulgamy",
         "sec_rlsn":         "Gözleg radary (РЛСН)",
         "sec_rlso":         "Yzarlaýyş radary (РЛСО)",

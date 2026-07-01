@@ -959,7 +959,7 @@ class MainWindow:
             description=(
                 "• Aşgabat kartasynda real howa goranyşy\n"
                 "• RLSN / RLSO radar dolandyryşy\n"
-                "• Raketa we top atyş ulgamy\n"
+                "• Raketa we puşka atyş ulgamy\n"
                 "• 10 derejeli kynçylyk\n"
                 "• Nyşanlary yzarla we ýok et"
             ),
@@ -978,7 +978,7 @@ class MainWindow:
                 "• 3 sany okuw ssenariýasy\n"
                 "• Söweş tertibi türgenleşigi\n"
                 "• RLSN → RLSO → Atyş prosedurasy\n"
-                "• OEO / Lazer / Top ulgamlary"
+                "• OEO / Lazer / Puşka ulgamlary"
             ),
             icon_text="🎛️",
             command=self._launch_simulator_v2,

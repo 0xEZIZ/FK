@@ -10,9 +10,9 @@
     {
       "id": 2, "section": "umumy",
       "question": "FK-2000 toplumynda haýsy ýarag görnüşleri birleşdirilen?",
-      "options": ["Diňe raketa", "Raketa we top", "Diňe top", "Pulemýot we granatomýot"],
+      "options": ["Diňe raketa", "Raketa we puşka", "Diňe puşka", "Pulemýot we granatomýot"],
       "answer": "B",
-      "explanation": "FK-2000 toplumynda hem zenitraketa, hem 30mm artilleriýa (top) ýaraglary birleşdirilendir."
+      "explanation": "FK-2000 toplumynda hem zenitraketa, hem 30mm awtomatiki puşka ýaraglary birleşdirilendir."
     },
     {
       "id": 3, "section": "umumy",
@@ -86,45 +86,45 @@
     },
     {
       "id": 13, "section": "sowes",
-      "question": "Söweş maşynyndaky 30mm top okunyň mukdary näçe?",
+      "question": "Söweş maşynyndaky 30mm snarýadyň mukdary näçe?",
       "options": ["500 sany", "1000 sany", "1400 sany", "2000 sany"],
       "answer": "C",
-      "explanation": "Söweş maşynynda 1400 sany 30mm top oky ýerleşdirilýär."
+      "explanation": "Söweş maşynynda 1400 sany 30mm snarýad ýerleşdirilýär."
     },
     {
       "id": 14, "section": "top",
-      "question": "FK-2000 toplumynda ulanylýan toplyň kalibri näçe?",
+      "question": "FK-2000 toplumynda ulanylýan puşkanyň kalibri näçe?",
       "options": ["12.7 mm", "23 mm", "30 mm", "57 mm"],
       "answer": "C",
-      "explanation": "FK-2000 toplumynda 30mm kalibrli awtomatiki top ulanylýar."
+      "explanation": "FK-2000 toplumynda 30mm kalibrli awtomatiki puşka ulanylýar."
     },
     {
       "id": 15, "section": "top",
-      "question": "Artilleriýa ulgamynyň esasy wezipesi näme?",
+      "question": "Puşka ulgamynyň esasy wezipesi näme?",
       "options": ["Deňiz gämilerini urmak", "Ýakyn aralyga howa nyşanalaryny ýok etmek", "Ýerasty bunkerleri ýykmak", "Kosmos obýektlerine at açmak"],
       "answer": "B",
-      "explanation": "Top ulgamy ýakyn aralykdaky howa nyşanalaryny ýok etmek üçin ulanylýar."
+      "explanation": "Puşka ulgamy ýakyn aralykdaky howa nyşanalaryny ýok etmek üçin ulanylýar."
     },
     {
       "id": 16, "section": "top",
-      "question": "Top bilen ýok ediş uzaklygy näçe km?",
+      "question": "Puşka bilen ýok ediş uzaklygy näçe km?",
       "options": ["0.5 km", "1.5 km", "3 km", "5 km"],
       "answer": "B",
-      "explanation": "FK-2000 toplumynyň top bilen ýok ediş uzaklygy 1.5 km-dir."
+      "explanation": "FK-2000 toplumynyň puşka bilen ýok ediş uzaklygy 1.5 km-dir."
     },
     {
       "id": 17, "section": "top",
-      "question": "Toplyň atyş režimi nähili?",
+      "question": "Puşkanyň atyş režimi nähili?",
       "options": ["Diňe ýekeje at açyş", "Ýokary tizlikli awtomatiki at açyş", "Diňe el bilen dolandyrylýar", "Minutda 1 ok"],
       "answer": "B",
-      "explanation": "30mm kalibrli top ýokary tizlikli awtomatiki at açyş režiminde işleýär."
+      "explanation": "30mm kalibrli puşka ýokary tizlikli awtomatiki at açyş režiminde işleýär."
     },
     {
       "id": 18, "section": "top",
-      "question": "Top ulgamynyň ýok ediş beýikligi näçe km?",
+      "question": "Puşka ulgamynyň ýok ediş beýikligi näçe km?",
       "options": ["0.5 km", "1.5 km", "3 km", "5 km"],
       "answer": "B",
-      "explanation": "Top ulgamynyň ýok ediş beýikligi 1.5 km-dir."
+      "explanation": "Puşka ulgamynyň ýok ediş beýikligi 1.5 km-dir."
     },
     {
       "id": 19, "section": "raketa",
@@ -234,14 +234,14 @@
     {
       "id": 34, "section": "dolandyrys",
       "question": "Söweş dolandyryş ulgamynyň wezipesi näme?",
-      "options": ["Diňe topy dolandyrmak", "Ähli bölümleriň utgaşykly işlemegini üpjün etmek", "Diňe sürüjä kömek etmek", "Diňe aragatnaşyk"],
+      "options": ["Diňe puşkany dolandyrmak", "Ähli bölümleriň utgaşykly işlemegini üpjün etmek", "Diňe sürüjä kömek etmek", "Diňe aragatnaşyk"],
       "answer": "B",
       "explanation": "Söweş dolandyryş ulgamy radar, ýarag we beýleki bölümleriň utgaşykly işlemegini dolandyrýar."
     },
     {
       "id": 35, "section": "dolandyrys",
       "question": "Söweş dolandyryş ulgamy haýsy enjamlary birleşdirýär?",
-      "options": ["Diňe radarlary", "Radar, ýarag, aragatnaşyk we nawigasiýa ulgamlaryny", "Diňe topy", "Diňe raketany"],
+      "options": ["Diňe radarlary", "Radar, ýarag, aragatnaşyk we nawigasiýa ulgamlaryny", "Diňe puşkany", "Diňe raketany"],
       "answer": "B",
       "explanation": "Söweş dolandyryş ulgamy ähli enjamlary — radar, ýarag, aragatnaşyk ulgamlaryny birleşdirip dolandyrýar."
     },
@@ -332,9 +332,9 @@
     {
       "id": 48, "section": "tzm",
       "question": "ТЗМ-iň wezipesi näme?",
-      "options": ["Söweş alyp barmak", "Aragatnaşyk gurmak", "Ekipažy daşamak", "Raketalar we oklary söweş maşynyna ýüklemek"],
+      "options": ["Söweş alyp barmak", "Aragatnaşyk gurmak", "Ekipažy daşamak", "Raketalar we snarýadlary söweş maşynyna ýüklemek"],
       "answer": "D",
-      "explanation": "ТЗМ — transport-ýükleýji maşyn, raketalar we artilleriýa oklary bilen söweş maşynyny ýüklemek üçin niýetlenendir."
+      "explanation": "ТЗМ — transport-ýükleýji maşyn, raketalar we puşka snarýadlary bilen söweş maşynyny ýüklemek üçin niýetlenendir."
     },
     {
       "id": 49, "section": "ups",

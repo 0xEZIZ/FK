@@ -366,7 +366,7 @@ class ScenarioManager(tk.Frame):
             "fire_permission": "Atyş rugsady",
             "missile_ready": "Raketa taýýar",
             "fire_missile": "Raketa uçurmak",
-            "fire_cannon": "Top atyş",
+            "fire_cannon": "Ot atyş",
             "oeo_on": "OEO açmak",
             "oeo_ir": "IR kamera",
             "oeo_laser": "Lazer aralyk",
@@ -404,12 +404,12 @@ class ScenarioManager(tk.Frame):
         self.step_start_time = time.time()
         self.completed_actions = []
 
-        # Ssenariý 3-de top ädimi üçin ýakyn nyşan döretmek
+        # Ssenariý 3-de puşka ädimi üçin ýakyn nyşan döretmek
         if (self.current_scenario and
             self.current_step < len(self.current_scenario.steps)):
             next_step = self.current_scenario.steps[self.current_step]
             if "fire_cannon" in next_step.required_actions and self.simulator:
-                # Ýakyn aralykda nyşan döretmek (top aralygy ≤1.5km)
+                # Ýakyn aralykda nyşan döretmek (puşka aralygy ≤1.5km)
                 self.simulator.create_scenario_target(
                     speed=100, altitude=300, distance=1200,
                     azimuth=45, target_type="wertolet"

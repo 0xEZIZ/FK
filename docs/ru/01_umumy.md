@@ -53,7 +53,7 @@ AARTT tehniki häsiýetnamasy:
 | Öndürilen ýurdy | Hytaý Halk Respublikasy |  |
 | Öndürilen ýyly | 2019y. |  |
 | Toplumyň bahasy | 126.376.500 ABŞ dollary. |  |
-| Düzümi: SM-SDM-RLS-ArM-TOM-RBM-ÝMM/ZIP we 12sany raketa, 1400 sany 30mm top oky |  |  |
+| Düzümi: SM-SDM-RLS-ArM-TOM-RBM-ÝMM/ZIP we 12sany raketa, 1400 sany 30mm snarýad |  |  |
 
 
 ![FK-2000 Общий вид — рис. 6](images/01_umumy_006.png)

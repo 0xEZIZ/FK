@@ -281,7 +281,7 @@ class ThreatAssessment:
     def recommend_weapon(target: AirTarget) -> str:
         """Ýarag maslahatyny bermek."""
         if target.distance <= FK2000_PARAMS["gun_range"]:
-            return "GUN"  # Top (ýakyn aralyk)
+            return "GUN"  # Puşka (ýakyn aralyk)
         elif target.distance <= FK2000_PARAMS["missile_range_max"]:
             return "MISSILE"  # Raketa
         else:
@@ -603,7 +603,7 @@ class FK2000SimulatorV3(tk.Frame):
         # ── YARAG ──
         self._section_label(panel, "YARAG")
         self.btn_fire_missile = self._cmd_button(panel, "[F] RAKETA UCUR", self._fire_missile, "#8b0000")
-        self.btn_fire_gun = self._cmd_button(panel, "[T] TOP ATYS", self._fire_gun, "#8b4500")
+        self.btn_fire_gun = self._cmd_button(panel, "[T] OT ATYS", self._fire_gun, "#8b4500")
 
         # ── OYUN ──
         self._section_label(panel, "SIMULYASIYA")
@@ -797,7 +797,7 @@ class FK2000SimulatorV3(tk.Frame):
         self._update_ammo_display()
 
     def _fire_gun(self):
-        """Top atyşy (ýakyn aralyk)."""
+        """Ot atyşy (ýakyn aralyk)."""
         if not self._can_fire():
             return
         if not self.selected_target or self.selected_target.destroyed:
@@ -807,7 +807,7 @@ class FK2000SimulatorV3(tk.Frame):
         if self.selected_target.distance > FK2000_PARAMS["gun_range"]:
             return
 
-        # Top atyşy - bir seri 100 ok (30mm)
+        # Ot atyşy - bir seri 100 snarýad (30mm)
         burst = min(100, self.weapons["gun_ammo"])
         self.weapons["gun_ammo"] -= burst
         hit_chance = FK2000_PARAMS["gun_kill_prob"]
@@ -1282,12 +1282,12 @@ class FK2000SimulatorV3(tk.Frame):
             "DOLANDYRYS:",
             "  [P] Elektrik   [C] Sowus   [A] Awto",
             "  [G] RLSN       [N] RLSO    [O] OEE",
-            "  [F] Raketa     [T] Top     [Tab] Nysan",
+            "  [F] Raketa     [T] Puşka   [Tab] Nysan",
             "  [Space] Pauza  [1-4] Kynlyk",
             "",
             f"  Kynlyk derejesi: {self.difficulty}/10",
             f"  Raketa: {FK2000_PARAMS['missile_count']} sany",
-            f"  Top oky: {FK2000_PARAMS['gun_ammo']} sany",
+            f"  Snarýad: {FK2000_PARAMS['gun_ammo']} sany",
             "",
             "  >>> BASLA <<< duymesine basyng...",
         ]
@@ -1299,7 +1299,7 @@ class FK2000SimulatorV3(tk.Frame):
                 color = "#ff4757"
             elif "DOLANDYRYS" in line:
                 color = "#ffd700"
-            elif "Kynlyk" in line or "Raketa" in line or "Top" in line:
+            elif "Kynlyk" in line or "Raketa" in line or "Puşka" in line or "Snarýad" in line:
                 color = "#00ff41"
             self.map_canvas.create_text(
                 cx, y_offset, text=line,
@@ -1719,7 +1719,7 @@ class FK2000SimulatorV3(tk.Frame):
             f"Kynlyk:      {self.difficulty}/10",
             f"Wagt:        {mins:02d}:{secs:02d}",
             f"Raketa:      {total_missiles_fired}/{FK2000_PARAMS['missile_count']} ulanyldy",
-            f"Top oky:     {total_gun_fired}/{FK2000_PARAMS['gun_ammo']} ulanyldy",
+            f"Snarýad:     {total_gun_fired}/{FK2000_PARAMS['gun_ammo']} ulanyldy",
         ]
         for stat in stats:
             self.map_canvas.create_text(
@@ -1793,7 +1793,7 @@ class FK2000SimulatorV3(tk.Frame):
             outline="#2a5a2a", width=1, dash=(5, 3)
         )
 
-        # Top aralygy (1.5 km)
+        # Puşka aralygy (1.5 km)
         gun_radius = det_radius * (1500 / 45000)
         canvas.create_oval(
             fk_x - gun_radius, fk_y - gun_radius,
@@ -2092,7 +2092,7 @@ class FK2000SimulatorV3(tk.Frame):
             # Howp maglumaty
             name = params["name_tm"] if self.lang == "tm" else params["name_ru"]
             weapon_rec = self.threat_assessment.recommend_weapon(target)
-            weapon_text = {"MISSILE": "RAKETA", "GUN": "TOP", "WAIT": "GARAS"}.get(weapon_rec, "---")
+            weapon_text = {"MISSILE": "RAKETA", "GUN": "PUŞKA", "WAIT": "GARAS"}.get(weapon_rec, "---")
 
             info_text = f"{params['icon']} T{target.id:02d} {name[:12]:<12} {score:>5.0f}% {weapon_text}"
             label = tk.Label(
@@ -2137,7 +2137,7 @@ class FK2000SimulatorV3(tk.Frame):
                 )
             elif weapon == "GUN":
                 self.advice_label.config(
-                    text="MASLAHAT: Top bilen urmak. Yakyn aralyk! [T] basyng.",
+                    text="MASLAHAT: Puşka bilen urmak. Yakyn aralyk! [T] basyng.",
                     fg="#ffa502"
                 )
             else:
