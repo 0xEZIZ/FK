@@ -32,7 +32,7 @@
 
 ### Ýok ediş häsiýetnamalary
 
-|  | **Raketa bilen** | **Top bilen** |
+|  | **Raketa bilen** | **Puşka bilen** |
 |---|------------------|---------------|
 | **Ýok ediş uzaklygy** | 1,2 - 25 km | 1,5 km |
 | **Ýok ediş beýikligi** | 0,015 - 12 km | 1,5 km |
@@ -77,7 +77,7 @@
 ### Ýaraglar
 
 - **12 sany** raketa
-- **1400 sany** 30mm top oky
+- **1400 sany** 30mm snarýad
 
 ---
 

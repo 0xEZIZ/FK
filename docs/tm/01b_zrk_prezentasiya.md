@@ -7,12 +7,12 @@
 ### Esasy mümkinçilikler
 
 Toplum aşakdaky nyşanlary ýok edip bilýär:
-- ✈️ Ganatly raketalar
-- 🎯 "Howa-ýer" kysymly raketalar
-- 💣 Takyk gönükdirilýän bombalar
-- 🚁 Pilotsyz uçar apparatlary (PUA)
-- 🚁 Söweş dikuçarlary
-- ✈️ Gozgalsyz ganatly uçarlar
+-  Ganatly raketalar
+-  "Howa-ýer" kysymly raketalar
+-  Takyk gönükdirilýän bombalar
+-  Pilotsyz uçar apparatlary (PUA)
+-  Söweş dikuçarlary
+-  Gozgalsyz ganatly uçarlar
 
 ### Wezipeleri
 
@@ -36,20 +36,20 @@ Toplum aşakdaky nyşanlary ýok edip bilýär:
 ### Ýaraglar
 
 **Söweş maşynynda (SM):**
-- 🚀 **12 sany** raketa
-- 🔫 **1000 sany** snaryad (kalibr 30 mm)
+-  **12 sany** raketa
+-  **1000 sany** snarýad (kalibr 30 mm)
 
 **Iki görnüşli ýok ediji ot güýji:**
 - Ýokary tizlikli raketa
-- Ýokary tizlikli ýarag (top)
+- Ýokary tizlikli ýarag (puşka)
 
 **Aýratynlygy:** Täsir ediş zolaklary birleşýär we nyşanalary birnäçe gezek urup düşürmäge mümkinçilik berýär.
 
 ### Gönükdirme ulgamy
 
-- 📡 Radiolokasiýa anyklaýyş tertibi
-- 👁️ Optiki-elektron anyklaýyş tertibi
-- 📻 Uçuşyň dowamynda radiokomanda arkaly gönükdirme
+-  Radiolokasiýa anyklaýyş tertibi
+-  Optiki-elektron anyklaýyş tertibi
+-  Uçuşyň dowamynda radiokomanda arkaly gönükdirme
 
 ---
 
@@ -134,7 +134,7 @@ Toplum aşakdaky nyşanlary ýok edip bilýär:
 | **Söweşjeň gyýtak aralyk** | 1,2 - 10 km |
 | **Söweşjeň belentlik** | 0,015 - 8 km |
 
-### Top bilen ýok etme
+### Puşka bilen ýok etme
 
 | Nyşan görnüşi | Netijeli aralyk |
 |---------------|-----------------|
@@ -147,9 +147,9 @@ Toplum aşakdaky nyşanlary ýok edip bilýär:
 
 ### Gönükdirme tertibi
 
-- 📡 **Radiolokasiýa** anyklaýyş
-- 👁️ **Optiki-elektron** anyklaýyş
-- 📻 **Radiokomandalar** arkaly gönükdirme
+-  **Radiolokasiýa** anyklaýyş
+-  **Optiki-elektron** anyklaýyş
+-  **Radiokomandalar** arkaly gönükdirme
 
 ### Köp nyşanly ukyby
 
@@ -173,7 +173,7 @@ Toplum aşakdaky nyşanlary ýok edip bilýär:
 
 Yzarlaýyş ulgamy bilen gyýtaklaýyn ugratmak arkaly:
 - Raketa goýberilişi
-- Snaryad atylyşy
+- Snarýad atylyşy
 
 ---
 
@@ -189,12 +189,12 @@ Yzarlaýyş ulgamy bilen gyýtaklaýyn ugratmak arkaly:
 
 | Parametr | Baha |
 |-----------|------|
-| **Gönükdiriji RLS-den maglumat alnan pursadyndan birinji raketa/snaryad goýberilmegine çenli** | ≤ 4 sekunt |
+| **Gönükdiriji RLS-den maglumat alnan pursadyndan birinji raketa/snarýad goýberilmegine çenli** | ≤ 4 sekunt |
 
 ### Aragatnaşyk
 
-- 📡 **Radioaragatnaşyk**
-- 🔌 **Kabelli aragatnaşyk**
+- **Radioaragatnaşyk**
+- **Kabelli aragatnaşyk**
 
 ### Mobilatlygy
 
@@ -204,15 +204,15 @@ Yzarlaýyş ulgamy bilen gyýtaklaýyn ugratmak arkaly:
 
 ### Elektrik üpjünçiligi
 
-- ⚡ Bortdaky hususy iýmitlendiriş çeşmesi
-- 🔌 Şäher torundan
+- Bortdaky hususy iýmitlendiriş çeşmesi
+- Şäher torundan
 
 ### Ulag görnüşleri
 
-- 🚂 Demir ýol
-- 🚗 Awtomobil ýoly
-- 🚢 Deňiz
-- ✈️ Howa ýoly
+- Demir ýol
+- Awtomobil ýoly
+- Deňiz
+- Howa ýoly
 
 ---
 
@@ -251,13 +251,13 @@ Yzarlaýyş ulgamy bilen gyýtaklaýyn ugratmak arkaly:
 
 ## Podulgamlar we olaryň görkezijileri
 
-### 1. Ýarag (Top)
+### 1. Ýarag (Puşka)
 
 **6 nilli 30mm-lik artilleriýa desgasy**
 
-#### Snaryadlaryň görnüşleri:
-- Oskolkaly-fugas snaryady
-- Sowut deşiji-fugas snaryady
+#### Snarýadlaryň görnüşleri:
+- Oskolkaly-fugas snarýady
+- Sowut deşiji-fugas snarýady
 
 #### Tehniki häsiýetnamalar:
 
@@ -265,9 +265,9 @@ Yzarlaýyş ulgamy bilen gyýtaklaýyn ugratmak arkaly:
 |-----------|------|
 | **Ýokary galma burçy boýunça yzarlaýyş çäkleri** | 0° - 82° |
 
-![Top ulgamy](../ru/images/01b_zrk_prezentasiya_010.png)
+![Puşka ulgamy](../ru/images/01b_zrk_prezentasiya_010.png)
 
-![Top ulgamy — Jikme-jik](../ru/images/01b_zrk_prezentasiya_011.jpg)
+![Puşka ulgamy — Jikme-jik](../ru/images/01b_zrk_prezentasiya_011.jpg)
 
 ---
 
@@ -489,7 +489,7 @@ Yzarlaýyş ulgamy bilen gyýtaklaýyn ugratmak arkaly:
 - Raketa goýbermek barada kömekçi karar kabul etmek
 - Söweşjeň dolandyryş
 - Nyşanlary ýüze çykarmagy we yzarlamagy dolandyrmak
-- Raketa goýberilişini/top atyşyny dolandyrmak
+- Raketa goýberilişini/ot atyşyny dolandyrmak
 - RLS-i we optiki-elektron ulgamy dolandyrmak
 
 #### 3. Tehniki hyzmat operatory

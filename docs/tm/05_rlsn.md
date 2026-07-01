@@ -721,14 +721,14 @@ RLSN-iň meýilnamadan daşary tehniki hyzmaty tertipsiz geçirilýär, esasan R
 | T/b | Punktuň ady | TH möhleti |
 | --- | --- | --- |
 | 1 | Antennanyň süzgüç toruny barlamak | Meýilnamadan daşary |
-| 2 | Topdan atylandan soň barlamak | Meýilnamadan daşary |
+| 2 | Puşkadan atylandan soň barlamak | Meýilnamadan daşary |
 | 3 | Blogyň tozanyny arassalamak | Meýilnamadan daşary |
 | 4 | Berkidijileri barlamak | Meýilnamadan daşary |
 
 ---
 
 ④ Meýilnamadan daşary tehniki hyzmat
-Topdan atylandan soň barlamak
+Puşkadan atylandan soň barlamak
 Antenna çarçuwasynyň iki tarapyndaky goraýjy platalaryň witleriniň boşandygyny ýa-da düşendigini barlaň, eger bar bolsa, torly açar (torç açary) bilen berkidiň; goraýjy platanyň deformasiýasyny barlaň, eger bar bolsa, täzesine çalyşyň; antennanyň ýüzündäki antenna obtekateliniň (goraýjy örtüginiň) witleriniň boşandygyny ýa-da düşendigini barlaň, eger bar bolsa, altygran açar bilen berkidiň.
 Tehniki hyzmat wagtynda bütin maşynyň öçük ýagdaýdadygyna göz ýetiriň.
 Goraýjy plata

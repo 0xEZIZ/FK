@@ -4,7 +4,7 @@
 
 ## 1. UMUMY MAGLUMATLAR
 
-Sowuş dolandyryş ulgamy (mundan beýläk BD ulgamy diýlip atlandyrylýar) söweş maşynynyň (SM) komandirçilik we dolandyryş merkezi bolup, ol SM-iň enjamlaryny (raketa, top, gözleg radiolokasiýa stansiýasy (GRLS), nyşana alyş radiolokasiýa stansiýasy (NRLS), optiki-elektron yzarlaýyş enjamy we ş.m.) utgaşdyrmak we dolandyrmak; nyşanlaryň howplulygyna baha bermek, ody paýlamak, raketa we top atyşyny dolandyrmak, raketa yzarlaýyş görkezijilerini dolandyrmak, urgy netijeliligine baha bermek we ş.m. wezipeleri ýerine ýetirýär; şeýle hem SM-iň her bir kiçi ulgamynyň işleýiş düzgünleri baradaky maglumatlary we BD hem-de komandirçilik maglumatlaryny toplumlaýyn gaýtadan işlemek we görkezmek bilen meşgullanýar. Ulgam zenit raketa toplumynyň (ZRT) möhüm bölegi bolup, imitasion türgenleşik we gaýtadan görkezmek funksiýasyna eýedir.
+Sowuş dolandyryş ulgamy (mundan beýläk BD ulgamy diýlip atlandyrylýar) söweş maşynynyň (SM) komandirçilik we dolandyryş merkezi bolup, ol SM-iň enjamlaryny (raketa, puşka, gözleg radiolokasiýa stansiýasy (GRLS), nyşana alyş radiolokasiýa stansiýasy (NRLS), optiki-elektron yzarlaýyş enjamy we ş.m.) utgaşdyrmak we dolandyrmak; nyşanlaryň howplulygyna baha bermek, ody paýlamak, raketa we ot atyşyny dolandyrmak, raketa yzarlaýyş görkezijilerini dolandyrmak, urgy netijeliligine baha bermek we ş.m. wezipeleri ýerine ýetirýär; şeýle hem SM-iň her bir kiçi ulgamynyň işleýiş düzgünleri baradaky maglumatlary we BD hem-de komandirçilik maglumatlaryny toplumlaýyn gaýtadan işlemek we görkezmek bilen meşgullanýar. Ulgam zenit raketa toplumynyň (ZRT) möhüm bölegi bolup, imitasion türgenleşik we gaýtadan görkezmek funksiýasyna eýedir.
 
 ---
 
@@ -19,7 +19,7 @@ SM-iň BD ulgamy, SM-iň görkeziş we dolandyryş ulgamyndan hem-de BD blokunda
 
 ---
 
-SM-iň görkeziş we dolandyryş ulgamy SM-iň adam-maşyn özara täsiriniň esasy merkezidir. Beýleki kiçi ulgamlar bilen bilelikde, SM-iň görkeziş we dolandyryş ulgamy şekil, tablisa, tekst we beýleki usullar arkaly goranyş zolagyndaky howa ýagdaýy (HY), nyşany we raketany yzarlaýyş hem-de tutuş maglumatlaryny, BD elementleriniň ýagdaýyny, ulgamyň enjamlarynyň ýagdaýyny, kabul edilen çözgütleri we goýmalary görkezýär. Operatorlar nyşany ýüze çykarmak, yzarlamak, tutmak we hüjüm etmek boýunça merkezi komandirçiligi we dolandyryşy amala aşyrýarlar, şol bir wagtyň özünde GRLS, NRLS, OEE (optiki-elektron enjam), top, uniwersal uçuryş ulgamy, SM-iň aragatnaşyk enjamy, elektrik üpjünçiligi we paýlaýyş ulgamy we ş.m. dolandyryşy ýerine ýetirýärler.
+SM-iň görkeziş we dolandyryş ulgamy SM-iň adam-maşyn özara täsiriniň esasy merkezidir. Beýleki kiçi ulgamlar bilen bilelikde, SM-iň görkeziş we dolandyryş ulgamy şekil, tablisa, tekst we beýleki usullar arkaly goranyş zolagyndaky howa ýagdaýy (HY), nyşany we raketany yzarlaýyş hem-de tutuş maglumatlaryny, BD elementleriniň ýagdaýyny, ulgamyň enjamlarynyň ýagdaýyny, kabul edilen çözgütleri we goýmalary görkezýär. Operatorlar nyşany ýüze çykarmak, yzarlamak, tutmak we hüjüm etmek boýunça merkezi komandirçiligi we dolandyryşy amala aşyrýarlar, şol bir wagtyň özünde GRLS, NRLS, OEE (optiki-elektron enjam), puşka, uniwersal uçuryş ulgamy, SM-iň aragatnaşyk enjamy, elektrik üpjünçiligi we paýlaýyş ulgamy we ş.m. dolandyryşy ýerine ýetirýärler.
 SM-iň görkeziş we dolandyryş ulgamy SM-iň görkeziş we dolandyryş iş ýerini (IÝ), enjam şkafyny, birikdiriji gutulary, kabel toruny, oturgyjy we ş.m. öz içine alýar.
 1. Söweş maşynynyň görkeziş we dolandyryş ulgamy
 
@@ -49,9 +49,9 @@ Söweş işini görkeziş we dolandyryş enjamy hem-de söweş işi bloku bilen 
 Söweş işini dolandyryş IÝ-niň işe goşulan wagty baradaky maglumaty görkezmek;
 BD IÝ-ni işe goşmagy dolandyrmak;
 ZRT-niň işleýiş düzgünini, uçuryş usulyny, ody paýlamagy, nyşana kanalyny saýlamagy, optiki-elektron nyşana almagy we ş.m. saýlamagy dolandyrmak;
-Görkeziji çyra raketany uçurmak rugsadyny (uçuryş rugsady, öz uçarymyz, raketalar) we topdan atyş rugsadyny görkezýär;
+Görkeziji çyra raketany uçurmak rugsadyny (uçuryş rugsady, öz uçarymyz, raketalar) we puşkadan atyş rugsadyny görkezýär;
 Raketany ýok etmek, raketanyň jogaby, raketany uçurmak we ş.m. dolandyrmak;
-Serwoulgamy, topy, uçuryşy barlamak we dolandyrmak ulgamyny, raketany işe goşmak we öçürmek, işleýiş düzgünini (gije/gündiz) dolandyrmak;
+Serwoulgamy, puşkany, uçuryşy barlamak we dolandyrmak ulgamyny, raketany işe goşmak we öçürmek, işleýiş düzgünini (gije/gündiz) dolandyrmak;
 Söweş işini görkeziş we dolandyryş enjamynyň interfeýsinde el bilen girizilýän maglumatlary saýlamagy we girizmegi dolandyrmak.
 
 ![Dolandyryş ulgamy — surat 3](../ru/images/08_dolandyrys_003.jpg)
@@ -114,7 +114,7 @@ c) Söweş maşynynyň görkeziş we dolandyryş ulgamyny we goşmaça enjamlary
 ---
 
 2 Söweş işi bloku
-Söweş işi bloku söweş maşynynyň hasaplaýyş merkezi hökmünde esasan HY-a we nyşanyň howplulygyna toplumlaýyn we awtomatiki baha bermek, nyşana görkezme maglumatlaryny gaýtadan işlemek, yzarlanylýan nyşan we raketa baradaky maglumatlary, SM-iň her bir enjamynyň ýagdaýy we atyş netijeleri baradaky maglumatlary ýetirmek, raketa atyşy boýunça komandirçilik we çözgüt kabul etmek, söweş dolandyryşynyň logiki operasiýasy, top atyşy boýunça komandirçilik we çözgüt kabul etmek, söweş maşynynyň wagtyny deňlemek, söweş maglumatlaryny ýazga almak we ş.m. funksiýalary ýerine ýetirýär.
+Söweş işi bloku söweş maşynynyň hasaplaýyş merkezi hökmünde esasan HY-a we nyşanyň howplulygyna toplumlaýyn we awtomatiki baha bermek, nyşana görkezme maglumatlaryny gaýtadan işlemek, yzarlanylýan nyşan we raketa baradaky maglumatlary, SM-iň her bir enjamynyň ýagdaýy we atyş netijeleri baradaky maglumatlary ýetirmek, raketa atyşy boýunça komandirçilik we çözgüt kabul etmek, söweş dolandyryşynyň logiki operasiýasy, ot atyşy boýunça komandirçilik we çözgüt kabul etmek, söweş maşynynyň wagtyny deňlemek, söweş maglumatlaryny ýazga almak we ş.m. funksiýalary ýerine ýetirýär.
 
 ![Dolandyryş ulgamy — surat 6](../ru/images/08_dolandyrys_006.jpg)
 
@@ -131,7 +131,7 @@ PÜ-niň düzümine BD dolandyryş kompýuteri üçin PÜ, HY gaýtadan işlemek
 
 Kompýuteriň PÜ funksiýasy
 Söweş işini dolandyryş kompýuteriniň PÜ:
-NRLS we OEE arkaly nyşany yzarlamak boýunça degişli gaýtadan işlemeleri (birmeňzeşligi kesgitlemek), traýektoriýa parametrlerini we atyş maglumatlaryny hasaplamak, nyşanyň howplulygyny kesgitlemek we saýlamak, nyşanyň görnüşini tanamak, nyşanyň häsiýetini tanamak, 1-nji we 2-nji basgançakly raketany bölmek buýrugyny düzmek, tüýnügiň azimut dolandyryş ululygyny we uçuryş gurnawynyň belentlik burçuny dolandyrmak ululygyny hasaplamak, ody paýlamak, uçuryş barada çözgüt kabul etmek we beýleki funksiýalary ýerine ýetirýär; raketanyň funksional zynjyryny barlamagyň netijesini gaýtadan işleýär we işe goşmaga taýýarlyk prosesinde parametrlaryň dogry goýlandygyny kesgitleýär, raketanyň degişli «Taýýarlyk», «Taýýar» we «Taýýarlyk tamamlandy» ýagdaýlaryny düzýär, raketany uçurýar, raketany barlamak boýunça degişli buýruklary we beýleki logiki gaýtadan işlemek funksiýalaryny ýerine ýetirýär; ZRT-niň işleýiş düzgünini we raketany uçurmagy/jogap bermegini dolandyrýar, hakyky ody paýlamak, optiki-elektron nyşana almak, NRLS nyşany yzarlaýyş düzgüni, raketanyň jogaby, raketany ýok etmek we ş.m. ýaly el bilen edilýän operasiýalara reaksiýa berýär; SM-iň IÝ-ne NRLS nyşany we raketany yzarlaýan wagty “Taýýarlyk tamamlandy”, “Näsazlyk”, “Uçuryş rugsady”, “Öz uçarymyz” ýaly maglumatlary çykarýar, SM-iň IÝ-ne OEE nyşany yzarlaýan wagty topy işe goşmak, serwoulgamy işe goşmak, atyş boýunça maslahat, atyş rugsady, öz uçarymyz ýaly maglumatlary çykarýar, söweş maşynynyň söweş dolandyryş ulgamyndaky beýleki kompýuterler, NRLS, GRLS, top we OEE bilen wagtyň özara korreksiýasyny amala aşyrýar; uçuryşy barlamak we dolandyrmak ulgamyny, NRLS-i barlamagy dolandyrýar.
+NRLS we OEE arkaly nyşany yzarlamak boýunça degişli gaýtadan işlemeleri (birmeňzeşligi kesgitlemek), traýektoriýa parametrlerini we atyş maglumatlaryny hasaplamak, nyşanyň howplulygyny kesgitlemek we saýlamak, nyşanyň görnüşini tanamak, nyşanyň häsiýetini tanamak, 1-nji we 2-nji basgançakly raketany bölmek buýrugyny düzmek, tüýnügiň azimut dolandyryş ululygyny we uçuryş gurnawynyň belentlik burçuny dolandyrmak ululygyny hasaplamak, ody paýlamak, uçuryş barada çözgüt kabul etmek we beýleki funksiýalary ýerine ýetirýär; raketanyň funksional zynjyryny barlamagyň netijesini gaýtadan işleýär we işe goşmaga taýýarlyk prosesinde parametrlaryň dogry goýlandygyny kesgitleýär, raketanyň degişli «Taýýarlyk», «Taýýar» we «Taýýarlyk tamamlandy» ýagdaýlaryny düzýär, raketany uçurýar, raketany barlamak boýunça degişli buýruklary we beýleki logiki gaýtadan işlemek funksiýalaryny ýerine ýetirýär; ZRT-niň işleýiş düzgünini we raketany uçurmagy/jogap bermegini dolandyrýar, hakyky ody paýlamak, optiki-elektron nyşana almak, NRLS nyşany yzarlaýyş düzgüni, raketanyň jogaby, raketany ýok etmek we ş.m. ýaly el bilen edilýän operasiýalara reaksiýa berýär; SM-iň IÝ-ne NRLS nyşany we raketany yzarlaýan wagty “Taýýarlyk tamamlandy”, “Näsazlyk”, “Uçuryş rugsady”, “Öz uçarymyz” ýaly maglumatlary çykarýar, SM-iň IÝ-ne OEE nyşany yzarlaýan wagty puşkany işe goşmak, serwoulgamy işe goşmak, atyş boýunça maslahat, atyş rugsady, öz uçarymyz ýaly maglumatlary çykarýar, söweş maşynynyň söweş dolandyryş ulgamyndaky beýleki kompýuterler, NRLS, GRLS, puşka we OEE bilen wagtyň özara korreksiýasyny amala aşyrýar; uçuryşy barlamak we dolandyrmak ulgamyny, NRLS-i barlamagy dolandyrýar.
 HY gaýtadan işlemek kompýuteriniň PÜ:
 HY baradaky maglumatlary hakyky wagtda korreksiýa edýär, HY maglumatlaryny toplumlaýyn gaýtadan işleýär, howply nyşany saýlaýar, nyşany paýlaýar, nyşana görkezme berýär we ony geçirýär, komandirçilik we çözgüt kabul ediş maglumatlaryny gaýtadan işleýär, aralyk boýunça goldaw berýär, atyş netijesine baha berýär, daşarky ulgam bilen maglumat alyşýar, aragatnaşyk liniýasyny barlamak we ş.m. işleri ýerine ýetirýär.
 
@@ -139,9 +139,9 @@ HY baradaky maglumatlary hakyky wagtda korreksiýa edýär, HY maglumatlaryny to
 
 Kompýuteriň PÜ funksiýasy
 Ýazga alyş kompýuteri üçin PÜ:
-Söweş işini dolandyryş ulgamy bilen söweş maşynynyň beýleki kiçi ulgamlary (GRLS, NRLS, uçuryşy barlamak we dolandyrmak ulgamy, top, OEE, şassi) arasynda geçirilýän tor maglumatlaryny ýazga alyş merkezi bolup, esasan söweş maşynynyň kiçi ulgamlarynyň maglumatlaryna gözegçilik etmek, ýazga almak, gaýtadan işlemek we saklamak funksiýalaryny ýerine ýetirýär.
+Söweş işini dolandyryş ulgamy bilen söweş maşynynyň beýleki kiçi ulgamlary (GRLS, NRLS, uçuryşy barlamak we dolandyrmak ulgamy, puşka, OEE, şassi) arasynda geçirilýän tor maglumatlaryny ýazga alyş merkezi bolup, esasan söweş maşynynyň kiçi ulgamlarynyň maglumatlaryna gözegçilik etmek, ýazga almak, gaýtadan işlemek we saklamak funksiýalaryny ýerine ýetirýär.
 Komandirçilik we dolandyryş ulgamynyň kommutatory:
-Söweş işi blokunyň içinde BD dolandyryş kompýuteri, HY gaýtadan işlemek kompýuteri we ýazga alyş kompýuteri arasynda maglumat alyş-çalşyny amala aşyrýar. BD blokundaky kompýuterler bilen beýleki kiçi ulgamlar (GRLS, NRLS, uçuryşy barlamak we dolandyrmak ulgamy, top, OEE, şassi we ş.m.) arasynda maglumat özara täsir edende, BD bloku komandirçilik we dolandyryş kommutatory arkaly daşarky ulgamlara maglumat geçirýär.
+Söweş işi blokunyň içinde BD dolandyryş kompýuteri, HY gaýtadan işlemek kompýuteri we ýazga alyş kompýuteri arasynda maglumat alyş-çalşyny amala aşyrýar. BD blokundaky kompýuterler bilen beýleki kiçi ulgamlar (GRLS, NRLS, uçuryşy barlamak we dolandyrmak ulgamy, puşka, OEE, şassi we ş.m.) arasynda maglumat özara täsir edende, BD bloku komandirçilik we dolandyryş kommutatory arkaly daşarky ulgamlara maglumat geçirýär.
 
 ---
 
@@ -202,7 +202,7 @@ SM häsiýetnamasy:
 Garaşsyz SM (Awt SM)
 Ýolbaşçy SM (ÝolbSM)
 Ýerine ýetiriji SM (ÝerSM)
-Toparlaýyn SM (SM top)
+Toparlaýyn SM (SM puşka)
 SM belgisi: 1~6
 SM ID: 1~20
 SM IP-si, podsetka maskasy, port we şlýuz SM ID-si girizilenden soň awtomatik ýagdaýda okalýar.
@@ -250,7 +250,7 @@ Atyş gadagan zolagynyň parametrlerini saýlamak adatça söweş işinden öň 
 Ulgam işe girizilenden soň we hiç hili hereket edilmese, deslapky iş tertibi «Tehniki hyzmat» bolup durýar. Aşakdaky suratda görkezilişi ýaly, söweş dolandyryş panelindäki «BD» düwmesine basylanda, iş tertibi «Söweş işi (Sİ)» tertibine geçýär.
 Bellik 1: aşakdaky ýagdaýlarda iş tertibini üýtgetmek mümkin däl:
 ① RLSN nyşana uçuryş tertibi işjeň bolsa.
-② Top atyşy işjeň bolsa.
+② Ot atyşy işjeň bolsa.
 ③ Hakyky raketa eýýäm IP-e birikdirilen bolsa.
 Bellik 2: söweş maşynynyň identifikasiýasy «ýolbaşçy SM» ýa-da «ýerine ýetiriji SM» bolanda, «Imitasiýa nyşanasy» iş tertibi işjeň däl.
 4 Iş ýagdaýyny sazlamak
@@ -278,7 +278,7 @@ D
 Gönükdirme ýygylygynyň bahasy: 1-8;
 Ýüze çykaryş ýygylygynyň bahasy: 1-6;
 Salgylanma kodunyň toplumy: 1-6;
-Top parametrlary;
+Puşka parametrlary;
 Meteorologik parametrler;
 Söweş maşynynyň minarjasynyň başlangyç parametrlary
 A
@@ -392,7 +392,7 @@ Raketa uçurylandan soň, BR-iň görkeziş we dolandyryş enjamynyň programma 
 ---
 
 2 Atyşyň netijesini bahalandyrmak
-Raketa nysan bilen duşuşandan soň, BR-iň dolandyryş ulgamy awtomatik tertipde çyzygyň gyşarmasy boýunça atyşyň netijesini bahalandyryp we atyşyň netijesi barada hasabat berip bilýär. Ýöne top bilen urulanda, atyşyň netijesini awtomatik tertipde hasabat berip bilmeýär. Operator raketa bilen duşuşandan soň nysanyň yzarlaýyş traýektoriýasynyň üýtgeýşine (nysanyň beýikligi H, ugur parametri P, tizlik V) görä, nysanyň ýok edilendigini kesgitläp biler. Nysanyň ýok edilendigini kesgitlän wagtyňyz, programma üpjünçiliginiň interfeýsiniň aşaky sag burçunda «ParaStrel» düwmesine basyň, soňra «Gözden geçirmek» düwmesine basyp, atyşyň jikme-jik parametrlerini gözden geçiriş interfeýsine giriň. Nysanyň traýektoriýa belgisini, sarp edilen raketalaryň sanyny giriziň, ýok edilme ýagdaýyny saýlaň we «Tassyklamak» düwmesine basyp, atyşyň netijesi barada hasabat beriň.
+Raketa nysan bilen duşuşandan soň, BR-iň dolandyryş ulgamy awtomatik tertipde çyzygyň gyşarmasy boýunça atyşyň netijesini bahalandyryp we atyşyň netijesi barada hasabat berip bilýär. Ýöne puşka bilen urulanda, atyşyň netijesini awtomatik tertipde hasabat berip bilmeýär. Operator raketa bilen duşuşandan soň nysanyň yzarlaýyş traýektoriýasynyň üýtgeýşine (nysanyň beýikligi H, ugur parametri P, tizlik V) görä, nysanyň ýok edilendigini kesgitläp biler. Nysanyň ýok edilendigini kesgitlän wagtyňyz, programma üpjünçiliginiň interfeýsiniň aşaky sag burçunda «ParaStrel» düwmesine basyň, soňra «Gözden geçirmek» düwmesine basyp, atyşyň jikme-jik parametrlerini gözden geçiriş interfeýsine giriň. Nysanyň traýektoriýa belgisini, sarp edilen raketalaryň sanyny giriziň, ýok edilme ýagdaýyny saýlaň we «Tassyklamak» düwmesine basyp, atyşyň netijesi barada hasabat beriň.
 
 ![Dolandyryş ulgamy — surat 36](../ru/images/08_dolandyrys_036.png)
 

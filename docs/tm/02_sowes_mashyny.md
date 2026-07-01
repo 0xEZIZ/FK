@@ -20,13 +20,13 @@ SM-de bir maşynyň integrasiýasy, hereket wagtynda soweş alyp barmak, köpugu
 ## 3. DÜZÜMI WE FUNKSIÝASY
 
 ### Düzümi
-SM-iň düzümine dolandyryş ulgamy (SM-iň soweş işini dolandyryş ulgamy we aragatnaşyk enjamlaryny öz içine alýar), ýüze çykaryş we gönükdiriş ulgamy (R-lokasion gözleg stansiýasy (RLGS), R-lokasion gönükdiriş stansiýasy (RLGS), optiki-elektron enjamlar (OE)), uniwersal uçuryş ulgamy (UUU), top, uniwersal ulag platformasy (şassi, elektrik üpjünçiligi we paýlaýyş ulgamy), suwuk sowadyş merkezi, orientirleme we pozisiýalaşdyryş enjamy (OPE) we ş.m. girýär.
+SM-iň düzümine dolandyryş ulgamy (SM-iň soweş işini dolandyryş ulgamy we aragatnaşyk enjamlaryny öz içine alýar), ýüze çykaryş we gönükdiriş ulgamy (R-lokasion gözleg stansiýasy (RLGS), R-lokasion gönükdiriş stansiýasy (RLGS), optiki-elektron enjamlar (OE)), uniwersal uçuryş ulgamy (UUU), puşka, uniwersal ulag platformasy (şassi, elektrik üpjünçiligi we paýlaýyş ulgamy), suwuk sowadyş merkezi, orientirleme we pozisiýalaşdyryş enjamy (OPE) we ş.m. girýär.
 
 ### Funksiýasy
 SM-iň funksiýalary aşakdakylardan ybarat:
-a) SM özbaşdak elektrik üpjünçiligi ukybyna eýedir, enjamlary ýerleşdirip, öz-özüni barlap, aragatnaşyk liniýasyny gurup, özbaşdak gözleg geçirip, nyşanlary yzarlap, ok atyşy paýlap, raketa uçurylmagyny, raketany gönükdirmegi we top bilen atyşy dolandyryp bilýär;
+a) SM özbaşdak elektrik üpjünçiligi ukybyna eýedir, enjamlary ýerleşdirip, öz-özüni barlap, aragatnaşyk liniýasyny gurup, özbaşdak gözleg geçirip, nyşanlary yzarlap, ok atyşy paýlap, raketa uçurylmagyny, raketany gönükdirmegi we puşka bilen atyşy dolandyryp bilýär;
 b) SM bir wagtyň özünde 4 nyşana 8 raketany gönükdirip bilýär;
-c) Top bilen bir gezeklik atyşda 1 nyşan ýok edilýär;
+c) Puşka bilen bir gezeklik atyşda 1 nyşan ýok edilýär;
 ç) SM soweş işi (hakyky soweş we türgenleşik) wagtynda maglumatlary görkezip, ýazga alyp we işläp bilýär, netijeleri hakyky wagt tertibinde bahalandyryp, soweş işiniň barşyny gaýtadan görkezip bilýär;
 d) SM päsgelçiliklere garşy köp sanly tehniki çärelere eýedir;
 e) SM "BIT" (öz-özüni barlamak) ukybyna eýedir.
@@ -35,7 +35,7 @@ e) SM "BIT" (öz-özüni barlamak) ukybyna eýedir.
 
 ① Soweş işini dolandyryş ulgamy
 SM-iň soweş işini dolandyryş ulgamy, SM-iň görkeziş we dolandyryş ulgamyndan hem-de soweş işi blokundan ybarat.
-Funksiýasy: Soweş işini dolandyryş ulgamy SM-iň komandirleme we dolandyryş merkezi bolup, ol raketalary, toplary, gözleg we gönükdiriş R-lokatorlaryny, optiki-elektron enjamlary utgaşdyrmaga we dolandyrmaga; nyşanyň howp derejesini bahalandyrmaga, ok atyşy paýlamaga, raketa we top atyşyny dolandyrmaga, raketanyň yzarlanmagyny görkezmäge, ýok ediş netijesini bahalandyrmaga; SM-iň kiçi ulgamlarynyň ýagdaýy baradaky maglumatlary toplumlaýyn işlemäge we görkezmäge; türgenleşik geçirmäge jogapkärdir.
+Funksiýasy: Soweş işini dolandyryş ulgamy SM-iň komandirleme we dolandyryş merkezi bolup, ol raketalary, puşkalary, gözleg we gönükdiriş R-lokatorlaryny, optiki-elektron enjamlary utgaşdyrmaga we dolandyrmaga; nyşanyň howp derejesini bahalandyrmaga, ok atyşy paýlamaga, raketa we ot atyşyny dolandyrmaga, raketanyň yzarlanmagyny görkezmäge, ýok ediş netijesini bahalandyrmaga; SM-iň kiçi ulgamlarynyň ýagdaýy baradaky maglumatlary toplumlaýyn işlemäge we görkezmäge; türgenleşik geçirmäge jogapkärdir.
 
 ![Söweş maşyny — surat 4](../ru/images/02_sowes_mashyny_004.jpg)
 
@@ -248,13 +248,13 @@ f) Ýyldyzlaryň gowy ýagdaýynda (PDOP < 1.5), wagt hyzmatynyň ýalňyşlygy 
 
 ---
 
-⑩ Top
-Düzümi: Top esasan ot açyjy enjamlardan, ot açyşy dolandyryş enjamlaryndan ybaratdyr. Ot açyjy enjamlar çep/sag goýberiji gurluşlarda 6 sany 30mm awtomatdan, direglerden, iýmitlendiriji mehanizmden, öwrülýän ramadan, belentlik burçy mehanizminden we ilkinji zarýad beriş mehanizminden we ş.m. ybaratdyr.
-Funksiýasy: Top esasan ganatly raketalar, "howa-ýer" kysymly raketalar, takyk nyşana alýan dolandyrylýan nyşanalary, uçarmansyz uçýan apparatlary (UÇA), ýaraglanan dikuçarlary we gaty ganatly uçarlary tutmak üçin ulanylýar. Ol maşynyň ýerleşişi we nyşana baradaky maglumatlar esasynda hakyky wagtda atyş maglumatlaryny hasaplap, atyş şertlerini kesgitläp we snýarady goýbermek üçin atyş signalyny berip bilýär.
+⑩ Puşka
+Düzümi: Puşka esasan ot açyjy enjamlardan, ot açyşy dolandyryş enjamlaryndan ybaratdyr. Ot açyjy enjamlar çep/sag goýberiji gurluşlarda 6 sany 30mm awtomatdan, direglerden, iýmitlendiriji mehanizmden, öwrülýän ramadan, belentlik burçy mehanizminden we ilkinji zarýad beriş mehanizminden we ş.m. ybaratdyr.
+Funksiýasy: Puşka esasan ganatly raketalar, "howa-ýer" kysymly raketalar, takyk nyşana alýan dolandyrylýan nyşanalary, uçarmansyz uçýan apparatlary (UÇA), ýaraglanan dikuçarlary we gaty ganatly uçarlary tutmak üçin ulanylýar. Ol maşynyň ýerleşişi we nyşana baradaky maglumatlar esasynda hakyky wagtda atyş maglumatlaryny hasaplap, atyş şertlerini kesgitläp we snýarady goýbermek üçin atyş signalyny berip bilýär.
 
 ---
 
-⑩ Top
+⑩ Puşka
 ### Tehniki häsiýetnamalary
 a) Awtomatlaryň sany: 2 sany;
 b) Atyş tizligi: 2×(4000～5000) atyş/min;
@@ -270,20 +270,20 @@ g) Awtomatyň hyzmat möhleti (1-nji üçin): 8000 atyş
 
 ## 4. IŞ PROSESI
 
-BМ ýokary geçijilikli şasside komandirleme we dolandyryş ulgamy (RLSO, OEO goşulyp) we dürli hüjüm usullary (raketa we top) bilen enjamlaşdyrylandyr.
+BМ ýokary geçijilikli şasside komandirleme we dolandyryş ulgamy (RLSO, OEO goşulyp) we dürli hüjüm usullary (raketa we puşka) bilen enjamlaşdyrylandyr.
 BМ radio-komanda ugurlandyryş tertibini ulanýar, RLS we OEO arkaly nyşana baradaky maglumaty tapýar, raketa dolandyryş ulgamy nyşana baradaky maglumaty gaýtadan işleýär, raketa goýberişiň söweş dolandyryş komandasyny düzýär, RLSN bolsa raketany nyşana tutmaga gönükdirýär.
-BМ-iň raketa dolandyryş ulgamy nyşana baradaky maglumaty gaýtadan işleýär, BD (söweş dolandyryş) komandasyny düzýär we OEO arkaly topy nyşana tutmaga gönükdirýär.
+BМ-iň raketa dolandyryş ulgamy nyşana baradaky maglumaty gaýtadan işleýär, BD (söweş dolandyryş) komandasyny düzýär we OEO arkaly puşkany nyşana tutmaga gönükdirýär.
 BМ-iň elektrik üpjünçiligi bortdaky elektrik üpjünçilik ulgamy ýa-da daşarky elektrik çeşmesi arkaly amala aşyrylýar.
 
 ---
 
 Söweş maşynynyň elektrik üpjünçilik usulyna görä, daşarky elektrik çeşmesini dolandyryş gutusynda elektrik üpjünçilik tertibini saýlamak üçin öçürijiniň ýerleşişi kesgitlenýär. Söweş maşynynyň elektrik üpjünçilik we paýlaýyş ulgamyndan elektrik alnanda, öçüriji "Elektrik öndürmek tertibi" ýagdaýynda bolýar; daşarky elektrik çeşmesinden elektrik alnanda bolsa - "Daşarky EÜ tertibi" ýagdaýynda bolýar we daşarky elektrik üpjünçilik kabeli birikdirilýär. Adaty ýagdaýda, söweş maşynynyň elektrik üpjünçilik we paýlaýyş ulgamyndan elektrik üpjünçiligini ulanmak maslahat berilýär.
 Paýlaýyş we elektrik üpjünçilik ulgamynyň elektrik üpjünçiligi ýerli we uzakdan dolandyryşa eýedir. "Ýerli dolandyryş" tertibinde EÜ kabinasyndaky enjamlar paneli arkaly işletmek bolýar, "Uzakdan dolandyryş" tertibinde bolsa sürüjiniň kabinasyndaky uzakdan dolandyryş gutusy arkaly amala aşyrylýar. Söweş maşynynyň elektrik üpjünçilik we paýlaýyş ulgamy DC 600V, DC 27V we AC 220V elektrik togyny çykarýar. Soňra ýokarky optiki kabul ediji-geçiriji, hemişelik toguň işleýiş EÜ-si, EÜ dolandyryş blogy, goýberişi dolandyryş elektrik çeşmesi, ot açyşy dolandyryş EÜ-si, OEO galdyryjy dolandyryş enjamy, RLSO galdyryjy dolandyryş enjamy, ýokarky enjamlaryň kontakt däl öçürijisi, sürüjiniň kabinasyndaky paýlaýyş blogy we aşaky optiki kabul ediji-geçiriji işe girizilýär.
-Söweş işini görkeziji we dolandyryjy ARM-yň söweş işini işletmek açary "ON" (AÇYK) ýagdaýyna getirilende, söweş işini görkeziji we dolandyryjy monoblok, söweş işi blogy we aragatnaşyk kommutatory 1 işe girizilýär; Goýberişi barlamak we dolandyrmak açary "ON" ýagdaýyna getirilende, ИП dolandyryş blokyndaky uniwersal goýberiş ulgamynyň enjamlaryny işletmek releýi ýapylyp, goýberişi barlamak we dolandyrmak kontrolýory, goýberişi barlamak we dolandyrmak blogy, raketa imitatory, azimut serwomehanizm blogy, beýiklik burçy serwomehanizm blogy işe girizilýär, enjamlaryň öz-özüni barlagy geçirilýär, goýberişi barlamak we dolandyrmak kontrolýory söweş işi blogy bilen aragatnaşyk gurýar, azimut kodlaýjy disk baradaky maglumatlar topa, RLSN-e we optiki-elektron enjamlara (OEÖ) iberilýär; Ugur kesgitleýji we ýerleşdiriji enjamyň açary "ON" ýagdaýyna getirilende, ugur kesgitleýji we ýerleşdiriji enjam işe girizilýär, ýerleşişi kesgitlemek, demirgazygy gözlemek we wagt hyzmatyny üpjün etmek başlanýar, nawigasiýa maglumatlary çykarylýar, şeýle hem ýerleşiş maglumatlary goýberişi barlamak we dolandyrmak kontrolýoryna, topa, RLSN-e we OEÖ-e iberilýär, goýberişi barlamak we dolandyrmak kontrolýory ugur kesgitleýji we ýerleşdiriji maglumatlary söweş işi bloguna iberýär. Tureli gulplamak/gulpy açmak açary "Gulpy açmak" ýagdaýyna getirilende, goýberişi barlamak we dolandyrmak kontrolýory gulpy açmak buýrugyny kabul edýär we azimut hem-de beýiklik burçy serwomehanizm bloklaryna ýöriş gulpunyň azimut we beýiklik boýunça gulpuny açmak üçin buýruk berýär.
+Söweş işini görkeziji we dolandyryjy ARM-yň söweş işini işletmek açary "ON" (AÇYK) ýagdaýyna getirilende, söweş işini görkeziji we dolandyryjy monoblok, söweş işi blogy we aragatnaşyk kommutatory 1 işe girizilýär; Goýberişi barlamak we dolandyrmak açary "ON" ýagdaýyna getirilende, ИП dolandyryş blokyndaky uniwersal goýberiş ulgamynyň enjamlaryny işletmek releýi ýapylyp, goýberişi barlamak we dolandyrmak kontrolýory, goýberişi barlamak we dolandyrmak blogy, raketa imitatory, azimut serwomehanizm blogy, beýiklik burçy serwomehanizm blogy işe girizilýär, enjamlaryň öz-özüni barlagy geçirilýär, goýberişi barlamak we dolandyrmak kontrolýory söweş işi blogy bilen aragatnaşyk gurýar, azimut kodlaýjy disk baradaky maglumatlar puşka, RLSN-e we optiki-elektron enjamlara (OEÖ) iberilýär; Ugur kesgitleýji we ýerleşdiriji enjamyň açary "ON" ýagdaýyna getirilende, ugur kesgitleýji we ýerleşdiriji enjam işe girizilýär, ýerleşişi kesgitlemek, demirgazygy gözlemek we wagt hyzmatyny üpjün etmek başlanýar, nawigasiýa maglumatlary çykarylýar, şeýle hem ýerleşiş maglumatlary goýberişi barlamak we dolandyrmak kontrolýoryna, puşka, RLSN-e we OEÖ-e iberilýär, goýberişi barlamak we dolandyrmak kontrolýory ugur kesgitleýji we ýerleşdiriji maglumatlary söweş işi bloguna iberýär. Tureli gulplamak/gulpy açmak açary "Gulpy açmak" ýagdaýyna getirilende, goýberişi barlamak we dolandyrmak kontrolýory gulpy açmak buýrugyny kabul edýär we azimut hem-de beýiklik burçy serwomehanizm bloklaryna ýöriş gulpunyň azimut we beýiklik boýunça gulpuny açmak üçin buýruk berýär.
 
 ---
 
-Söweş maşynyndaky (BM) görkeziji we dolandyryjy ARM-yň işletmek açaryny "ON" ýagdaýyna getireniňizde, ot açyjy serişdeler we toplumlaýyn barlag gutusy işe girizilýär, aragatnaşyk liniýasynyň gurluşy tamamlanýar. Serwoulgamy işletmek açary "ON" ýagdaýyna getirilende, artilleriýa serwoulgamyny dolandyryş şkafy işe girýär. Topuň gulpuny açmak/gulplamak açary "Gulpy açmak" ýagdaýyna getirilende, top gulpy açmak buýrugyny alýar we ýöriş gulpunyň gulpuny açýar.
+Söweş maşynyndaky (BM) görkeziji we dolandyryjy ARM-yň işletmek açaryny "ON" ýagdaýyna getireniňizde, ot açyjy serişdeler we toplumlaýyn barlag gutusy işe girizilýär, aragatnaşyk liniýasynyň gurluşy tamamlanýar. Serwoulgamy işletmek açary "ON" ýagdaýyna getirilende, artilleriýa serwoulgamyny dolandyryş şkafy işe girýär. Puşkanyň gulpuny açmak/gulplamak açary "Gulpy açmak" ýagdaýyna getirilende, puşka gulpy açmak buýrugyny alýar we ýöriş gulpunyň gulpuny açýar.
 Aragatnaşygy dolandyryş zolagyndaky simli aragatnaşyk enjamyny işletmek açaryny "ON" ýagdaýyna getireniňizde, aragatnaşyk kommutatory 2, kommutator 3, optiki aragatnaşyk enjamy, meýdan simi enjamy, radioaragatnaşyk blogy işe girizilýär. Ýaýratmak/ýygnamak açary "Bir düwme bilen ýaýratmak" ýagdaýyna getirilende, "Ýaýratmak" buýrugyny alandan soň, radioaragatnaşyk blogy radioaragatnaşyk antennasyny ýaýratmak üçin hereket edýär.
 Görkeziji we dolandyryjy ARM-daky RLS-i işletmek açaryny "ON" ýagdaýyna getireniňizde, RLS-i görkeziji we dolandyryjy monoblok işe girizilýär; RLSO-ny işletmek açaryny "ON" ýagdaýyna getireniňizde, RLSO AR-yň ИП blogy, AR, ýygylyk öwürüji blogy, ýygylyk sintezatory we kabul ediji blogy, öňünden işlemek blogy, işlemek blogy işe girizilýär we aragatnaşyk liniýasynyň gurluşy tamamlanýar; RLSO-nyň kuwwat güýçlendirijisiniň açaryny "ON" ýagdaýyna getireniňizde, serwopriwod dolandyryş blogy işe girizilýär, RLS-den "Galdyrmak" buýrugyny alanyňyzda, RLSO AR-yň galdyrylmagy tamamlanýar we AR-yň bellenen ýere galdyrylandygynyň signaly galtaşyksyz açar arkaly tassyklananda, RLSO "Öwrülmäge rugsat" diýen hakyky ýagdaýy berýär, RLSO öwrülip bilýär.
 
@@ -329,7 +329,7 @@ Ulanyş prosesi
 ---
 
 5) Söweş dolandyryş paneli
-(1) ARM üçin elektrik toguny bermek / gündizki we gijeki režim; (2) Barlagy we goýberişi dolandyryş zolagy; (3) Serwodolandyryş zolagy; (4) Topy dolandyryş zolagy; (5) Raketa howpsuzlyk guraly; (6) Maglumat beriş çeşmesi; (7) Raketany taýýarlamak/ot açylyşyny paýlamak zolagy; (8) Ot açylyşyny paýlaýyş kanaly režim zolagy; (9) Ýagdaýy sazlamak/OE görkeziji/Jogap/ýok etmek; (10) Raketa goýberiş/topdan atyş düwmesi.
+(1) ARM üçin elektrik toguny bermek / gündizki we gijeki režim; (2) Barlagy we goýberişi dolandyryş zolagy; (3) Serwodolandyryş zolagy; (4) Puşkany dolandyryş zolagy; (5) Raketa howpsuzlyk guraly; (6) Maglumat beriş çeşmesi; (7) Raketany taýýarlamak/ot açylyşyny paýlamak zolagy; (8) Ot açylyşyny paýlaýyş kanaly režim zolagy; (9) Ýagdaýy sazlamak/OE görkeziji/Jogap/ýok etmek; (10) Raketa goýberiş/puşkadan atyş düwmesi.
 
 ![Söweş maşyny — surat 24](../ru/images/02_sowes_mashyny_042.jpg)
 
@@ -410,7 +410,7 @@ BR dolandyryş panelinde, RLS dolandyryş panelinde we OEÖ dolandyryş panelind
 2) Her bir kiçi ulgam üçin elektrik toguny bermek
 1) Goýberişi barlamak we dolandyrmak zolagyndaky kontrolýor açaryny "Işe girizmek" ýagdaýyna getiriň;
 2) Goýberişi barlamak we dolandyrmak zolagyndaky ПОиП-i "ПОиП-i işletmek" ýagdaýyna getiriň;
-3) Topy dolandyryş zolagynda "Elektrik toguny bermek" açaryny işlediň;
+3) Puşkany dolandyryş zolagynda "Elektrik toguny bermek" açaryny işlediň;
 4) RLSO zolagynda "RLSO üçin elektrik toguny bermek" açaryny işlediň;
 5) RLSN zolagynda "RLSN üçin elektrik toguny bermek" açaryny işlediň;
 6) OEÖ dolandyryş panelinde "OEÖ-niň ýokarky enjamlary üçin elektrik toguny bermek" açaryny işlediň;
@@ -449,9 +449,9 @@ Bellik: ПОиП arkaly demirgazygy gözlemek başartmasa, emeli nawigasiýa zer
 Tureliň gulpuny açmak
 1) BR dolandyryş paneliniň serwodolandyryş zolagynda "Gulpy açmak" açaryny işlediň, BR görkeziji we dolandyryjy interfeýsiniň ýokarky sag burçundaky görkeziji zolagynda "Azimut, çep goýberiş guraly, sag goýberiş guraly" ýagdaý görkeziji çyralary sary reňkde ýanýança synlaň;
 2) "Sinhronizasiýany işletmek" açaryny işlediň, BR görkeziji we dolandyryjy interfeýsiniň ýokarky sag burçundaky görkeziji zolagynda "Azimut, çep goýberiş guraly, sag goýberiş guraly" ýagdaý görkeziji çyralary ýaşyl reňkde ýanýança synlaň.
-Topuň gulpuny açmak
-1) Topy dolandyryş zolagynda "Topuň gulpuny açmak" açaryny işlediň;
-2) Topuň ýagdaýyny görkeziji zolakda gulpy açmagyň bellenen ýerde tamamlanandygyny synlap, "Serwomehanizm üçin elektrik toguny bermek" açaryny işlediň.
+Puşkanyň gulpuny açmak
+1) Puşkany dolandyryş zolagynda "Puşkanyň gulpuny açmak" açaryny işlediň;
+2) Puşkanyň ýagdaýyny görkeziji zolakda gulpy açmagyň bellenen ýerde tamamlanandygyny synlap, "Serwomehanizm üçin elektrik toguny bermek" açaryny işlediň.
 
 ![Söweş maşyny — surat 42](../ru/images/02_sowes_mashyny_060.jpg)
 
@@ -479,7 +479,7 @@ Taktiki kabul ediş parametrlerini sazlamak zolagynda aşakdakylary saýlaň: «
 
 ---
 
-Parametrleri sazlamak zolagynda «Gözegçilik litery, salgy kodunyň topary, çep we sag tarapdaky galan toparyň mukdary (top ulanylanda), meteorologik parametrler (top ulanylanda)» sazlaň. Mundan başga-da, eger BD pozisiýada bolsa, kurs burçuny, ýerleşiş burçuny, gyşarma burçuny, kod diskiniň ululygyny sazlamaly. Olaryň arasynda gözegçilik ýygylygynyň litery we salgy kodunyň topary deslapky sazlama boýunça ulanylyp bilner ýa-da olaryň islendigini saýlap bolar, ähli sazlamalary tamamlamak üçin ýatda saklamak düwmesine basyň;
+Parametrleri sazlamak zolagynda «Gözegçilik litery, salgy kodunyň topary, çep we sag tarapdaky galan toparyň mukdary (puşka ulanylanda), meteorologik parametrler (puşka ulanylanda)» sazlaň. Mundan başga-da, eger BD pozisiýada bolsa, kurs burçuny, ýerleşiş burçuny, gyşarma burçuny, kod diskiniň ululygyny sazlamaly. Olaryň arasynda gözegçilik ýygylygynyň litery we salgy kodunyň topary deslapky sazlama boýunça ulanylyp bilner ýa-da olaryň islendigini saýlap bolar, ähli sazlamalary tamamlamak üçin ýatda saklamak düwmesine basyň;
 
 ![Söweş maşyny — surat 49](../ru/images/02_sowes_mashyny_067.png)
 
@@ -605,8 +605,8 @@ Raketany ýatyrmak: SÖ dolandyryş panelinde çep ýa-da sag PU-ny ýatyrmak d�
 
 5. Ody paýlamak
 Awtomatiki ody paýlamakda, nyşana awtomatiki ody paýlamak ýerine ýetirilýär.
-El bilen ody paýlamakda, SÖ dolandyryş panelinde nyşanyň atyş kanalyna degişli Tgt düwmesine bilelikde basyň, «Çep PU» ýa-da «Sag PU» ýa-da «Top» düwmelerine basyň.
-Paýlanan hakyky warianty ýatyrmak zerur bolsa, degişli Tgt öçürijisini we «Çep PU» ýa-da «Sag PU» ýa-da «Top» düwmelerini gaýtadan bilelikde basyň.
+El bilen ody paýlamakda, SÖ dolandyryş panelinde nyşanyň atyş kanalyna degişli Tgt düwmesine bilelikde basyň, «Çep PU» ýa-da «Sag PU» ýa-da «Puşka» düwmelerine basyň.
+Paýlanan hakyky warianty ýatyrmak zerur bolsa, degişli Tgt öçürijisini we «Çep PU» ýa-da «Sag PU» ýa-da «Puşka» düwmelerini gaýtadan bilelikde basyň.
 
 ![Söweş maşyny — surat 68](../ru/images/02_sowes_mashyny_086.jpg)
 
@@ -614,7 +614,7 @@ Paýlanan hakyky warianty ýatyrmak zerur bolsa, degişli Tgt öçürijisini we 
 
 ---
 
-7. Raketany/topy uçurmak
+7. Raketany/puşkany uçurmak
 Raketany uçurmak: Raketany atyş usuly «Ýeke uçuryş» we «goşa uçuryş» bolup bölünýär, deslapky sazlama boýunça bir raketany ýeke uçurmak usuly ulanylýar. Iki raketany goşa uçurmak üçin «Goşa uçuryş» düwmesine we nyşanyň atyş kanaly Tgt düwmesine bilelikde basmak gerek, şonda şol kanalyň raketa mukdaryny görkezýän çyra 2 gezek ýanýar.
 Nyşan urgy zolagyna girenden soň, degişli nyşanyň atyş kanalyndaky «R. atyş» (Razr R) görkeziji çyrasy ýanýar:
 1) SÖ dolandyryş panelinde «R. partlatma» (Detonats R) howpsuzlyk öçürijisini işlediň (Partlatma tertibine geçirmek üçin ýokary çekmeli);
@@ -630,9 +630,9 @@ Raketa uçurylandan soň, БР-iň programma üpjünçiliginiň interfeýsindäk
 ---
 
 5) БД-söweş ýagdaýy
-Raketany uçurmak: nyşana uruş zolagyna girende, БР-iň dolandyryş panelindäki topy görkezýän zolaga gözegçilik ediň, «Uçurmaga rugsat berildi» çyrasy ýaşyl reňkde ýananda, top bilen atyşyga rugsat berilýär:
-1) БР-iň kömekçi dolandyryş panelinde «Top atyşy» («Стрел пуш») howpsuzlyk açaryny açyň (ýokary çekip «Atyş» («Стрельба») düzgünine getiriň);
-2) Nyşanany ele geçirmek üçin снаряд uçurmak maksady bilen «Top atyşy» düwmesini basyň.
+Raketany uçurmak: nyşana uruş zolagyna girende, БР-iň dolandyryş panelindäki puşkany görkezýän zolaga gözegçilik ediň, «Uçurmaga rugsat berildi» çyrasy ýaşyl reňkde ýananda, puşka bilen atyşyga rugsat berilýär:
+1) БР-iň kömekçi dolandyryş panelinde «Ot atyşy» («Стрел пуш») howpsuzlyk açaryny açyň (ýokary çekip «Atyş» («Стрельба») düzgünine getiriň);
+2) Nyşanany ele geçirmek üçin снаряд uçurmak maksady bilen «Ot atyşy» düwmesini basyň.
 
 ---
 
@@ -671,7 +671,7 @@ Iýmitlendiriş açylanda enjam deslapky ýagdaýda hyzmat ediş ýagdaýynda ha
 
 7) Tälim - imitasiýa raketasy (Имит Р)
 2. Söweş iş tertibi
-Имит Р tälimi geçirilende, top bilen atyşygy geçirmek mümkin däl, beýleki söweş prosesleri БД-söweş düzgünindäki söweş prosesi bilen birmeňzeşdir.
+Имит Р tälimi geçirilende, puşka bilen atyşygy geçirmek mümkin däl, beýleki söweş prosesleri БД-söweş düzgünindäki söweş prosesi bilen birmeňzeşdir.
 
 ---
 
@@ -702,21 +702,21 @@ Iýmitlendiriş açylanda enjam deslapky ýagdaýda hyzmat ediş ýagdaýynda ha
 
 ---
 
-5. Topy gulplamak
-1) БР-iň dolandyryş panelindäki topy dolandyryş zolagyndaky «Gulpy aç/Gulpla» («Отпир/Запир») açaryny «Gulpla» («Запир») ýagdaýyna getiriň, topyň turbasy awtomatiki ýagdaýda beýiklik burçunyň nol ýagdaýyna gaýdyp geler, БР-iň görkeziş we dolandyryş interfeýsindäki «Gulpy aç» («Отпир») çyrasynyň çal reňkde ýanýandygyna, «Gulpla» («Запир») çyrasynyň gyzyl reňkde ýanýandygyna gözegçilik ediň, bu ýöriş gulpunyň gulplanandygyny aňladýar;
-2) БР-iň dolandyryş panelindäki topy dolandyryş zolagyndaky «Serwo aç/öç» («Вкл./выкСерво») açaryny «Serwo öç» («ВыкСерво») ýagdaýyna getiriň.
+5. Puşkany gulplamak
+1) БР-iň dolandyryş panelindäki puşkany dolandyryş zolagyndaky «Gulpy aç/Gulpla» («Отпир/Запир») açaryny «Gulpla» («Запир») ýagdaýyna getiriň, puşkanyň turbasy awtomatiki ýagdaýda beýiklik burçunyň nol ýagdaýyna gaýdyp geler, БР-iň görkeziş we dolandyryş interfeýsindäki «Gulpy aç» («Отпир») çyrasynyň çal reňkde ýanýandygyna, «Gulpla» («Запир») çyrasynyň gyzyl reňkde ýanýandygyna gözegçilik ediň, bu ýöriş gulpunyň gulplanandygyny aňladýar;
+2) БР-iň dolandyryş panelindäki puşkany dolandyryş zolagyndaky «Serwo aç/öç» («Вкл./выкСерво») açaryny «Serwo öç» («ВыкСерво») ýagdaýyna getiriň.
 
 ---
 
 6. Aragatnaşyk antennasyny ýygnamak we öçürmek
-1) OEO bellenen ýerine ýygnalandan we top gulplanandan soň, aragatnaşyk dolandyryş panelindäki «Bir düwme bilen ýaýrat/Bir düwme bilen ýygnamak» açaryny «Bir düwme bilen ýygnamak» ýagdaýyna getiriň, şunda radio stansiýany dolandyryş zolagynda «Bellenen ýerine düşürmek» ýaşyl çyrasynyň ýanýandygyna gözegçilik ediň, bu antennanyň bellenen ýerine düşürilendigini aňladýar; şunda radio stansiýany dolandyryş zolagyndaky «Aç/Öç» açary «Aç» tarapynda bolsa, ony «Öç» tarapyna getirmek zerurdyr;
+1) OEO bellenen ýerine ýygnalandan we puşka gulplanandan soň, aragatnaşyk dolandyryş panelindäki «Bir düwme bilen ýaýrat/Bir düwme bilen ýygnamak» açaryny «Bir düwme bilen ýygnamak» ýagdaýyna getiriň, şunda radio stansiýany dolandyryş zolagynda «Bellenen ýerine düşürmek» ýaşyl çyrasynyň ýanýandygyna gözegçilik ediň, bu antennanyň bellenen ýerine düşürilendigini aňladýar; şunda radio stansiýany dolandyryş zolagyndaky «Aç/Öç» açary «Aç» tarapynda bolsa, ony «Öç» tarapyna getirmek zerurdyr;
 2) «Aragatnaşyk aç/öç» açaryny «Aragatnaşyk öç» tarapyna getiriň.
 
 ---
 
-7. OEO-ny/topy öçürmek
+7. OEO-ny/puşkany öçürmek
 OEO-nyň iýmitlendirişini dolandyryş düwmesini «OEO iýmitlendirişini öçürmek» («Вык ВО ОЭО») ýagdaýyna getiriň, OEO-nyň ýokarky enjamyny öçüriň;
-Topyň iýmitlendirişini dolandyryş düwmesini «Topy öçürmek» («Выкл.пушки») ýagdaýyna getiriň, topdaky çyra öçer, topy öçüriň.
+Puşkanyň iýmitlendirişini dolandyryş düwmesini «Puşkany öçürmek» («Выкл.пушки») ýagdaýyna getiriň, puşkadaky çyra öçer, puşkany öçüriň.
 
 ---
 
@@ -774,8 +774,8 @@ Hepdelik tehniki hyzmat punktlary
 
 | T/b | Enjamyň ady | Tehniki hyzmat punktlary |
 | --- | --- | --- |
-| 1 | Top | Daşky görnüşini we atmosfera basyşyny barlamak |
-| 2 | Top | Beýiklik burçy boýunça dişli sektoryň ýaglanmagyny barlamak, beriji mehanizmi barlamak |
+| 1 | Puşka | Daşky görnüşini we atmosfera basyşyny barlamak |
+| 2 | Puşka | Beýiklik burçy boýunça dişli sektoryň ýaglanmagyny barlamak, beriji mehanizmi barlamak |
 | 3 | RLSN | Antennanyň daşky görnüşini barlamak |
 | 4 | RLSN | Tok çeşmesine birikdirilende barlamak |
 | 5 | RLSN | Tehniki hyzmat wagtynda testlemek |
@@ -797,8 +797,8 @@ Aýlyk tehniki hyzmat punktlary
 
 | T/b | Enjamyň ady | Tehniki hyzmat punktlary |
 | --- | --- | --- |
-| 1 | Top | Ýaglamak we üflemek |
-| 2 | Top | Topuň funksional barlagy |
+| 1 | Puşka | Ýaglamak we üflemek |
+| 2 | Puşka | Puşkanyň funksional barlagy |
 | 3 | Paýlaýyş we tok bilen üpjün ediş ulgamy | Elektrik agregat blokynyň motor ýagyny we suwuklyk derejesini barlamak |
 | 4 | Paýlaýyş we tok bilen üpjün ediş ulgamy | Paýlaýyş we tok bilen üpjün ediş ulgamynyň ýakylmagyny barlamak |
 | 5 | Suwuk sowadyjy merkez | LCC1 antifriz derejesini barlamak |
@@ -814,8 +814,8 @@ Aýlyk tehniki hyzmat punktlary
 
 | T/b | Enjamyň ady | Tehniki hyzmat punktlary |
 | --- | --- | --- |
-| 1 | Top | Arassalamak we berkidilmegini barlamak |
-| 2 | Top | Awtomatyň ýakylmagyny, öçürilmegini, snýad zyňylmagyny barlamak |
+| 1 | Puşka | Arassalamak we berkidilmegini barlamak |
+| 2 | Puşka | Awtomatyň ýakylmagyny, öçürilmegini, snarýad zyňylmagyny barlamak |
 | 3 | RLSN | Wentilýatoryň hyzmaty |
 | 4 | Kesgitleýji RLS | Wentilýatoryň hyzmaty |
 | 5 | BR dolandyryş ulgamy | Berkidilmegini barlamak, öçürijileri we görkeziji çyralary barlamak, BM-iň ARM we enjam şkafynyň içini arassalamak |
@@ -837,7 +837,7 @@ Aýlyk tehniki hyzmat punktlary
 
 | T/b | Enjamyň ady | Tehniki hyzmat punktlary |
 | --- | --- | --- |
-| 1 | Top | 5 ýyldan bir gezek ätiýaçlyk şaýlaryny (ZIP) yzygiderli çalşyrmak |
+| 1 | Puşka | 5 ýyldan bir gezek ätiýaçlyk şaýlaryny (ZIP) yzygiderli çalşyrmak |
 | 2 | RLSN | Ýustirleme (düzetme) hyzmaty |
 | 3 | Kesgitleýji RLS | MÝUM we ZIP birikdirmesi |
 | 4 | BR dolandyryş ulgamy | Paýlaýyş blokynyň ugrukdyryjy relsini hyzmat etmek |

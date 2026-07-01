@@ -19,16 +19,16 @@ Mazmuny
 1.1 Toplumyň niýetlenilişi
 FK-2000 zenit raketa-top toplumy (ZRTT) orta we pes belentlikdäki hem-de ýakyn aralykdaky, her dürli howa şertlerine durnukly, döwrebap ykjam ýaraglanyş toplumydyr. Ol ganatly raketalary, "howa-ýer" kysymly raketalary, takyk gönükdirilýän bombalary, PUA-lary, söweşjeň dikuçarlary, ganaty üýtgemeýän uçarlary atyp düşürmek, ugurdaş howa goranyşyny we möhüm desgalaryň howa goranyşyny üpjün etmek hem-de beýleki söweş wezipelerini ýerine ýetirmek üçin niýetlenendir.
 1.2 Ýaraglanyş toplumynyň aýratynlyklary
-Söweş maşyny ýeke-täk maşynyň integral tehnologiýasyny ulanýar; radiolokasiýa we optiki-elektron dürli anyklaýyş ulgamlaryny, zenit raketasy we ýokary atyş tizlikli topy arkaly köp gatlakly ot açyş zarbasyny, şeýle hem awtomatlaşdyrylan söweşjeň dolandyryş we dolandyryş ulgamyny emele getirýär. Bu bolsa dürli nyşanalara tygşytly we ýokary netijeli zarba urmagy üpjün edýär. Onuň esasy aýratynlyklary:
+Söweş maşyny ýeke-täk maşynyň integral tehnologiýasyny ulanýar; radiolokasiýa we optiki-elektron dürli anyklaýyş ulgamlaryny, zenit raketasy we ýokary atyş tizlikli puşkany arkaly köp gatlakly ot açyş zarbasyny, şeýle hem awtomatlaşdyrylan söweşjeň dolandyryş we dolandyryş ulgamyny emele getirýär. Bu bolsa dürli nyşanalara tygşytly we ýokary netijeli zarba urmagy üpjün edýär. Onuň esasy aýratynlyklary:
 1.2.1 Bir maşynda integrasiýa, hereket wagtynda söweş hereketi
-Ýaraglanyş toplumynyň minimal söweş birligi raketa-top integral söweş maşyny bolup, ol dolandyryşy, anyklaýyşy, nyşanany tapmagy we ot açyş zarbasyny bir bitewi ulgamda birleşdirýär. Ol çalt ýerleşdirilmegi we manýowr etmegi amala aşyryp bilýär. Bir söweş maşynynda 12 raketa we 1000 snýaryd (30 mm kalibrli) ýerleşdirilýär. Söweş maşyny bir wagtda 4 nyşanany atyp düşürip bilýär we hereket wagtynda söweş hereketini alyp barmaga ukyplydyr.
-1.2.2 Raketa we topyň utgaşmasy, ot açyş birleşmesi
+Ýaraglanyş toplumynyň minimal söweş birligi raketa-top integral söweş maşyny bolup, ol dolandyryşy, anyklaýyşy, nyşanany tapmagy we ot açyş zarbasyny bir bitewi ulgamda birleşdirýär. Ol çalt ýerleşdirilmegi we manýowr etmegi amala aşyryp bilýär. Bir söweş maşynynda 12 raketa we 1000 snarýad (30 mm kalibrli) ýerleşdirilýär. Söweş maşyny bir wagtda 4 nyşanany atyp düşürip bilýär we hereket wagtynda söweş hereketini alyp barmaga ukyplydyr.
+1.2.2 Raketa we puşkanyň utgaşmasy, ot açyş birleşmesi
 Söweş maşynynda ýok ediş zolagynda biri-birini doldurýan iki sany gaty uruşly ot açyş görnüşi ýerleşdirilendir. Olar nyşanalary birnäçe gezek atyp düşürmäge ukyplydyr. Ýeke-täk söweş maşynynyň gorag meýdany takmynan 2000 km²-e deňdir.
 1.2.3 Dürli söweş tertibi, bilelikdäki söweş hereketine bolan ýokary ukyby
 Söweş maşynynda amatly adam-kompýuter interfeýsi bar. Ol ýeke-täk maşynyň awtonom söweş hereketini, köp sanly maşynlaryň "baş-tabyn" (ведущий-ведомый) tertibindäki söweş hereketini, şeýle hem taktik dolandyryş merkezi bolan ýagdaýynda bilelikdäki/ulgamlaýyn söweş hereketini amala aşyryp bilýär.
 1.2.4 Kombinirlenen radiolokasiýa we optiki-elektron anyklaýyş, päsgelçiliklere garşy ýokary netijelilik
 Söweş maşynynda radiolokasiýa we optiki-elektron anyklaýyş tertipleri bar. Raketanyň bütin uçuş dowamynda radiokomanda arkaly gönükdirilmegi, nyşananyň toplumlaýyn tanalmagy, maglumatlaryň birleşdirilmegi we päsgelçiliklere garşy ýokary durnuklylyk üpjün edilýär.
-1.2.5 Döwrebap radial partlamaly emele gelýän snýaryd (REFP) + bölekleýin söweşjeň bölek, dürli kysymly nyşanalary ýok etmek.
+1.2.5 Döwrebap radial partlamaly emele gelýän snarýad (REFP) + bölekleýin söweşjeň bölek, dürli kysymly nyşanalary ýok etmek.
 Raketanyň söweşjeň bölegi (SB) EFP uruş elementini ulanýar, partlamadan soň nyşanany ýok edýär, galyňlygy 20 mm bolan Q235 poladyny deşip bilýär we polat plitanyň aňyrsyndaky H6 partlaýjy maddasyny otlap/partladyp bilýär.
 2 Esasy TTH
 2.1 Nyşanalaryň görnüşleri
@@ -60,7 +60,7 @@ söweşjeň belentligi: 0,015 km ～ 12 km.
 b) Ganatly raketa, "howa-ýer" raketasy, takyk gönükdirilýän bomba, PUA kysymly nyşanalar boýunça:
 söweşjeň gyşyk aralygy: 1,2 km ～ 10 km;
 söweşjeň belentligi: 0,015 km ～ 8 km.
-2.3 Topyň netijeli atyş aralygy
+2.3 Puşkanyň netijeli atyş aralygy
 Ýaraglanan dikuçar we ganaty üýtgemeýän uçar kysymly nyşanalar boýunça: 1,5 km;
 Ganatly raketa, "howa-ýer" raketasy, takyk gönükdirilýän bomba, PUA kysymly nyşanalar boýunça: 1,0 km.
 2.4 Raketany gönükdiriş tertibi
@@ -75,7 +75,7 @@ Adaty ýaraglanan dikuçar we ganaty üýtgemeýän uçar nyşanalary boýunça 
 Adaty ganatly raketa we "howa-ýer" raketasy nyşanalary boýunça esasy ýok ediş zolagynda bir raketa bilen ýok ediş ähtimallygy ≥ 0,8;
 Adaty takyk gönükdirilýän bomba nyşanalary boýunça esasy ýok ediş zolagynda bir raketa bilen ýok ediş ähtimallygy ≥ 0,7.
 2.8 Goýberiş usuly
-Raketa we top gyşyk ugurdaşlyk we yzarlaýjy goýberiş usulyny ulanýar.
+Raketa we puşka gyşyk ugurdaşlyk we yzarlaýjy goýberiş usulyny ulanýar.
 2.9 Hereket wagtyndaky söweş ukyby
 4-nji we ondan ýokary derejeli awtomobil ýollarynda ≤ 20 km/sag tizlik bilen hereket edip barýarka söweş alyp baryp bilýär.
 2.10 Köp nyşanalylyk ukyby
@@ -93,7 +93,7 @@ Söweş maşynynyň awtonom tertibi we "baş-tabyn" tertibi bar.
 2.14 Söweşjeň taýýarlyk wagty
 Iýmit çeşmesiniň işledilmeginden söweş maşynynyň kadaly söweş ýagdaýyna gelmegine çenli minimal wagt ≤ 5 minut.
 2.15 Reaksiýa wagty
-Gönükdiriş RLS-iniň nyşana görkezmesini almagyndan birinji raketanyň/snýarydyň goýberilmegine çenli minimal wagt ≤ 4 sekunt.
+Gönükdiriş RLS-iniň nyşana görkezmesini almagyndan birinji raketanyň/snarýadyň goýberilmegine çenli minimal wagt ≤ 4 sekunt.
 2.16 Üznüksiz iş wagty
 Söweş maşynynyň üznüksiz iş wagty 24 sagatdyr.
 2.17 Elektrik üpjünçilik usuly
@@ -109,9 +109,9 @@ Otnositel çyglylyk: 93% (35℃ temperaturada);
 Söweş hereketiniň meýdançasynyň ýapgytlygy: ≤ 3°.
 3 Ýaraglanyş toplumynyň düzümi we wezipesi
 3.1 Ýaraglanyş toplumynyň düzümi
-Ýaraglanyş toplumy ok-darmanlardan, söweş maşynyndan hem-de goldaw we üpjünçilik tehnikasyndan ybaratdyr. Şol sanda goldaw we üpjünçilik tehnikasyna ulag-zarýadlaýjy maşyn (UZM), azot barlag we öndüriş tirkegi, ýustirleme diňi we ÄEŞ (ätiýaçlyk şaýlar, gurallar we enjamlar) maşyny, zarýadlamagy öwrenmek üçin UGK-daky raketa, tälim we barlag üçin UGK-daky raketa hem-de topuň okuw snýarydy degişlidir.
-Ok-darmanlar raketaly UGK-dan we snýarydlardan ybaratdyr.
-Söweş maşyny dolandyryş ulgamyndan, anyklaýyş we gönükdiriş ulgamyndan, topdan, uniwersal goýberiş ulgamyndan, uniwersal ulag platformasyndan, suwuklyk sowadyş merkezinden we orientasiýa enjamyndan ybaratdyr. Bir söweş maşyny ýaraglanyş toplumynyň minimal söweş birligidir.
+Ýaraglanyş toplumy ok-darmanlardan, söweş maşynyndan hem-de goldaw we üpjünçilik tehnikasyndan ybaratdyr. Şol sanda goldaw we üpjünçilik tehnikasyna ulag-zarýadlaýjy maşyn (UZM), azot barlag we öndüriş tirkegi, ýustirleme diňi we ÄEŞ (ätiýaçlyk şaýlar, gurallar we enjamlar) maşyny, zarýadlamagy öwrenmek üçin UGK-daky raketa, tälim we barlag üçin UGK-daky raketa hem-de puşkanyň okuw snarýady degişlidir.
+Ok-darmanlar raketaly UGK-dan we snarýadlardan ybaratdyr.
+Söweş maşyny dolandyryş ulgamyndan, anyklaýyş we gönükdiriş ulgamyndan, puşkadan, uniwersal goýberiş ulgamyndan, uniwersal ulag platformasyndan, suwuklyk sowadyş merkezinden we orientasiýa enjamyndan ybaratdyr. Bir söweş maşyny ýaraglanyş toplumynyň minimal söweş birligidir.
 3.2 Esasy aşaky ulgamlar
 3.2.1 UGK-daky raketalar
 3.2.1.1 Düzümi we wezipesi
@@ -134,11 +134,11 @@ Raketanyň maksimal manýowr artykmaç ýüklenmesi: ≥ 30g;
 Raketanyň boýuna artykmaç ýüklenme koeffisienti: ≤ 120.
 3.2.2 Söweş maşyny
 3.2.2.1 Düzümi
-Söweş maşyny dolandyryş ulgamyndan (şol sanda söweş maşynynyň söweşjeň dolandyryş ulgamy, söweş maşynynyň aragatnaşyk serişdeleri), anyklaýyş we gönükdiriş ulgamyndan (şol sanda anyklaýyş RLS-i, gönükdiriş RLS-i, optiki-elektron enjamlary), uniwersal goýberiş ulgamyndan, uniwersal ulag platformasyndan (şol sanda şassi, paýlaýyş we elektrik üpjünçilik ulgamy), suwuklyk sowadyş merkezinden, orientasiýa enjamyndan we topdan we ş.m. ybaratdyr. Söweş maşyny 10-njy suratda görkezilendir.
+Söweş maşyny dolandyryş ulgamyndan (şol sanda söweş maşynynyň söweşjeň dolandyryş ulgamy, söweş maşynynyň aragatnaşyk serişdeleri), anyklaýyş we gönükdiriş ulgamyndan (şol sanda anyklaýyş RLS-i, gönükdiriş RLS-i, optiki-elektron enjamlary), uniwersal goýberiş ulgamyndan, uniwersal ulag platformasyndan (şol sanda şassi, paýlaýyş we elektrik üpjünçilik ulgamy), suwuklyk sowadyş merkezinden, orientasiýa enjamyndan we puşkadan we ş.m. ybaratdyr. Söweş maşyny 10-njy suratda görkezilendir.
 
 Surat 10. Söweş maşynynyň shemasy
 3.2.2.2 Wezipesi
-Awtonom elektrik üpjünçilik ukyby bar, hereket wagtynda ähli enjamlary ýerleşdirip, öz-özüni barlap, aragatnaşyk gurup, awtonom anyklaýyş, nyşanany yzarlaýyş, ot açyş paýlanyşygy, goýberiş, raketany gönükdiriş we dolandyryş hem-de topuň atyşyny dolandyryş we beýleki funksiýalary amala aşyryp bilýär;
+Awtonom elektrik üpjünçilik ukyby bar, hereket wagtynda ähli enjamlary ýerleşdirip, öz-özüni barlap, aragatnaşyk gurup, awtonom anyklaýyş, nyşanany yzarlaýyş, ot açyş paýlanyşygy, goýberiş, raketany gönükdiriş we dolandyryş hem-de puşkanyň atyşyny dolandyryş we beýleki funksiýalary amala aşyryp bilýär;
 Bir wagtda 4 nyşanany atyp düşürmek üçin maksimal 8 raketany gönükdirip bilýär;
 Imitasiýa tälimini, söweş barşyny real wagtda görkezmegi, maglumatlary ýazmagy we işlemegi, atyş netijeliligini bahalandyrmagy we söweş barşyny gaýtadan görkezmegi hem-de beýleki funksiýalary amala aşyrýar;
 Dürli päsgelçiliklere garşy tehniki çäreleri bar;
@@ -149,7 +149,7 @@ Dolandyryş ulgamy söweş maşynynyň söweşjeň dolandyryş ulgamyndan we sö
 Söweş maşynynyň söweşjeň dolandyryş ulgamy söweş maşynynyň (SM) görkeziji we dolandyryş ulgamyndan, söweşjeň hereket bloklaryndan we ş.m. ybaratdyr. SM-iň görkeziji we dolandyryş ulgamy SM-iň görkeziji we dolandyryş iş ornuny (IO) we enjam şkaflaryny öz içine alýar. Şol sanda SM-iň görkeziji we dolandyryş IO-sy bir blokly optiki-elektron görkeziji we dolandyryş enjamyndan, bir blokly radiolokasiýa görkeziji we dolandyryş enjamyndan hem-de bir blokly söweşjeň görkeziji we dolandyryş enjamyndan, şeýle hem korpusdan ybaratdyr. Söweşjeň hereket blogy söweşjeň dolandyryş kompýuterinden, howa ýagdaýyny (HÝ) işleýiş kompýuterinden, ýazyş we gaýtadan görkeziş kompýuterinden ybaratdyr.
 SM-iň söweşjeň dolandyryş ulgamynyň esasy wezipeleri:
 Anyklaýyş RLS-i, gönükdiriş RLS-i we optiki-elektron enjamlary tarapyndan yzarlanýan nyşanalaryň howplulyk derejesini bahalandyrmak, howplary tertipleşdirmek, atyp düşürilmeli nyşanalary kesgitlemek;
-Anyklaýyş RLS-ini, gönükdiriş RLS-ini, optiki-elektron enjamlaryny, uniwersal goýberiş ulgamyny, topy we ş.m. dolandyrmak, raketa we top oduny saýlamak wezipelerini ýerine ýetirmek, goýberişi dolandyrmak;
+Anyklaýyş RLS-ini, gönükdiriş RLS-ini, optiki-elektron enjamlaryny, uniwersal goýberiş ulgamyny, puşkany we ş.m. dolandyrmak, raketa we puşka oduny saýlamak wezipelerini ýerine ýetirmek, goýberişi dolandyrmak;
 SM-iň ähli aşaky ulgamlarynyň iş ýagdaýy baradaky maglumatlary we söweşjeň dolandyryş baradaky maglumatlary toplumlaýyn işlemek we görkezmek;
 Imitasiýa tälimi;
 Baş SM hökmünde beýleki SM-leri dolandyrmak.
@@ -182,7 +182,7 @@ a) Söweş ulagynyň (SU) buýruk beriş we dolandyryş ulgamynyň koordinasiýa
 b) Nyşana görkezme maglumatlary boýunça nyşany awtomatiki gözlemek, tutmak we durnukly yzarlamak;
 c) Raketa goýberilenden soň, raketalary awtomatiki tutmak, yzarlamak, raketalary nyşana gönükdirmek üçin gönükdiriş we dolandyryş buýruklaryny bermek;
 d) 4 nyşany yzarlamak we 8 raketany yzarlamak hem-de gönükdirmek;
-e) Optiki-elektron enjamlaryna we toplara nyşanlar barada maglumat bermek;
+e) Optiki-elektron enjamlaryna we puşkalara nyşanlar barada maglumat bermek;
 f) Dürli bökdençlige garşy tehnologik çäreleriň bolmagy;
 g) Imitasiýa türgenleşigi, gaýtadan görkezme;
 h) BIT ukyby.
@@ -230,14 +230,14 @@ Hemra signallary arkaly daşky gurluşlara wagt hyzmatyny bermek.
 Suwuklyk sowadyş merkezi esasan sowadyjy suwuklyk çeşmesinden, suw ýygnaýjydan we turbageçirijilerden ybaratdyr.
 Suwuklyk sowadyş merkeziniň esasy funksiýalary: sürüjiniň kabinasy, paýlaýjy gurluş we ş.m. üçin hemişelik temperatura gurşawyny üpjün etmek.
 
-3.2.2.9 Top
-Top esasan ot açyş enjamlaryndan we ot açyşy dolandyryş enjamlaryndan ybaratdyr. Ot açyş enjamlary çep/sag 6 nilli awtomatlardan, sinhronizasiýa gurluşyndan, diregden, iýmitlendirijiden, lýulkadan, deňagramlaşdyryjy mehanizmlerden, galdyryjy mehanizmlerden, birinji snýady oklama gurluşyndan we ş.m. ybaratdyr. Ot açyşy dolandyryş enjamlary ot açyşy dolandyryş apparaturasyndan we güýç beriji dwižok enjamlaryndan ybaratdyr. Topuň shemasy Şek. 16-da görkezilendir. Top UUA, ýaragly dikuçar, uçar, ganatly raketa, "howa-ýer" kysymly raketa, takyk gönükdirilýän bomba ýaly nyşanlary netijeli urup düşürip bilýär.
+3.2.2.9 Puşka
+Puşka esasan ot açyş enjamlaryndan we ot açyşy dolandyryş enjamlaryndan ybaratdyr. Ot açyş enjamlary çep/sag 6 nilli awtomatlardan, sinhronizasiýa gurluşyndan, diregden, iýmitlendirijiden, lýulkadan, deňagramlaşdyryjy mehanizmlerden, galdyryjy mehanizmlerden, birinji snarýady oklama gurluşyndan we ş.m. ybaratdyr. Ot açyşy dolandyryş enjamlary ot açyşy dolandyryş apparaturasyndan we güýç beriji dwižok enjamlaryndan ybaratdyr. Puşkanyň shemasy Şek. 16-da görkezilendir. Puşka UUA, ýaragly dikuçar, uçar, ganatly raketa, "howa-ýer" kysymly raketa, takyk gönükdirilýän bomba ýaly nyşanlary netijeli urup düşürip bilýär.
 
-Şek. 16 Top
+Şek. 16 Puşka
 
 3.2.2.10 Esasy TTH (Taktiki-tehniki häsiýetnamalar)
 Söweş rejimleri: iki rejim: "Awtonom", "Baştutan/Tabyn";
-Awtonom rejimde SU özbaşdak nyşanlary gözleýär, tutýar we yzarlaýar hem-de nyşanlary urup düşürmek üçin raketalary goýberýär/gönükdirýär ýa-da snýadlar bilen ot açýar;
+Awtonom rejimde SU özbaşdak nyşanlary gözleýär, tutýar we yzarlaýar hem-de nyşanlary urup düşürmek üçin raketalary goýberýär/gönükdirýär ýa-da snarýadlar bilen ot açýar;
 Baştutan/tabyn rejiminde islendik söweş ulagyny esasy ulag hökmünde bellemäge rugsat berilýär, ol söweş wezipesini bilelikde ýerine ýetirmek üçin 1-5 sany SU-ny dolandyryp we utgaşdyryp bilýär.
 Daşky maglumatlary birikdirme ukyby
 Dolandyryş ulgamynyň ýokary derejesinden gelýän maglumat: 1 kanal;
@@ -278,11 +278,11 @@ Azimut boýunça: 0°～360° (aýlanýan minara bilen bilelikde);
 Optiki-elektron enjamlarynyň täsir ediş aralygy:
 Görünijilik ≥20 km bolan şertlerde, 0,015 km - 8 km belentliklerde uçýan, göni ugra garşy infragyzyl şöhlelenme güýji ≥10W/sr bolan nyşanlary durnukly yzarlama aralygy: ≥ 16 km;
 Göni ugra garşy infragyzyl şöhlelenme güýji ≥10W/sr bolan nyşanlary durnukly yzarlamagyň minimal aralygy: ≤200 m.
-Iki sany 6 nilli 30 mm-lik toplaryň atyş tizligi: ≥ 2×4000 snýad/min;
+Iki sany 6 nilli 30 mm-lik puşkalaryň atyş tizligi: ≥ 2×4000 snarýad/min;
 Aýlanýan minaranyň yzarlama azimut çägi: 0°～360°;
 GG-nyň galdyrylyş ýokarlyk burçy çägi: 0°～67°;
 Tutuş ulagyň agramy: ≤ 34 t;
-Ok-däri göterijilik ukyby: DGK-da 12 raketa, 1000 snýad.
+Ok-däri göterijilik ukyby: DGK-da 12 raketa, 1000 snarýad.
 
 3.2.3 Goldaw we üpjünçilik tehnikasy
 3.2.3.1 DOU
@@ -291,12 +291,12 @@ Daşaýjy-oklaýjy ulag (DOU) esasan oklaýjy gurluşdan, gidrawliki ulgamdan, e
 Şek. 17 DOU-nyň shemasy
 
 DOU-nyň esasy funksiýalary:
-Awtoulag ýolunda DGK-daky raketalary, snýadlary we ş.m. götermek we daşamak;
-Kranyň kömegi bilen DGK-daky raketalary we snýadlary söweş ulagyna oklamak.
+Awtoulag ýolunda DGK-daky raketalary, snarýadlary we ş.m. götermek we daşamak;
+Kranyň kömegi bilen DGK-daky raketalary we snarýadlary söweş ulagyna oklamak.
 DOU-nyň esasy tehniki görkezijileri:
 Söweş ulagyndaky DGK-ly raketany çalşyrmak we oklamak wagty: ≤ 20 minut;
 DGK-ly raketalaryň ýükleniş mukdary: 24 raketa;
-Snýadlaryň ýükleniş mukdary: 2000 snýad.
+Snarýadlaryň ýükleniş mukdary: 2000 snarýad.
 
 3.2.3.2 Barlag we azot öndüriji ulag
 Barlag we azot öndüriji ulag raketany barlag enjamyndan, azot öndüriji enjamdan, barlag bölümiinden we şassiden ybaratdyr.
@@ -372,9 +372,9 @@ Görnüşi
 
 
  3
- Snaryad
+ Snarýad
  her ulaga 1000 sany
- sowut deşiji-fugas snaryady, oskolkaly-fugas snaryady
+ sowut deşiji-fugas snarýady, oskolkaly-fugas snarýady
 
  Goldaw we üpjünçilik tehnikasy
  4
@@ -408,9 +408,9 @@ Görnüşi
 
 
  9
- Topuň okuw snaryady
+ Puşkanyň okuw snarýady
  1-6 guty
- Her SU üçin topuň awtomatynyň bökdençsizligini barlamak üçin 22 sanydan ybarat 1 guty, gaýtadan ulanmaga rugsat berilýär
+ Her SU üçin puşkanyň awtomatynyň bökdençsizligini barlamak üçin 22 sanydan ybarat 1 guty, gaýtadan ulanmaga rugsat berilýär
 
  4.2 Şahsy düzümiň sany
 FK-2000 ýaraglanyş kompleksini ulanmak we oňa hyzmat etmek boýunça şahsy düzümiň sany (maslahat berilýän) 2-nji tablysada görkezilendir.
@@ -427,7 +427,7 @@ SU-nyň ok-därilerini zarýadlamaga ýardam bermek;
 Tutuş ulagyň elektrik üpjünçiligi we paýlanyş operasiýasy üçin jogapkärçilik;
 Ýokary edaradan söweşjeň wezipeleri kabul etmek, ýokary edara bilen sesli aragatnaşygy amala aşyrmak;
 Söweşjeň indikasiýa we dolandyryş birblokly enjamynyň degişli enjamlary bilen işlemek, howp salýan howa obýektlerine (HO), dürli görnüşli enjamlaryň iş ýagdaýyna gözegçilik etmek;
-Umuman wezipäniň ýerine ýetirilişini dolandyrmak, anyklaýyş enjamlarynyň bilelikdäki işini utgaşdyrmak, raketany goýbermegi we snaryad atyşyny dolandyrmak;
+Umuman wezipäniň ýerine ýetirilişini dolandyrmak, anyklaýyş enjamlarynyň bilelikdäki işini utgaşdyrmak, raketany goýbermegi we snarýad atyşyny dolandyrmak;
 Anyklaýyş RLB-sini, gönüdiriji RLB-ni, optiki-elektron enjamlaryny we degişli enjamlary ulanmak we dolandyrmak üçin jogapkärçilik;
 Şu ulagda nyşanany anyklamaga we yzarlamaga gözegçilik etmek, anyklaýyş enjamlaryny dolandyrmak we dürli görnüşli enjamlaryň iş ýagdaýyna gözegçilik etmek.
  3
@@ -436,7 +436,7 @@ Söweşjeň dolandyryş: 1
 Optiki-elektron RLB: 1
 
  UZU
- UGK-daky raketalary, snaryad gutularyny daşamak, ýüklemek we düşürmek;
+ UGK-daky raketalary, snarýad gutularyny daşamak, ýüklemek we düşürmek;
 Maska gurnamak we aýyrmak;
 Ulagy dolandyrmak we oňa hyzmat etmek.
  3
@@ -487,12 +487,12 @@ Anyklaýyş RLB-si söweş sektorynda nyşanalary gözleýär, "Öz-ýat" diýip
 Söweş ulagynyň buýruk we dolandyryş ulgamy gabatlamak üçin 4 sany nyşananyň hasaplamasyny ýerine ýetirýär, öwrülýän diňiň azimutal öwrümini dolandyrýar;
 Gönüdiriji RLB-niň ýerleşiş burçy boýunça yzarlaýyş ulgamy bellenen ýere sazlanýar, gönüdiriji RLB şöhle saçýar, nyşana görkezilen ýeriň golaýynda nyşanalary gözleýär we olary yzarlaýar;
 Söweş ulagynyň buýruk we dolandyryş ulgamy yzarlanylýan, bökdençlige sezewar bolan ýa-da pesden uçýan nyşanalary optiki-elektron enjamyna nyşana görkezme hökmünde paýlaýar, optiki-elektron enjam bolsa nyşana görkezmesine laýyklykda nyşanalary gözleýär we yzarlaýar;
-Raketanyň we topuň degişli parametrlerini sazlamak;
+Raketanyň we puşkanyň degişli parametrlerini sazlamak;
 Söweş ulagynyň buýruk we dolandyryş ulgamy nyşana baradaky maglumatlar boýunça öwrülýän diňi dolandyrýar, çep we sag goýberiş desgalarynyň (GD) sinhron yzarlamasyny amala aşyrýar;
-Nyşana top bilen gabatlananda (ýok edilende), ulgam azimutal yzarlama üçin öwrülýän diňi dolandyrýar, şol bir wagtyň özünde GD-niň ýerleşiş burçuny bellenen burça çenli sazlaýar.
-Raketany goýbermek/topdan atyş etmek
+Nyşana puşka bilen gabatlananda (ýok edilende), ulgam azimutal yzarlama üçin öwrülýän diňi dolandyrýar, şol bir wagtyň özünde GD-niň ýerleşiş burçuny bellenen burça çenli sazlaýar.
+Raketany goýbermek/puşkadan atyş etmek
 Nyşana raketa bilen gabatlananda, GD-niň sinhronizasiýasy kadaly bolanda, raketanyň "Taýýarlyk tamamlandy" ýagdaýynda we nyşana ot açyp ýok etmek zolagyna girende, raketany goýbermek el bilen ýerine ýetirilýär.
-Nyşana topuň täsir ediş zolagyna girende, top nyşanany gabatlamak üçin bellenen atyş tertibinde atyş edýär we atyşyň netijeliligine baha berýär.
+Nyşana puşkanyň täsir ediş zolagyna girende, puşka nyşanany gabatlamak üçin bellenen atyş tertibinde atyş edýär we atyşyň netijeliligine baha berýär.
 Raketanyň tutulmagy we onuň gönükdirme astynda uçmagy
 Raketa UGK-dan çykandan soň, awtopilot raketanyň uçuşyny programma boýunça dolandyrýar, gönüdiriji RLB/optiki-elektron enjam raketany tutýar (nyşana alýar), dolandyryş buýrugyny emele getirýär we raketanyň nyşana tarap uçuşyny dolandyrýar.
 Raketanyň nyşana bilen duşuşmagy, nyşananyň ýok edilmegi.

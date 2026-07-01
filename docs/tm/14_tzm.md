@@ -44,13 +44,13 @@ UÝDM-iň daşky görnüşi
 3.1.1 Ýükleýji maşynyň düzümi
 1-Şassi;
 2-Asma sütün we brezent;
-3-Top ok-däri daşaýjy araba;
+3-Puşka ok-däri daşaýjy araba;
 4-Rama;
 5-Brezent saklaýjy gutu;
 6-Signal gaýtadan işleýji blok;
 7-Ätiýaçlyk şaýlar we gurallar gutusy;
-8-Top üçin howa kompressorynyň gutusy;
-9-Top gurallary gutusy;
+8-Puşka üçin howa kompressorynyň gutusy;
+9-Puşka gurallary gutusy;
 10-RTK raketa gulplama mehanizmi;
 11-Signal gaýtadan işleýji blok;
 12-Gidrawliki ulgam;
@@ -69,11 +69,11 @@ UÝDM-iň daşky görnüşi
 3.1.2 UÝDM-iň funksiýalary
 UÝDM-iň esasy funksiýalary aşakda beýan edilýär:
 FK-2000 (KZC-2000) söweş maşynyndan (mundan beýläk: SM) bir, iki ýa-da üç sany FK-2000 RTK (KSX-2000), FK-2000 okuw RTK (KZXD-2000) ýa-da uçuryjy konteýnerleri (KFX-2000) ýüklemek we düşürmek funksiýalaryna eýe;
-SM-de top ok-däri daşaýjy arabany ýüklemek we düşürmek funksiýalaryna eýe (bir gatly araba azyndan 12 sany ok-däri daşaýjy we saklaýjy gutyny göterip bilýär, her gutuda iki sany ok-däri gaplamasy bar, her gaplamada 22 sany ok-däri bar);
+SM-de puşka ok-däri daşaýjy arabany ýüklemek we düşürmek funksiýalaryna eýe (bir gatly araba azyndan 12 sany ok-däri daşaýjy we saklaýjy gutyny göterip bilýär, her gutuda iki sany ok-däri gaplamasy bar, her gaplamada 22 sany ok-däri bar);
 UÝDM-de RTK raketa, RTK raketa blogy ýa-da uçuryjy konteýnerleri ýüklemek we düşürmek funksiýalaryna eýe;
-Top ok-däri daşaýjy arabany, kömekçi ok-däri gural gutusyny, top howa kompressorynyň gutusyny ýüklemek we düşürmek funksiýalaryna eýe;
-RTK raketa ýa-da uçuryjy konteýneri, top ok-däri daşaýjy arabany, kömekçi ok-däri gural gutusyny, top howa kompressorynyň gutusyny gulplama mehanizmi arkaly berkidip hereketsizlendirmek;
-Bir UÝDM iki sany SM-i goldap bilýär we awtomobil transporty üçin 24 sany RTK raketa, 1 sany top ok-däri daşaýjy araba (azyndan 2000 ok-däri bilen), 1 sany kömekçi ok-däri gural gutusy we 1 sany top howa kompressorynyň gutusyny daşap bilýär;
+Puşka ok-däri daşaýjy arabany, kömekçi ok-däri gural gutusyny, puşka howa kompressorynyň gutusyny ýüklemek we düşürmek funksiýalaryna eýe;
+RTK raketa ýa-da uçuryjy konteýneri, puşka ok-däri daşaýjy arabany, kömekçi ok-däri gural gutusyny, puşka howa kompressorynyň gutusyny gulplama mehanizmi arkaly berkidip hereketsizlendirmek;
+Bir UÝDM iki sany SM-i goldap bilýär we awtomobil transporty üçin 24 sany RTK raketa, 1 sany puşka ok-däri daşaýjy araba (azyndan 2000 ok-däri bilen), 1 sany kömekçi ok-däri gural gutusy we 1 sany puşka howa kompressorynyň gutusyny daşap bilýär;
 Beýleki kömekçi enjamlary galdyrmak we düşürmek.
 
 ---
@@ -290,7 +290,7 @@ TZM şassisi 4 sany hereketlendiriji köprüden ybarat bolup, şol sanda birinji
 1-Sazlanan rama; 2-Kuzow tagtasy; 3-Tireg barabany;
 4-Tireg sterženi; 5-Aşaky saklaýjy; 6-Gapak.
 3.3 Podrama
-Podrama TZM-de raketany TPK-da ýa-da uçuryjy konteýnerde götermek üçin ulanyş meýdançasy bolup, asma basgançak arkaly ýokary we aşak çalt hereket edip bilýär. Şol bir wagtyň özünde TPK-daky raketanyň gulplama mehanizmi, top ok-därilerini daşaýjy araba, ätiýaçlyk şaýlar (ZIP) we gurallar gutusy, top ok-därileri üçin howa kompressorynyň gutusy we topuň gural gutusy üçin gurnama portuny üpjün edýär.
+Podrama TZM-de raketany TPK-da ýa-da uçuryjy konteýnerde götermek üçin ulanyş meýdançasy bolup, asma basgançak arkaly ýokary we aşak çalt hereket edip bilýär. Şol bir wagtyň özünde TPK-daky raketanyň gulplama mehanizmi, puşka ok-därilerini daşaýjy araba, ätiýaçlyk şaýlar (ZIP) we gurallar gutusy, puşka ok-därileri üçin howa kompressorynyň gutusy we puşkanyň gural gutusy üçin gurnama portuny üpjün edýär.
 Podrama U-görnüşli polatdan ýasalan kebşirlenen ramany ulanýar, kuzow tagtasynyň içki tarapynda ýaprak görnüşli alýumin list düşelýär, ähli kuzow tagtalarynyň konstruksiýasy birmeňzeşdir. Kuzow tagtasy kuzowyň aşagy bilen şarnir arkaly birikdirilýär, ýöriş ýagdaýynda dik ýagdaýa öwrüp we ýöriş gulplama mehanizmi bilen berkidip bolýar; TZM işlän wagty ony gorizonta görä takmynan 2° burç bilen öwürmeli we tireg barabany hem-de tireg sterženi bilen ygtybarly goldamaly.
 
 ![Ýükleýji maşyn — surat 30](../ru/images/14_tzm_080.png)
@@ -298,7 +298,7 @@ Podrama U-görnüşli polatdan ýasalan kebşirlenen ramany ulanýar, kuzow tagt
 ---
 
 3.4 Bort krany
-Bort krany "Sany Palfinger Spv Equipment Co., Ltd." kompaniýasy tarapyndan öndürilen SPK3600B görnüşli bort kranydyr. Bort krany TZM-iň yzky böleginde gurnalan bolup, TPK-daky raketany, TPK-daky raketa bloklaryny ýa-da uçuryjy konteýneri, top ok-därilerini daşaýjy arabany, ok-därileriň kömekçi gural gutusyny, ok-däriler üçin howa kompressorynyň gutusyny we beýleki kömekçi enjamlary götermek üçin niýetlenendir.
+Bort krany "Sany Palfinger Spv Equipment Co., Ltd." kompaniýasy tarapyndan öndürilen SPK3600B görnüşli bort kranydyr. Bort krany TZM-iň yzky böleginde gurnalan bolup, TPK-daky raketany, TPK-daky raketa bloklaryny ýa-da uçuryjy konteýneri, puşka ok-därilerini daşaýjy arabany, ok-därileriň kömekçi gural gutusyny, ok-däriler üçin howa kompressorynyň gutusyny we beýleki kömekçi enjamlary götermek üçin niýetlenendir.
 Bort kranyny ulanmakda aýratyn bellikler:
 1) Yzky aýaklary ýokary ýa-da aşak öwürmezden ozal, aýaklaryň öwrülmegi sebäpli päsgelçilik ýüze çykmaz ýaly, yzky aýaklaryň kese gerişi ýaýradylan ýagdaýda bolmalydyr;
 2) Yzky aýaklary aşak öwürmezden ozal, olary ýygnamaly;
@@ -541,7 +541,7 @@ Kabel geçirijileri
 3-Uzyn galdyryjy guşak; 4-Zynjyr birleşdirijisi; 5-Gysga zynjyr;
 6-Zynjyr sazlaýjy; 7-Uzyn zynjyr; 8-Skoba.
 Galdyryjy arkan saklanýan gutusy esasan galdyryjy arkany we daýanç arkanlaryny saklamak üçin niýetlenendir.
-Galdyryjy arkan esasan raketa bloguny TPK-da, uçurýan konteýnerde we top ok-däri daşaýjy arabada bort krany bilen galdyrmak we birleşdirmek üçin niýetlenendir.
+Galdyryjy arkan esasan raketa bloguny TPK-da, uçurýan konteýnerde we puşka ok-däri daşaýjy arabada bort krany bilen galdyrmak we birleşdirmek üçin niýetlenendir.
 
 ---
 
@@ -566,15 +566,15 @@ Brezent saklamak üçin guty, brezenti we ýüp toruny saklamak üçin niýetlen
 
 1-Ýokarky rama; 2-Aşaky rama;
 3-Birleşdiriji bolt.
-**Top okuny daşamak üçin arabajyk**
-Top okuny daşamak we saklamak üçin gutyny berkidip goýmak funksiýasyna eýedir.
+**Snarýady daşamak üçin arabajyk**
+Snarýady daşamak we saklamak üçin gutyny berkidip goýmak funksiýasyna eýedir.
 
 ![Ýükleýji maşyn — surat 44](../ru/images/14_tzm_094.png)
 
 ---
 
-Top okuny daşamak we saklamak üçin gutynyň gurnaýjy ştifti
-Top okuny daşamak we saklamak üçin gutyny berkidiji guşak
+Snarýady daşamak we saklamak üçin gutynyň gurnaýjy ştifti
+Snarýady daşamak we saklamak üçin gutyny berkidiji guşak
 
 ![Ýükleýji maşyn — surat 45](../ru/images/14_tzm_095.png)
 
@@ -645,7 +645,7 @@ TGM-iň işini başlatmak üçin, ilki bilen geçiriş gutusynda iş režimini (
 
 ---
 
-**Galdyryjy trossyň top okuny daşaýjy arabajyk bilen birleşdiriş operasiýasy**
+**Galdyryjy trossyň snarýady daşaýjy arabajyk bilen birleşdiriş operasiýasy**
 
 ![Ýükleýji maşyn — surat 52](../ru/images/14_tzm_102.png)
 
@@ -655,7 +655,7 @@ TGM-iň işini başlatmak üçin, ilki bilen geçiriş gutusynda iş režimini (
 
 ---
 
-**Top okuny daşaýjy arabajygy galdyrmak prosesi**
+**Snarýady daşaýjy arabajygy galdyrmak prosesi**
 
 ---
 

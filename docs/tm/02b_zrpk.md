@@ -99,7 +99,7 @@ Kiçi UUA
 Gyşyk aralyk: 0.2-25km
 Belentlik: 0.01-12km
 FK-2000 raketasy
-FK-2000 topy
+FK-2000 puşkasy
 
 ![ZRPK ulgamy — surat 16](../ru/images/02b_zrpk_016.png)
 
@@ -130,11 +130,11 @@ ZRTK söweş maşynyndan (SM), ok-därilerden hem-de goldaw we üpjünçilik teh
 
 Esasy aşaky ulgamlar we olaryň wezipeleri
 1) SM:
-FK-2000 söweş maşyny FK-2000 ZRTK-nyň möhüm söweşjeň enjamydyr, ol howa giňişligine gözegçilik etmek, nyşanany ýüze çykarmak we yzarlamak, howplary tertipleşdirmek we gabatlamaly nyşanany saýlamak, ody paýlamak we raketanyň hem-de topuň goýberilişini dolandyrmak, raketany gönükdirmek, söweşjeň netijelilige baha bermek we ş.m. ýaly ähli söweşjeň wezipeleri özbaşdak ýerine ýetirip bilýär; bir söweş maşyny ZRTK-nyň iň kiçi söweşjeň birligidir.
+FK-2000 söweş maşyny FK-2000 ZRTK-nyň möhüm söweşjeň enjamydyr, ol howa giňişligine gözegçilik etmek, nyşanany ýüze çykarmak we yzarlamak, howplary tertipleşdirmek we gabatlamaly nyşanany saýlamak, ody paýlamak we raketanyň hem-de puşkanyň goýberilişini dolandyrmak, raketany gönükdirmek, söweşjeň netijelilige baha bermek we ş.m. ýaly ähli söweşjeň wezipeleri özbaşdak ýerine ýetirip bilýär; bir söweş maşyny ZRTK-nyň iň kiçi söweşjeň birligidir.
 SM-niň esasy wezipeleri aşakda görkezilendir:
-Awtonom elektrik üpjünçiligi we daşky IÜ-den (iýmitlendiriş çeşmesi) elektrik üpjünçiligi ukybyna eýe bolmak, hereket wagtynda ýaýratmagy, öz-özüňi barlamagy, aragatnaşyk liniýasyny gurmagy, awtonom ýüze çykarmagy, nyşanany yzarlamagy, ody paýlamagy, raketany goýbermegi, topuň goýberilişini gönükdirmegi we dolandyrmagy amala aşyrmak;
+Awtonom elektrik üpjünçiligi we daşky IÜ-den (iýmitlendiriş çeşmesi) elektrik üpjünçiligi ukybyna eýe bolmak, hereket wagtynda ýaýratmagy, öz-özüňi barlamagy, aragatnaşyk liniýasyny gurmagy, awtonom ýüze çykarmagy, nyşanany yzarlamagy, ody paýlamagy, raketany goýbermegi, puşkanyň goýberilişini gönükdirmegi we dolandyrmagy amala aşyrmak;
 SM bir wagtyň özünde 4 nyşana 8-den köp bolmadyk raketany gönükdirip bilýär;
-Topuň bir gezeklik oky bir nyşanany gabatlap urup bilýär;
+Puşkanyň bir gezeklik oky bir nyşanany gabatlap urup bilýär;
 SM-niň imitasiýa türgenleşiginiň we söweşjeň amallaryň gidişini real wagt tertibinde görkezmäge, maglumatlary ýazga almaga we işlemäge, atyşyň netijeliligine baha bermäge we söweşjeň amallary gaýtadan görkezmäge ukyby bardyr;
 Birnäçe tehniki päsgelçiliklere durnuklylyk çäreleri ulanylandyr;
 Onlaýn gözegçilik we näsazlygyň ýerini anyklamak ukybyna eýe bolmak.
@@ -144,8 +144,8 @@ SM
 
 ---
 
-FK-2000 ZRTK söweş maşyny ýokary manywrlly şassiniň üstünde buýruk beriş we dolandyryş ulgamyny, dürli ýüze çykaryjy serişdeleri (şol sanda ÝÇ RLB, NG RLB, optiki-elektron enjamlary) we dürli urujy serişdeleri (raketalar we top) birleşdirýär.
-Söweş maşyny radiobuýruk we gönükdirme tertibini ulanýar, RLB we optiki-elektron arkaly nyşana baradaky maglumatlary ýüze çykarýar, söweşjeň işi dolandyryş ulgamy nyşana baradaky maglumatlary işleýär, söweşjeň dolandyryş buýrugyny emele getirýär, raketanyň goýberilişini dolandyrýar, NG RLB bolsa raketany nyşanany gabatlap urmak üçin gönükdirýär. Söweş maşynynyň söweşjeň işi dolandyryş ulgamy nyşana baradaky maglumatlary işleýär, söweşjeň dolandyryş buýrugyny emele getirýär, optiki-elektron enjamlaryň kömegi bilen topy nyşanany gabatlap urmak üçin gönükdirýär.
+FK-2000 ZRTK söweş maşyny ýokary manywrlly şassiniň üstünde buýruk beriş we dolandyryş ulgamyny, dürli ýüze çykaryjy serişdeleri (şol sanda ÝÇ RLB, NG RLB, optiki-elektron enjamlary) we dürli urujy serişdeleri (raketalar we puşka) birleşdirýär.
+Söweş maşyny radiobuýruk we gönükdirme tertibini ulanýar, RLB we optiki-elektron arkaly nyşana baradaky maglumatlary ýüze çykarýar, söweşjeň işi dolandyryş ulgamy nyşana baradaky maglumatlary işleýär, söweşjeň dolandyryş buýrugyny emele getirýär, raketanyň goýberilişini dolandyrýar, NG RLB bolsa raketany nyşanany gabatlap urmak üçin gönükdirýär. Söweş maşynynyň söweşjeň işi dolandyryş ulgamy nyşana baradaky maglumatlary işleýär, söweşjeň dolandyryş buýrugyny emele getirýär, optiki-elektron enjamlaryň kömegi bilen puşkany nyşanany gabatlap urmak üçin gönükdirýär.
 Söweş maşyny bortdaky elektrik üpjünçilik we paýlaýyş ulgamyndan ýa-da elektrik torundan iýmitlenýär.
 Tehniki görkezijiler:
 Daşky maglumatlaryň birikdirilmegi: ýokary duran buýruk beriş ulgamyndan gelýän maglumat - 1 kanal; taktiki buýruk beriş we dolandyryş merkezinden gelýän bilelikdäki hereketler baradaky maglumat: 1 kanal; tabynlykda duran SM baradaky maglumat: maksimum 5 kanal; duýduryş maglumat torundan gelýän maglumat: 1 kanal;
@@ -193,11 +193,11 @@ Raketanyň işe girizilmäge taýýarlyk wagty ≤5s
 ---
 
 3) Daşaýjy-ýükleýji maşyn (DYM):
-Daşaýjy-ýükleýji maşyn (DYM) FK-2000 ZRTK-nyň esasy goldaw we üpjünçilik tehnikasy bolup, DGK-daky raketalary we topuň oklaryny daşamak hem-de gaýtadan ýüklemek üçin ulanylýar.
+Daşaýjy-ýükleýji maşyn (DYM) FK-2000 ZRTK-nyň esasy goldaw we üpjünçilik tehnikasy bolup, DGK-daky raketalary we puşkanyň oklaryny daşamak hem-de gaýtadan ýüklemek üçin ulanylýar.
 DYM-niň esasy wezipeleri:
 DYM-den SM-e bir sany DGK-daky raketany ýa-da DGK-ny we DGK-daky raketalaryň modulyny ýüklemek we düşürmek;
 DYM-den SM-e ýükleýji gutyny (oklary bilen) galdyrmak;
-DGK-daky raketalary ýa-da DGK-ny, ýükleýji gutyny (oklary bilen), topuň gurallar we esbaplar gutusyny, topuň howa kompressoryny we ş.m. awtoýol arkaly daşamak;
+DGK-daky raketalary ýa-da DGK-ny, ýükleýji gutyny (oklary bilen), puşkanyň gurallar we esbaplar gutusyny, puşkanyň howa kompressoryny we ş.m. awtoýol arkaly daşamak;
 Beýleki kömekçi enjamlary galdyrmak, ýüklemek we düşürmek.
 DYM
 
@@ -363,7 +363,7 @@ Her bir söweş maşyny üçin söweş işini dolandyryş AWÝ-de (Awtomatlaşdy
 2-nji derejeli söweşjeň taýýarlyk
 2-nji derejeli söweşjeň taýýarlyk ýagdaýynda tehnikanyň we şahsy düzümiň ýagdaýy aşakdakydyr:
 Söweş maşynlaryny elektrik energiýasy bilen üpjün etmek üçin söweş maşynynyň elektrik üpjünçilik we paýlaýyş ulgamyny ulanyp bolar, şeýle hem daşarky iýmit çeşmesini ulanyp bolar; söweş maşynynyň elektrik üpjünçilik we paýlaýyş ulgamyndan iýmitlenende, elektrik üpjünçilik we paýlaýyş ulgamy işe girizilýär;
-Topograbik baglanyşyk we ugrugyş enjamlary, aragatnaşyk enjamlary, söweşjeň dolandyryş ulgamy, uniwersal goýberiş ulgamy, ÝÇRL, optiki-elektron enjamlary işledilýär. Topograbik baglanyşyk we ugrugyş enjamynyň demirgazygy gözlegi ýerine ýetirilýär, ÝÇRL-niň FAR-y (Fazirlenen antenna gözenegi) ýerine galdyrylýar, optiki-elektron enjamlary ýerine galdyrylýar, tureliň, goýberiş gurnamasynyň, topuň ýöriş fiksatorynyň gulpy açylýar;
+Topograbik baglanyşyk we ugrugyş enjamlary, aragatnaşyk enjamlary, söweşjeň dolandyryş ulgamy, uniwersal goýberiş ulgamy, ÝÇRL, optiki-elektron enjamlary işledilýär. Topograbik baglanyşyk we ugrugyş enjamynyň demirgazygy gözlegi ýerine ýetirilýär, ÝÇRL-niň FAR-y (Fazirlenen antenna gözenegi) ýerine galdyrylýar, optiki-elektron enjamlary ýerine galdyrylýar, tureliň, goýberiş gurnamasynyň, puşkanyň ýöriş fiksatorynyň gulpy açylýar;
 Nobatçy söweş maşynynyň ÝÇRL-i kalibrlenenden soň, UGRL-niň öwrülmegi we şöhlelenmesi başlanýar, howa gözegçiligi geçirilýär;
 Beýleki söweş maşynlarynyň aragatnaşyk enjamlaryny işletmeli, beýleki aşaky ulgamlar işledilmeýär; SM-leriň arasynda sesli aragatnaşygy üpjün etmek üçin söweş maşynlarynyň arasynda aragatnaşyk liniýalaryny döretmeli, bir SM-ni alyp baryjy söweş maşyny hökmünde bellemeli;
 Alyp baryjy SM telefon enjamlary arkaly ÝKB bilen sesli aragatnaşygy saklaýar;
@@ -375,9 +375,9 @@ Her bir söweş maşyny üçin söweş işini dolandyryş AWÝ-de nobatçylyk et
 1-nji derejeli söweşjeň taýýarlyk
 1-nji derejeli söweşjeň taýýarlyk ýagdaýynda tehnikanyň we şahsy düzümiň ýagdaýy aşakdakydyr:
 Söweş maşynlary elektrik üpjünçilik we paýlaýyş ulgamyndan iýmitlenýär, aýratyn ýagdaýlarda elektrik üpjünçiligi üçin daşarky iýmit çeşmesini ulanyp bolar;
-Topograbik baglanyşyk we ugrugyş enjamlaryny, aragatnaşyk enjamlaryny, söweşjeň dolandyryş ulgamyny, umumy goýberiş ulgamyny, topy, ÝÇRL-ni, UGRL-ni, OEUS-y (Optiki-elektron dolandyryş ulgamy) işletmeli;
+Topograbik baglanyşyk we ugrugyş enjamlaryny, aragatnaşyk enjamlaryny, söweşjeň dolandyryş ulgamyny, umumy goýberiş ulgamyny, puşkany, ÝÇRL-ni, UGRL-ni, OEUS-y (Optiki-elektron dolandyryş ulgamy) işletmeli;
 Söweşjeň zerurlyklara görä şassini wagtynda işletmeli, ýöriş reژimine geçmek ukybyna eýe bolmaly;
-Söweş maşynynyň topograbik baglanyşyk we ugrugyş enjamynyň demirgazygy gözlegi, ÝÇRL-niň FAR-yny bellenen ýere çenli galdyrmak, OEUO-ny (Optiki-elektron üpjünçilik enjamy) bellenen ýere çenli galdyrmak, tureliň, goýberiş gurnamasynyň, topuň ýöriş fiksatorynyň gulpyny açmak işleri ýerine ýetirilýär;
+Söweş maşynynyň topograbik baglanyşyk we ugrugyş enjamynyň demirgazygy gözlegi, ÝÇRL-niň FAR-yny bellenen ýere çenli galdyrmak, OEUO-ny (Optiki-elektron üpjünçilik enjamy) bellenen ýere çenli galdyrmak, tureliň, goýberiş gurnamasynyň, puşkanyň ýöriş fiksatorynyň gulpyny açmak işleri ýerine ýetirilýär;
 Ähli söweş maşynlarynyň TPK-daky raketalarynyň metal gorag gapagyny we gysga utgaşmadan gorag gapagyny aýyrmaly, goýberişi dolandyryş kabelini birikdirmeli;
 Awtonom söweş reژiminde her bir söweş maşyny söweş işiniň parametrlerini sazlaýar, ÝÇRL kalibrlemäni ýerine ýetirýär; alyp baryjy-alyp barmaly söweş reژiminde alyp baryjy söweş maşyny tabyn söweş maşyny bilen aragatnaşyk liniýasyny döredýär, alyp baryjy söweş maşyny her bir tabyn söweş maşynynyň söweş işiniň parametrlerini sazlamaga jogap berýär, her bir söweş maşynynyň ÝÇRL-i kalibrlemäni ýerine ýetirýär.
 ÝÇRL öwrülme we şöhlelenme ýagdaýynda bolýar;
@@ -407,11 +407,11 @@ Raketa üçin salgylanma okuw-türgenleşik dersleri
 | Ssenariý | Düşündiriş | Nyşananyň görnüşi we sany | Uçuş parametrleri |  |  |  |  | EPR (m2) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 |  |  |  | Aralyk (km) | Deňiz derejesinden belentlik (km) | Kurs parametri/P | Tizlik (m/s) | Gabat gelme diapozony (km) |  |
-| 1 | SU zenit topynyň iň ýokary aralygynda ýokary tizlikli howa nyşanasyny urmak üçin zenit topundan ot açýar | Banshee Jet 80 /1 | ≥20 | 0.1-0.2 | 0.1-0.2 | 100-180 | 0.6-1.2 | ≥1.2 |
-| 2 | SU zenit topynyň iň ýokary aralygynda örän kiçi we haýal tizlikli howa nyşanasyny urmak üçin zenit topundan ot açýar | Q-Capter 4R /1 | ≥5 | 0.5-0.7 | 0-0.2 | ≤20 | 0.6-1 |  |
-| 3 | SU zenit topynyň iň ýokary aralygynda pes belentlikdäki we haýal tizlikli örän kiçi howa nyşanasyny urmak üçin zenit topundan ot açýar | Banshee Whirlwind /1 | ≥15 | 0.1-0.2 | 0-0.2 | 50-100 | 0.6-1 |  |
+| 1 | SU zenit puşkanyň iň ýokary aralygynda ýokary tizlikli howa nyşanasyny urmak üçin zenit puşkadan ot açýar | Banshee Jet 80 /1 | ≥20 | 0.1-0.2 | 0.1-0.2 | 100-180 | 0.6-1.2 | ≥1.2 |
+| 2 | SU zenit puşkanyň iň ýokary aralygynda örän kiçi we haýal tizlikli howa nyşanasyny urmak üçin zenit puşkadan ot açýar | Q-Capter 4R /1 | ≥5 | 0.5-0.7 | 0-0.2 | ≤20 | 0.6-1 |  |
+| 3 | SU zenit puşkanyň iň ýokary aralygynda pes belentlikdäki we haýal tizlikli örän kiçi howa nyşanasyny urmak üçin zenit puşkadan ot açýar | Banshee Whirlwind /1 | ≥15 | 0.1-0.2 | 0-0.2 | 50-100 | 0.6-1 |  |
 
-Top üçin salgylanma okuw-türgenleşik dersleri
+Puşka üçin salgylanma okuw-türgenleşik dersleri
 
 ---
 
@@ -442,9 +442,9 @@ Söweş işini görkezme we dolandyryş AWÝ-nde raketa goýberişi ýerine ýet
 "Partlama" buýrugyny alandan soň, goýberişi barlamak we dolandyrmak blogy (GBDB) raketanyň içine oýandyryş naprýaženiýesini we oýandyryş togyny berýär, raketanyň esasy batareýasy we rul batareýasy işjeňleşdirilenden soň, GBDB elektrik iýmitleniş tertiplerini çalşyrmak buýrugyny berýär, raketanyň "elektrik iýmitleniş tertipleri" üstünlikli çalşyrylandan soň, GBDB ýerüsti elektrik üpjünçiligini kesýär, raketa bort batareýasyndan elektrik üpjünçiligine başlaýar, GBDB dwigateliň galwaniki turbajygynyň otlama naprýaženiýesini berýär, dwigatel otlanýar, raketa goýberiş gutusyndan uçup çykýar.
 Söweş işini dolandyryş ulgamy goýberişi barlamak we dolandyrmak kontrollerinden "raketanyň aýrylmagy" signalyny kabul edýär, RLSN-e "raketanyň aýrylmagy" ýagdaýyny geçirýär, RLSN-iň dolandyryşy astyndaky raketany tutuş şöhleleri nazary tutuş nokadyna gönükdirilýär, raketa tutulandan soň raketany dolandyryş buýrugyny geçirmek başlanýar. RLSN raketany nyşana tarap uçmaga gönükdirýär we raketanyň otnositel tizligini yzarlaýar, wagtynda partladyjyny işlediş buýrugyny berýär.
 Nyşana görkezme wagtynda söweş işini dolandyryş ulgamy OEHS-e "NG" maglumatyny geçirýär, olar nyşana görkezme maglumaty we diňiň ýagdaýy hem-de azimuty baradaky maglumat boýunça optiki-elektron yzarlama öwrülýän platformasynyň serwodolandyryşyny amala aşyrýarlar, OEHS-iň nyşana alyş enjamyny nyşana gönükdirýärler. OEHS-iň görüş meýdanynyň şekilinde nyşana bellenilýär we durnukly yzarlanýar, nyşananyň azimuty, ýokary galma burçy ölçenilýär.
-OEHS-den nyşananyň trassasy baradaky maglumaty alandan soň, söweş işini dolandyryş kompýuteri funksional karar kabul edýär, "Top paýlanyş ot açyşy" buýrugy alnandan soň, söweş işini dolandyryş ulgamyndan gelýän nyşana baradaky maglumat, şeýle hem ýokary galma burçy, diňiň azimuty we beýleki maglumatlar boýunça artilleriýa topy ot açyşyny dolandyrmak parametrleriniň kararyny kabul edýär. Serwoyzarlama üçin artilleriýanyň azimuty we ýokary galma burçy boýunça diňi dolandyrmak amala aşyrylýar.
-Alnan nyşana trassasy baradaky maglumata görä, söweş işini dolandyryş kompýuteri real wagt tertibinde söweşjeň elementleri hasaplaýar, nyşana artilleriýa ýaraglaryndan ot açyş zonasyna girenden soň söweş işini görkezme we dolandyryş AWÝ-ne "Atmana rugsat berilýär" ýagdaýyny geçirýär, şunda topdan ot açmak mümkindir.
-Söweş işini görkezme we dolandyryş AWÝ-nde "At" düwmesine basylandan soň, söweş işini dolandyryş kompýuteri topa "Topdan ot açmak" buýrugyny berýär we artilleriýa ot açyşy tamamlanýar.
+OEHS-den nyşananyň trassasy baradaky maglumaty alandan soň, söweş işini dolandyryş kompýuteri funksional karar kabul edýär, "Puşka paýlanyş ot açyşy" buýrugy alnandan soň, söweş işini dolandyryş ulgamyndan gelýän nyşana baradaky maglumat, şeýle hem ýokary galma burçy, diňiň azimuty we beýleki maglumatlar boýunça puşkanyň ot açyşyny dolandyrmak parametrleriniň kararyny kabul edýär. Serwoyzarlama üçin puşkanyň azimuty we ýokary galma burçy boýunça diňi dolandyrmak amala aşyrylýar.
+Alnan nyşana trassasy baradaky maglumata görä, söweş işini dolandyryş kompýuteri real wagt tertibinde söweşjeň elementleri hasaplaýar, nyşana artilleriýa ýaraglaryndan ot açyş zonasyna girenden soň söweş işini görkezme we dolandyryş AWÝ-ne "Atmana rugsat berilýär" ýagdaýyny geçirýär, şunda puşkadan ot açmak mümkindir.
+Söweş işini görkezme we dolandyryş AWÝ-nde "At" düwmesine basylandan soň, söweş işini dolandyryş kompýuteri puşka "Puşkadan ot açmak" buýrugyny berýär we artilleriýa ot açyşy tamamlanýar.
 
 ---
 
@@ -494,8 +494,8 @@ Söweş işini görkezme we dolandyryş AWÝ-nde "At" düwmesine basylandan soň
 1) Üns beriň
 Enjamlaryň elementlerini bejerip başlamazdan öň iýmitleniş çeşmesini öçürmeli!
 Raketany TPK-da (ulag-goýberiş konteýneri) galdyrmazdan öň, TPK-daky raketanyň galdyryjy gural bilen ygtybarly birikdirilmegini üpjün etmeli!
-Topdan söweşjeň ot açmazdan we pnewmatik snýaryd beriş mehanizmini barlamazdan öň, beriş mehanizminiň zarýadlanan ýagdaýdadygyny üpjün etmeli.
-Snýarydyň düýbi süýşýän ugruşdyryjy ternawyň gurnama ýüzüne gysylmalydyr, şunda gilzanyň gyrasy ternawdaky ilgekler tarapyndan tutulmalydyr; eger snýaryd barabanly magazine girip bilýän bolsa, bu onuň gyrasynyň ternawdaky ilgekler tarapyndan hökman kadaly tutulandygyny aňladýar; zarýadlanandan soň barabanly magazine düşmän, beriş mehanizminde galýan snýarydlara aýratyn üns bermeli, bu snýarydlaryň ilgekler tarapyndan kadaly tutulandygyny barlamak üçin olary barabanly magazine girizmeli.
+Puşkadan söweşjeň ot açmazdan we pnewmatik snarýad beriş mehanizmini barlamazdan öň, beriş mehanizminiň zarýadlanan ýagdaýdadygyny üpjün etmeli.
+Snarýadyň düýbi süýşýän ugruşdyryjy ternawyň gurnama ýüzüne gysylmalydyr, şunda gilzanyň gyrasy ternawdaky ilgekler tarapyndan tutulmalydyr; eger snarýad barabanly magazine girip bilýän bolsa, bu onuň gyrasynyň ternawdaky ilgekler tarapyndan hökman kadaly tutulandygyny aňladýar; zarýadlanandan soň barabanly magazine düşmän, beriş mehanizminde galýan snarýadlara aýratyn üns bermeli, bu snarýadlaryň ilgekler tarapyndan kadaly tutulandygyny barlamak üçin olary barabanly magazine girizmeli.
 TPK-daky raketany barlaýan wagtyňyzda, MPRI-PA we TPK-daky raketanyň arasynda partlamadan goranmak we izolirlemek çärelerini görmeli, TPK-daky raketanyň gapdalynda durmak gadagandyr! TPK-daky raketada bellenen ugruş tarapy desgalary, obalary we ş.m. bolmadyk açyk meýdana gönükdirilmelidir!
 
 ---
@@ -741,7 +741,7 @@ Söweş maşynynyň (ýeke maşynyň) iş nokatlary we ştat düzümi
 | Enjamyň ady | Esasy iş nokatlary |  | Personalyň sany/ post | Hünär tejribesi |
 | --- | --- | --- | --- | --- |
 | SM | RLB we OEE AİO | Ýüze çykaryjy RLB, nyşana gönükdiriji RLB we OEE-niň işledilmegine we dolandyrylmagyna jogap bermek; Bu maşyn tarapyndan nyşananyň ýüze çykarylmagyna we yzarlanmagyna gözegçilik etmek, ýüze çykaryş enjamlaryny dolandyrmak we enjamlaryň iş ýagdaýyna gözegçilik etmek. Söweş maşynynyň adaty tehniki hyzmaty we çalt könelýän şaýlaryň abatlanylmagy; Söweş maşynynyň ok-dürilerini ýüklemäge ýardam bermek. | 1 | OEE we RLB |
-|  | Söweş işini dolandyryş AİO | Tutuş maşynyň elektrik üpjünçiligine jogap bermek; DP-den söweş wezipesini kabul etmek we DP bilen sesli aragatnaşygy saklamak; Söweş işiniň indikasiýa we dolandyryş birblokly kompýuteriniň degişli enjamlaryny işletmek, howa ýagdaýynyň howplaryna gözegçilik etmek, ähli gurluşlaryň iş ýagdaýyna gözegçilik etmek; Umumy ýagdaýy nazarda tutup wezipäni çözmek, ýüze çykaryş enjamlarynyň bilelikdäki işini kabul etmek, raketanyň we topuň goýberilmegini dolandyrmak we ş.m.; Söweş maşynynyň adaty tehniki hyzmaty we çalt könelýän şaýlaryň abatlanylmagy; Söweş maşynynyň ok-dürilerini ýüklemäge ýardam bermek. | 1 | Söweşjeň dolandyryş |
+|  | Söweş işini dolandyryş AİO | Tutuş maşynyň elektrik üpjünçiligine jogap bermek; DP-den söweş wezipesini kabul etmek we DP bilen sesli aragatnaşygy saklamak; Söweş işiniň indikasiýa we dolandyryş birblokly kompýuteriniň degişli enjamlaryny işletmek, howa ýagdaýynyň howplaryna gözegçilik etmek, ähli gurluşlaryň iş ýagdaýyna gözegçilik etmek; Umumy ýagdaýy nazarda tutup wezipäni çözmek, ýüze çykaryş enjamlarynyň bilelikdäki işini kabul etmek, raketanyň we puşkanyň goýberilmegini dolandyrmak we ş.m.; Söweş maşynynyň adaty tehniki hyzmaty we çalt könelýän şaýlaryň abatlanylmagy; Söweş maşynynyň ok-dürilerini ýüklemäge ýardam bermek. | 1 | Söweşjeň dolandyryş |
 |  | Söweş maşynyny sürmek | Söweş maşynynyň sürülmegine jogap bermek; Söweş maşynynyň adaty tehniki hyzmaty we çalt könelýän şaýlaryň abatlanylmagy; Söweş maşynynyň ok-dürilerini ýüklemäge ýardam bermek. | 1 | Maşyn sürmek |
 | Jemi |  |  | 3 | 3 operator söweş maşynynyň ähli wezipelerini öz üstüne alyp bilerler. |
 

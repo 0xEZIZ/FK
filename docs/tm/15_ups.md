@@ -254,14 +254,14 @@ Aşaky optiki kabul ediji-geçiriji
 ---
 
 Öwrülýän diňiň paýlaýjy enjamy--ot açyşy dolandyryş tok çeşmesi:
-Ot açyşy dolandyryş tok çeşmesi, topy elektrik energiýasy bilen üpjün etmek üçin DC 600V-y DC 27V-a öwürmek üçin niýetlenendir.
+Ot açyşy dolandyryş tok çeşmesi, puşkany elektrik energiýasy bilen üpjün etmek üçin DC 600V-y DC 27V-a öwürmek üçin niýetlenendir.
 
 ![UPS ulgamy — surat 18](../ru/images/15_ups_018.jpg)
 
 ---
 
 Öwrülýän diňiň paýlaýjy enjamy--hemişelik toguň işleýiş tok çeşmesi:
-Hemişelik toguň işleýiş tok çeşmesi esasan, giriş DC600V-y çykyş DC27V-a öwürmegi amala aşyrýar; ol öwrülýän diňdäki UPS, RLSO, ugur görkeziji RLS, top, orientirleme we pozisiýalaşdyryş enjamlarynyň her biriniň pes woltly işleýiş tok çeşmesi hökmünde çykyş edýär.
+Hemişelik toguň işleýiş tok çeşmesi esasan, giriş DC600V-y çykyş DC27V-a öwürmegi amala aşyrýar; ol öwrülýän diňdäki UPS, RLSO, ugur görkeziji RLS, puşka, orientirleme we pozisiýalaşdyryş enjamlarynyň her biriniň pes woltly işleýiş tok çeşmesi hökmünde çykyş edýär.
 
 ![UPS ulgamy — surat 19](../ru/images/15_ups_019.jpg)
 
@@ -280,7 +280,7 @@ Komandirleme we dolandyryş blogynyň degişli açyş dolandyryş signalynyň as
 ---
 
 Öwrülýän diňiň paýlaýjy enjamy--tok çeşmesini dolandyryş blogy 2:
-Tok çeşmesini dolandyryş blogy 2, UPS-iň paýlaýjy enjamlarynyň biri bolup durýar. Ol paýlaýjy enjamdan tok ýygnaýjy arkaly gelýän DC 600V tok çeşmesine birigýär we UPS-däki beýiklik burçy boýunça serwomehanizmi dolandyryş bloguna (çep) we (sag) paýlaýar; hemişelik toguň işleýiş tok çeşmesinden gelýän DC 27V tok çeşmesine birigýär we ony UPS-däki uçurmagy barlamak we dolandyrmak kontrolýoryna, uçurmagy barlamak we dolandyrmak bloguna, raketa imitatoryna, azimut boýunça serwomehanizmi dolandyryş bloguna, beýiklik burçy boýunça serwomehanizmi dolandyryş bloglaryna (çep we sag), optiki kabul ediji-geçirijä, şeýle hem UPS-däki RLSN, RLSO, OEÖ, orientirleme we pozisiýalaşdyryş enjamyna, «Öz-ýat» tanama enjamyna, aragatnaşyk şkafyna, UAE aragatnaşyk şkafyna we toplara paýlaýar; şeýle hem beýiklik burçy boýunça çep we sag ýöriş fiksatorlaryny gulplamagy/açmagy amala aşyrýar.
+Tok çeşmesini dolandyryş blogy 2, UPS-iň paýlaýjy enjamlarynyň biri bolup durýar. Ol paýlaýjy enjamdan tok ýygnaýjy arkaly gelýän DC 600V tok çeşmesine birigýär we UPS-däki beýiklik burçy boýunça serwomehanizmi dolandyryş bloguna (çep) we (sag) paýlaýar; hemişelik toguň işleýiş tok çeşmesinden gelýän DC 27V tok çeşmesine birigýär we ony UPS-däki uçurmagy barlamak we dolandyrmak kontrolýoryna, uçurmagy barlamak we dolandyrmak bloguna, raketa imitatoryna, azimut boýunça serwomehanizmi dolandyryş bloguna, beýiklik burçy boýunça serwomehanizmi dolandyryş bloglaryna (çep we sag), optiki kabul ediji-geçirijä, şeýle hem UPS-däki RLSN, RLSO, OEÖ, orientirleme we pozisiýalaşdyryş enjamyna, «Öz-ýat» tanama enjamyna, aragatnaşyk şkafyna, UAE aragatnaşyk şkafyna we puşkalara paýlaýar; şeýle hem beýiklik burçy boýunça çep we sag ýöriş fiksatorlaryny gulplamagy/açmagy amala aşyrýar.
 
 ![UPS ulgamy — surat 21](../ru/images/15_ups_021.jpg)
 
@@ -317,7 +317,7 @@ Sag şkafyň örtügi
 ---
 
 Kabel tory:
-UPS-iň kabel tory söweş işini dolandyryş ulgamy, RLSN, RLSO, OEÖ, UPS, toplar, aragatnaşyk enjamlary, orientirleme we pozisiýalaşdyryş enjamy, tok üpjünçiligi we paýlaýyş ulgamy arasyndaky kabelleri öz içine alýar.
+UPS-iň kabel tory söweş işini dolandyryş ulgamy, RLSN, RLSO, OEÖ, UPS, puşkalar, aragatnaşyk enjamlary, orientirleme we pozisiýalaşdyryş enjamy, tok üpjünçiligi we paýlaýyş ulgamy arasyndaky kabelleri öz içine alýar.
 Kabel tory ýokarky enjamlary, şeýle hem söweş maşynynyň ýokarky we aşaky enjamlaryny birleşdirmek üçin niýetlenendir we enjamlaryň arasynda elektrik energiýasyny geçirmek we maglumat alyşmak üçin göteriji bolup hyzmat edýär.
 
 ---
@@ -363,7 +363,7 @@ Kömekçi direg esasan uçuryş gurnawyny (UG) ýük bilen bilelikde takmynan 57
 4-nji bölüm
 IŞ PRINSIBI
 
-Uçuryşy dolandyryş ulgamy (UDU) söweş maşynynyň paýlaýyş we elektrik üpjünçilik ulgamyndan iýmitlenýär. Öwrülýän başlygyň paýlaýyş enjamlary buýruk esasynda tok alyjy arkaly birikdirilen DC600V, AC220V elektrik çeşmelerini zerurlyga görä serwoulgama, barlag we uçuryşy dolandyryş enjamlaryna, RLS-e, nyşana alýan RLS-e, topa, optiki-elektron enjamlara (OE), orientirleme we pozisiýalaşdyryş abzaly, «Öz-ýat» kesgitleýiş enjamlaryna, radiolaragatnaşyk enjamlaryna we ş.m. paýlaýar; söweş maşynynyň ýokarky we aşaky enjamlarynyň arasynda maglumat alyş-çalşygy ýokarky we aşaky optiki kabul ediji-geçirijiler we tok alyjy arkaly amala aşyrylýar. Elektrik enjamlary söweş işi blogyndan gelen buýruk esasynda işe girizilýär.
+Uçuryşy dolandyryş ulgamy (UDU) söweş maşynynyň paýlaýyş we elektrik üpjünçilik ulgamyndan iýmitlenýär. Öwrülýän başlygyň paýlaýyş enjamlary buýruk esasynda tok alyjy arkaly birikdirilen DC600V, AC220V elektrik çeşmelerini zerurlyga görä serwoulgama, barlag we uçuryşy dolandyryş enjamlaryna, RLS-e, nyşana alýan RLS-e, puşka, optiki-elektron enjamlara (OE), orientirleme we pozisiýalaşdyryş abzaly, «Öz-ýat» kesgitleýiş enjamlaryna, radiolaragatnaşyk enjamlaryna we ş.m. paýlaýar; söweş maşynynyň ýokarky we aşaky enjamlarynyň arasynda maglumat alyş-çalşygy ýokarky we aşaky optiki kabul ediji-geçirijiler we tok alyjy arkaly amala aşyrylýar. Elektrik enjamlary söweş işi blogyndan gelen buýruk esasynda işe girizilýär.
 Barlag we uçuryşy dolandyryş enjamlary söweş işi blogyndan buýruk kabul edýär, dolandyryş talaplaryna laýyklykda beýiklik burçy we azimut serwomehanizminiň yzarlamagyny, raketanyň uçurylmagyny we TPK-daky raketanyň barlagyny amala aşyrýar.
 
 Azimut boýunça serwomehanizmi dolandyryş blogy, hereketlendirijini öwürmek, başlygyň azimutyny we tizligini dolandyrmak üçin serwodolandyryş modelinde gaýtadan işlenýän dolandyryş buýrugyny we maglumatyny kabul edýär.
@@ -384,13 +384,13 @@ Herekete getiriş prosesi: beýiklik burçy boýunça elektrik hereketlendirijis
 El gurluşynyň iş prinsipi: el gurluşy konussumak dişli tigir arkaly reduktor bilen birikdirilendir. Iş wagty mufta hereketlendirijiniň giriş walynyň girişini öçürýär. El bilen öwürme netijesinde emele gelen aýlanma momenti reduktor arkaly çykyş walyna we şarikli winta geçirilýär, şeýdip gaýka we itiji göni çyzykly herekete gelip, uçuryş gurnawynyň beýiklik burçy boýunça öwrülmegini amala aşyrýar.
 
 Uçuryşy dolandyryş ulgamy (UDU) işe girizilenden soň, paýlaýyş we elektrik üpjünçilik ulgamy UDU üçin DC 600V we AC 220V işçi elektrik çeşmelerini çykarýar.
-UDU DC 600V we AC 220V çeşmelerini, şeýle hem söweş görkeziş we dolandyryş ulgamyndan aşaky enjamlardan ýokarky öwrülýän başlyk enjamlaryna iberilýän işletmek baradaky dolandyryş buýrugyny tok alyjy arkaly birikdirýär. Şol sanda, AC 220V çeşmesi gönüden-göni 1-nji elektrik üpjünçiligini dolandyryş bloguna birikdirilýär; DC 600V çeşmesi bolsa tok alyjyda gaýtadan paýlanylýar we degişlilikde 1-nji elektrik üpjünçiligini dolandyryş bloguna, 2-nji elektrik üpjünçiligini dolandyryş bloguna, topa, ot açyşy dolandyryşyň elektrik üpjünçiligine, hemişelik toguň işçi EÜÇ-ne we barlag we uçuryşy dolandyryş EÜÇ-ne girýär; işletmek baradaky dolandyryş signaly hem tok alyjyda gaýtadan paýlanylýar, topy işletmek baradaky dolandyryş signaly degişlilikde topa we ot açyşy dolandyryşyň elektrik üpjünçiligine birikdirilýär, beýleki işletmek baradaky dolandyryş signallary bolsa degişlilikde 1-nji we 2-nji elektrik üpjünçiligini dolandyryş bloglaryna birikdirilýär.
-UDU topy işletmek, UAE-ni işletmek, «Öz-ýat» kesgitleýiş enjamlaryny işletmek, orientirleme we pozisiýalaşdyryş abzaly, OE-ni işletmek, nyşana alýan RLS-i işletmek, gözleg RLS-ini işletmek baradaky signalary kabul edende, degişli kiçi ulgamlar üçin DC600V we AC220V üpjün edilýär.
+UDU DC 600V we AC 220V çeşmelerini, şeýle hem söweş görkeziş we dolandyryş ulgamyndan aşaky enjamlardan ýokarky öwrülýän başlyk enjamlaryna iberilýän işletmek baradaky dolandyryş buýrugyny tok alyjy arkaly birikdirýär. Şol sanda, AC 220V çeşmesi gönüden-göni 1-nji elektrik üpjünçiligini dolandyryş bloguna birikdirilýär; DC 600V çeşmesi bolsa tok alyjyda gaýtadan paýlanylýar we degişlilikde 1-nji elektrik üpjünçiligini dolandyryş bloguna, 2-nji elektrik üpjünçiligini dolandyryş bloguna, puşka, ot açyşy dolandyryşyň elektrik üpjünçiligine, hemişelik toguň işçi EÜÇ-ne we barlag we uçuryşy dolandyryş EÜÇ-ne girýär; işletmek baradaky dolandyryş signaly hem tok alyjyda gaýtadan paýlanylýar, puşkany işletmek baradaky dolandyryş signaly degişlilikde puşka we ot açyşy dolandyryşyň elektrik üpjünçiligine birikdirilýär, beýleki işletmek baradaky dolandyryş signallary bolsa degişlilikde 1-nji we 2-nji elektrik üpjünçiligini dolandyryş bloglaryna birikdirilýär.
+UDU puşkany işletmek, UAE-ni işletmek, «Öz-ýat» kesgitleýiş enjamlaryny işletmek, orientirleme we pozisiýalaşdyryş abzaly, OE-ni işletmek, nyşana alýan RLS-i işletmek, gözleg RLS-ini işletmek baradaky signalary kabul edende, degişli kiçi ulgamlar üçin DC600V we AC220V üpjün edilýär.
 
 Barlag we uçuryşy dolandyryş kontrolýory orientirleme we pozisiýalaşdyryş enjamlaryndan, ýeliň tizligini we ugruny ölçeýän enjamlardan maglumatlary alýar we olary söweş işini dolandyryş bloguna iberýär.
-UDU Ethernet torunyň, yzygiderli portlaryň, nyşana alýan RLS-iň, RLS-iň, OE-niň, topyň we söweş işini dolandyryş ulgamynyň arasynda geçiriş üçin niýetlenen optiki kabul ediji-geçiriji bilen enjamlaşdyrylandyr.
+UDU Ethernet torunyň, yzygiderli portlaryň, nyşana alýan RLS-iň, RLS-iň, OE-niň, puşkanyň we söweş işini dolandyryş ulgamynyň arasynda geçiriş üçin niýetlenen optiki kabul ediji-geçiriji bilen enjamlaşdyrylandyr.
 
-Barlag we uçuryşy dolandyryş kontrolýory SDU-dan «Içki sinhronizasiýa» buýrugyny kabul edende, barlag we uçuryşy dolandyryş kontrolýory ulanmak üçin 20ms sinhron taktyny emele getirýär; eger «Içki sinhronizasiýa» buýrugy işlemeýän bolsa, ulanmak üçin nyşana alýan RLS-den 20ms sinhron taktyny kabul edýär; barlag we uçuryşy dolandyryş kontrolýory şol bir wagtyň özünde barlag we uçuryşy dolandyryş blogy, raketa imitatory, azimut boýunça serwomehanizmi dolandyryş blogy, çep beýiklik burçy boýunça serwomehanizmi dolandyryş blogy, sag beýiklik burçy boýunça serwomehanizmi dolandyryş blogy, top we söweş işi blogy üçin 20ms sinhron taktyny üpjün edýär.
+Barlag we uçuryşy dolandyryş kontrolýory SDU-dan «Içki sinhronizasiýa» buýrugyny kabul edende, barlag we uçuryşy dolandyryş kontrolýory ulanmak üçin 20ms sinhron taktyny emele getirýär; eger «Içki sinhronizasiýa» buýrugy işlemeýän bolsa, ulanmak üçin nyşana alýan RLS-den 20ms sinhron taktyny kabul edýär; barlag we uçuryşy dolandyryş kontrolýory şol bir wagtyň özünde barlag we uçuryşy dolandyryş blogy, raketa imitatory, azimut boýunça serwomehanizmi dolandyryş blogy, çep beýiklik burçy boýunça serwomehanizmi dolandyryş blogy, sag beýiklik burçy boýunça serwomehanizmi dolandyryş blogy, puşka we söweş işi blogy üçin 20ms sinhron taktyny üpjün edýär.
 Barlag we uçuryşy dolandyryş enjamlary söweş işi blogyndan raketanyň funksional barlagy, işletmäge taýýarlyk, raketany uçurmak we ş.m. ýaly näsazlyklary imitasiýa etmek baradaky maglumatlary kabul edýär, imitasiýa maglumatlaryna laýyklykda barlag we uçuryşy dolandyryş enjamlarynyň näsazlyklaryny imitasiýa etmek funksiýasyny barlamagy amala aşyrýar.
 Barlag we uçuryşy dolandyryş enjamlary işe girizilenden soň, hakyky wagt tertibinde elýeterli raketalaryň sany kesgitlenýär. Eger belli bir raketada aşakdaky ýagdaýlaryň haýsydyr biri ýüze çyksa: gurnaw tamamlanandygy barada signal ýok bolsa, funksional barlagda näsazlyk, taýýarlykda näsazlyk, raketa gopmagy, uçuryşda näsazlyk ýüze çyksa, bu raketa elýeterli däl diýlip hasaplanýar we elýeterli sanyndan bu raketa aýrylýar.
 
