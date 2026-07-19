@@ -3,19 +3,20 @@
 ## Quick start
 
 ```bash
-python main.py         # launch the desktop app
+python main.py           # launch the desktop app (requires Edge WebView2 Runtime)
 pyinstaller FK2000.spec  # build dist/FK2000_BilimMerkezi.exe
 ```
 
-No tests, no lint, no typecheck, no CI.
+No tests, no lint, no typecheck, no CI. **WebView2 Runtime is required** — the installer (`FK2000-installer.iss`) bundles and silently installs it (`vendor\MicrosoftEdgeWebView2RuntimeInstallerX64.exe`) when absent.
 
 ## Architecture
 
-- **Entrypoint**: `main.py` → `app.main_window.MainWindow.run()` (tkinter)
-- **UI**: Tkinter with a military-dark theme (`app/theme.py`). Uses `ttk.Style("clam")` for scrollbars.
-- **i18n**: Turkmen (`tm`, default) and Russian (`ru`) — `app/i18n.py`. Language toggled via sidebar; docs reload from `docs/{lang}/`.
-- **State persistence**: Quiz results saved atomically to `quiz_results.json` (temp-file + `os.replace`).
-- **Frozen detection**: `getattr(sys, 'frozen', False)` + `sys._MEIPASS` used in several places for asset path resolution.
+- **Entrypoint**: `main.py` → `app.webview_home.launch()` — a pywebview + Microsoft Edge WebView2 (Chromium) HTML/CSS/JS home page. **WebView2 is required**; if missing the app shows a message and exits (the old classic Tkinter fallback was removed).
+- **UI**: `app/web/home.html` rendered in WebView2. Docs / quiz / dashboard / about are rendered *inline* in the home page via the JS↔Python bridge (`Api` in `webview_home.py`). Interactive modules (3D sim, cabin, displays, toggle panels, `boevoy`, `upravleniye`) open in a **new webview window** (`_open_html`). Routing tables live in `app/theme.py` (`NAV_SECTIONS`, `DOC_FILES`, `HTML_APPS`, `RADAR_FILES`).
+- **i18n**: Turkmen (`tm`, default), Russian (`ru`), partial English — `app/i18n.py` + JS labels.
+- **State persistence**: Quiz results saved atomically to `quiz_results.json` (temp-file + `os.replace`); frozen builds write to `%LOCALAPPDATA%\FK2000_BilimMerkezi\`.
+- **Frozen detection**: `getattr(sys, 'frozen', False)` + `sys._MEIPASS` used for asset path resolution.
+- **Static server**: `webview_home.py` spins up a localhost HTTP server so ES-module HTML modules load (file:// blocks module imports under CORS).
 
 ## Key directories
 
@@ -27,17 +28,19 @@ No tests, no lint, no typecheck, no CI.
 | `radargame/` | 3 HTML radar games (opened in browser via `webbrowser.open`) |
 | `bluesky-master/`, `boomslang-c2-sim-main/`, `Missile-Command-main/` | Vendored sub-projects (not imported by app; integrated conceptually in V3 simulator) |
 
-## Notable modules
+## Notable modules (after classic-Tkinter removal)
 
-- `app/simulator_v2.py` (1227 lines) — cockpit training simulator with scenario manager
-- `app/simulator_v3.py` (2270 lines) — air-defense game with Ashgabat map
-- `app/doc_viewer.py` (1127 lines) — custom Markdown renderer (no external viewer, deferred image loading)
-- `app/theme.py` — color palette, font loading (GDI32 `AddFontResourceExW`), window dark mode (dwmapi)
-- `app/search_engine.py` — full-text search with thread-safe index, Turkmen→Latin normalization
+- `app/webview_home.py` (~680 lines) — pywebview launcher + JS↔Python `Api` bridge (docs/quiz/dashboard/about/search inline; HTML modules in child windows). WebView2 detection, GPU flags, bundled-runtime support, localhost static server.
+- `app/search_engine.py` — bilingual offline search / local RAG: thread-safe index, Turkmen morphological (prefix) matching, IDF weighting, RU→TM synonym bridge, intent detection.
+- `app/theme.py` — color palette, font loading (GDI32 `AddFontResourceExW`), window dark mode (dwmapi), **routing tables** (`NAV_SECTIONS`, `DOC_FILES`, `HTML_APPS`, `RADAR_FILES`).
+- `app/quiz_engine.py` — quiz generation, option shuffling, atomic results persistence.
+- `app/ai_assistant.py` — *unused* cloud (Gemini) RAG helper, kept for reference.
+
+The interactive simulators/panels are now HTML (Three.js/React) modules referenced from `HTML_APPS`, not Python. The former Tkinter modules (`main_window`, `sidebar`, `doc_viewer`, `simulator_v2/v3`, `scenario*`, `skk_panel`, `boevoy_mashyn_panel`, `upravleniye_panel`, `cabin_panorama`, `dashboard`, `about_dialog`, `ui`) were removed.
 
 ## Security
 
-**API keys are hardcoded** in `chat.js`, `list_models.py`, `generate_quiz_questions.py`, `gemini_translate_docs.py`, and `requirements.txt`. Do not commit or expose these.
+**API keys live in `.env`** (git-ignored, never committed) and are read at runtime by `chat.js`, `list_models.py`, `generate_quiz_questions.py`, `gemini_translate_docs.py`. The `.env` in the working tree holds **real, live** Gemini + DeepSeek keys — rotate them if exposed. The app itself (webview home) needs no keys; only the dev/translation scripts do.
 
 ## OS quirks
 
@@ -49,5 +52,5 @@ No tests, no lint, no typecheck, no CI.
 ## Build & distribute
 
 1. `pyinstaller FK2000.spec` → produces `dist/FK2000_BilimMerkezi.exe`
-2. Inno Setup script `FK2000_setup.iss` → `Output/FK2000_Setup.exe`
-3. The `.spec` includes `app/`, `quizzes/`, `docs/`, `radargame/`, fonts, and image assets as data files
+2. Inno Setup script `FK2000-installer.iss` → `installer_output/FK2000-BilimMerkezi-Setup.exe`. It silently installs the bundled WebView2 Runtime (`vendor\...InstallerX64.exe`) when `IsWebView2Installed` is false.
+3. The `.spec` includes `app/`, `quizzes/`, `docs/`, `radargame/`, the HTML modules, fonts, and image assets as data files.

@@ -112,33 +112,34 @@ NAV_SECTIONS = [
     {"id": "zrpk",       "icon": "🎯", "label_tm": "ZRPK ulgamy",         "label_ru": "ЗРПК"},
     {"id": "top",        "icon": "🔫", "label_tm": "Puşka ulgamy",        "label_ru": "Пушка"},
     {"id": "raketa",     "icon": "🚀", "label_tm": "Raketa ulgamy",       "label_ru": "Ракета в ТПК"},
-    {"id": "rlsn",       "icon": "📡", "label_tm": "Gözleg radary (РЛСН)","label_ru": "РЛСН"},
-    {"id": "rlso",       "icon": "📡", "label_tm": "Yzarlaýyş radary",   "label_ru": "РЛСО"},
-    {"id": "ld2",        "icon": "📡", "label_tm": "LD-2 radar",          "label_ru": "LD-2 РЛС"},
+    {"id": "rlsn",       "icon": "📡", "label_tm": "Nyşan beriji radar (РЛСН)", "label_ru": "РЛСН"},
+    {"id": "rlso",       "icon": "📡", "label_tm": "Gözleg radary (РЛСО)",      "label_ru": "РЛСО"},
+    {"id": "ld2",        "icon": "📡", "label_tm": "Nyşan görkeziji RLS (NGRLS)", "label_ru": "РЛС ЦУ"},
     {"id": "dolandyrys", "icon": "🎯", "label_tm": "Söweş dolandyryşy",  "label_ru": "Система боевого управления"},
     {"id": "aragatnasyk","icon": "📞", "label_tm": "Aragatnaşyk",         "label_ru": "Оборудование связи"},
     {"id": "elektrik",   "icon": "⚡", "label_tm": "Elektrik üpjünçiligi","label_ru": "Электропитание"},
     {"id": "oeo",        "icon": "🔭", "label_tm": "Optoelektron ulgamy", "label_ru": "Система ОЭО"},
     {"id": "mpr",        "icon": "🔧", "label_tm": "MPR we PA",           "label_ru": "МПР и ПА"},
-    {"id": "zyp",        "icon": "🗃️", "label_tm": "Ätiýaçlyk şaýlar",   "label_ru": "МЮМ и ЗИП"},
+    {"id": "zyp",        "icon": "🗃️", "label_tm": "Ýustirowka we Maçta maşyny", "label_ru": "Машина юстировки и ЗИП"},
     {"id": "tzm",        "icon": "🚛", "label_tm": "Ýükleýji maşyn",     "label_ru": "ТЗМ"},
     {"id": "ups",        "icon": "🔋", "label_tm": "UPS ulgamy",          "label_ru": "УПС"},
     {"id": "shassi",     "icon": "🚗", "label_tm": "Şassi",              "label_ru": "Шасси"},
     {"id": "divider2",   "type": "divider"},
-    {"id": "radar_search",   "icon": "📡", "label_tm": "Radar gözleg",       "label_ru": "Поиск РЛС"},
     {"id": "radar_classify", "icon": "🎯", "label_tm": "Nyşan analizi",      "label_ru": "Анализ целей"},
     {"id": "radar_phased",   "icon": "📶", "label_tm": "FAR şöhlesi",        "label_ru": "Луч ФАР"},
-    {"id": "phased_array",   "icon": "🛰️", "label_tm": "FAR wizualizator",   "label_ru": "Визуализатор ФАР", "label_en": "Phased Array Visualizer"},
-    {"id": "fire_zone",      "icon": "🔥", "label_tm": "Poraženiýa zonasy",  "label_ru": "Зона поражения"},
+    {"id": "fire_zone",      "icon": "🔥", "label_tm": "Ýok ediş zonasy",  "label_ru": "Зона поражения"},
     {"id": "divider3",   "type": "divider"},
-    {"id": "skk",        "icon": "🖥️", "label_tm": "SKK dolandyryş",         "label_ru": "СКК управление"},
     {"id": "boevoy",     "icon": "🛡️", "label_tm": "Söweş maşyny",          "label_ru": "Боевая машина"},
     {"id": "upravleniye","icon": "🎮", "label_tm": "Dolandyryş paneli",     "label_ru": "Панель управления"},
-    {"id": "dolandyrysh_sim","icon": "🎛️", "label_tm": "Dolandyryş simulýatory","label_ru": "Симулятор управления"},
+    {"id": "sim3d",      "icon": "🎮", "label_tm": "3D Simulýator",        "label_ru": "3D Симулятор"},
     {"id": "cabin_pano", "icon": "🏠", "label_tm": "Kabina panorama",      "label_ru": "Панорама кабины"},
-    {"id": "simulator",  "icon": "🎮", "label_tm": "Simulýator",         "label_ru": "Симулятор"},
-    {"id": "missile_drone", "icon": "🚁", "label_tm": "Raketa vs Dron",   "label_ru": "Ракета против дрона", "label_en": "Missile vs Drone"},
-    {"id": "airdefender3d", "icon": "🛰️", "label_tm": "AirDefender 3D",    "label_ru": "AirDefender 3D",      "label_en": "AirDefender 3D"},
+    {"id": "electro",       "icon": "⚡",  "label_tm": "Elektrosnabženiýe",   "label_ru": "Электроснабжение"},
+    {"id": "dolandyrysh_sim","icon": "🎛️", "label_tm": "Dolandyryş paneli (АРМ)","label_ru": "АРМ боевого управления"},
+    {"id": "rlsn_display",  "icon": "📟", "label_tm": "RLSN displeýi",       "label_ru": "Дисплей РЛСН"},
+    {"id": "oeo_display",   "icon": "🖥️", "label_tm": "OEO displeýi",        "label_ru": "Дисплей ОЭО"},
+    {"id": "tumbler_upr",   "icon": "🎚️", "label_tm": "Tumblerler · Dolandyryş","label_ru": "Тумблеры · Управление"},
+    {"id": "tumbler_rlsn",  "icon": "🎚️", "label_tm": "Tumblerler · RLSN",   "label_ru": "Тумблеры · РЛСН"},
+    {"id": "tumbler_oeo",   "icon": "🎚️", "label_tm": "Tumblerler · OEO",    "label_ru": "Тумблеры · ОЭО"},
     {"id": "quiz",       "icon": "📝", "label_tm": "Synag / Test",        "label_ru": "Тест / Экзамен"},
     {"id": "dashboard",  "icon": "📊", "label_tm": "Netijeler",           "label_ru": "Результаты"},
     {"id": "about",      "icon": "ℹ️",  "label_tm": "Programma barada",   "label_ru": "О программе"},
@@ -169,7 +170,6 @@ DOC_FILES = {
 
 # ── Radar oýun faýllary (section_id → HTML faýl ady) ─────────
 RADAR_FILES = {
-    "radar_search":   "deepseek_html_20260415_0ce9a6_ru.html",
     "radar_classify": "deepseek_html_20260416_1887fb_ru.html",
 }
 
@@ -178,25 +178,32 @@ RADAR_FILES = {
 # bukjasyna goýulýar (FK2000.spec datas), dev-de çeşme ýerinden açylýar.
 HTML_APPS = {
     "fire_zone":       "fire_zone/radar_coverage_3d_ru.html",
-    "dolandyrysh_sim": "dolandyrysh_simulator.html",
+    # Doly 3D söweş simulýatory (React/Three.js standalone build) — raketa–dron
+    # tutluşygy + kabina + tumblerler + displeýler, hemmesi bir faýlda. Çeşme:
+    # external/DroneMissileSim → `npm run build:standalone` → FK2000-OEO-offline.html.
+    # oeo_display bilen şol bir faýl; sim3d fragmentsiz (doly sim), oeo #oeo-görnüşi.
+    "sim3d":           "FK2000-OEO-offline.html",
+    # Kabina modullary — hersi göni açylýan aýratyn kart (kabina hub-syz-da).
+    "electro":         "dolandyrysh_simulator.html#electro",   # elektroснабжение (КДУ) ekrany
+    "dolandyrysh_sim": "dolandyrysh_simulator.html#combat",    # göni söweş dolandyryş paneli (АРМ)
+    "rlsn_display":    "rlsn_display.html",                    # RLSN nyşan beriji displeý
+    "oeo_display":     "FK2000-OEO-offline.html#oeo",          # optiko-elektron displeý
+    "tumbler_upr":     "tumbler/panel.html?src=dolandyrysh.html&t=upr",       # dolandyryş tumblerleri
+    "tumbler_rlsn":    "tumbler/panel.html?src=rlsn%20tumbler.html&t=rlsn",    # RLSN tumblerleri
+    "tumbler_oeo":     "tumbler/panel.html?src=oeo%20tumbler.html&t=oeo",      # OEO tumblerleri
     # Interaktiw kabina — hakyky surat (kabinaa/kabina.png) + mouse bilen
     # aýlanmak (parallaks) + displeýe basanda degişli modul açylýar.
     "cabin_pano":      "kabina.html",
     "radar_phased":    "FARR/data/FAR.html",
-    # Daşarky açyk-kodly modul (Jason Durbin, bilim/täjirçilik däl lisenziýa).
-    # ES-module ulanýar → ýerli HTTP serweri arkaly açylýar.
-    "phased_array":    "external/PhasedArrayVisualizer/index.html",
-    # Raketa vs Dron — React/Three.js 3D simulýator (JustInCache, GitHub).
-    # Vite bilen build edilýär → dist/ statiki; ýerli HTTP serweri arkaly açylýar.
-    "missile_drone":   "external/DroneMissileSim/dist/index.html",
+    # Öňki Tkinter panellary — indi HTML ekwiwalentlerine gönükdirilen
+    # (klassik Tkinter interfeýs aýryldy). Menýuda galýar, webview-de açylýar.
+    "upravleniye":     "dolandyrysh_simulator.html#combat",   # Dolandyryş АРМ (radar + nyşanlar)
+    "boevoy":          "tumbler/panel.html?src=dolandyrysh.html&t=upr",  # Söweş maşyny dolandyryş paneli
 }
 
 # ── Daşarky Python programmalar (section_id → entry skript, base_dir-den) ──
 # HTML däl-de aýratyn proses bolup açylýan desktop simulýatorlar.
-PY_APPS = {
-    # AirDefender3D — PyQt6 + matplotlib 3D howa goranyş simulýatory (rasoulazizii, GitHub).
-    "airdefender3d":   "AirDefender3D/app_gui.py",
-}
+PY_APPS = {}
 
 def apply_window_theme(root):
 
