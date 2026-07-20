@@ -4,7 +4,7 @@ from deep_translator import GoogleTranslator
 import time
 
 def translate_markdown():
-    base_dir = Path(__file__).parent
+    base_dir = Path(__file__).resolve().parent.parent  # repo köki (tools/-dan ýokarda)
     ru_dir = base_dir / "docs" / "ru"
     tm_dir = base_dir / "docs" / "tm"
     

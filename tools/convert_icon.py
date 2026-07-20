@@ -2,8 +2,9 @@ from PIL import Image
 import os
 
 def convert_to_ico():
-    img_path = "logo main.png"
-    ico_path = "app_icon.ico"
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo köki
+    img_path = os.path.join(root, "logo main.png")
+    ico_path = os.path.join(root, "app_icon.ico")
     
     if not os.path.exists(img_path):
         print(f"Error: {img_path} not found.")

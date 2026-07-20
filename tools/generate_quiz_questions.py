@@ -64,7 +64,7 @@ Tekst:
         return []
 
 def main():
-    base_dir = Path(__file__).parent
+    base_dir = Path(__file__).resolve().parent.parent  # repo köki (tools/-dan ýokarda)
     tm_dir = base_dir / "docs" / "tm"
     quiz_file = base_dir / "quizzes" / "quiz_tm.json"
     

@@ -22,11 +22,17 @@ No tests, no lint, no typecheck, no CI. **WebView2 Runtime is required** — the
 
 | Path | Purpose |
 |---|---|
-| `app/` | Main application package (14 modules) |
-| `docs/{ru,tm}/` | 16 Markdown docs per language (FK-2000 subsystems) |
+| `app/` | Main application package (webview_home, theme, i18n, quiz_engine, search_engine, ...) |
+| `docs/{ru,tm}/` | Markdown docs per language (FK-2000 subsystems) |
 | `quizzes/` | `quiz_{lang}.json` — quiz question banks |
-| `radargame/` | 3 HTML radar games (opened in browser via `webbrowser.open`) |
-| `bluesky-master/`, `boomslang-c2-sim-main/`, `Missile-Command-main/` | Vendored sub-projects (not imported by app; integrated conceptually in V3 simulator) |
+| `radargame/`, `FARR/`, `fire_zone/`, `tumbler/`, `kabinaa/` | HTML interactive modules + assets referenced by `HTML_APPS`/`RADAR_FILES` |
+| `tools/` | Dev/build scripts (translation, quiz-gen, icon convert, tests, AV-exclusion) — anchor paths to repo root via `Path(__file__).parent.parent` |
+| `_source/` | Raw source materials NOT used at runtime: `images/`, `documents/` (pptx/docx), `text/`, `audio/` |
+| `logs/` | Runtime/build logs (git-ignored) |
+| `_archive/` | Superseded files (old installer/spec, backups) |
+| `_experiments/` | Unused/vendored sub-projects (skk, bluesky, boomslang, Missile-Command, ...) — not imported by app |
+
+Root holds only: `main.py`, config (`.env*`, `requirements.txt`, `package.json`), build (`FK2000.spec`, `FK2000-installer.iss`), project docs (`README.md`, `AGENTS.md`, ...), and the runtime assets/HTML modules that `HTML_APPS`/`FK2000.spec` reference by root-relative path.
 
 ## Notable modules (after classic-Tkinter removal)
 

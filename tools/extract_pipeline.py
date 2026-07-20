@@ -357,10 +357,10 @@ class ExtractionEngine:
 # ═══════════════════════════════════════════════════════════════
 
 if __name__ == "__main__":
-    # Prezentasiýalaryň ýerleşýän papkasy (bir ýokary)
-    script_dir = Path(__file__).parent
-    source_dir = script_dir.parent  # RT ulanylýan esasy deňlemeler
-    output_dir = script_dir / "docs" / "ru"
+    # Ýollar repo köküne görä (bu skript tools/ içinde)
+    root_dir = Path(__file__).resolve().parent.parent
+    source_dir = root_dir / "_source" / "documents"   # çeşme pptx/docx faýllar
+    output_dir = root_dir / "docs" / "ru"
 
     print("=" * 60)
     print("  FK-2000 Bilim Merkezi — Extraction Pipeline")
@@ -381,7 +381,8 @@ if __name__ == "__main__":
     print(f"  ❌ Şowsuz:     {fail}")
 
     # Log ýazmak
-    log_path = script_dir / "extraction_log.txt"
+    log_path = root_dir / "logs" / "extraction_log.txt"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(engine.log_lines))
     print(f"\n  📋 Log: {log_path}")

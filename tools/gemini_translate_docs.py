@@ -121,7 +121,7 @@ def translate_markdown_file(ru_path, tm_path):
     return True
 
 def main():
-    base_dir = Path(__file__).parent
+    base_dir = Path(__file__).resolve().parent.parent  # repo köki (tools/-dan ýokarda)
     ru_dir = base_dir / "docs" / "ru"
     tm_dir = base_dir / "docs" / "tm"
     tm_dir.mkdir(parents=True, exist_ok=True)

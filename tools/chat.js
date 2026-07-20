@@ -4,7 +4,7 @@ const path = require("path");
 
 // .env-i ýönekeý ýükle (goşmaça kitaphana gerek däl)
 try {
-  const envPath = path.join(__dirname, ".env");
+  const envPath = path.join(__dirname, "..", ".env");  // repo köki (tools/-dan bir ýokarda)
   for (const line of fs.readFileSync(envPath, "utf-8").split(/\r?\n/)) {
     const t = line.trim();
     if (!t || t.startsWith("#") || !t.includes("=")) continue;

@@ -850,11 +850,14 @@ if "[Translation Error" in translated_doc2:
 else:
     print("Document 2 translated successfully.")
 
-# Save translated content to files
-with open("FK2000_translated.txt", "w", encoding="utf-8") as f:
+# Save translated content to files (repo köküne görä — bu skript tools/ içinde)
+from pathlib import Path as _Path
+_out_dir = _Path(__file__).resolve().parent.parent / "_source" / "text"
+_out_dir.mkdir(parents=True, exist_ok=True)
+with open(_out_dir / "FK2000_translated.txt", "w", encoding="utf-8") as f:
     f.write(translated_doc1)
 
-with open("GRAPHIC_translated.txt", "w", encoding="utf-8") as f:
+with open(_out_dir / "GRAPHIC_translated.txt", "w", encoding="utf-8") as f:
     f.write(translated_doc2)
 
-print("Translated files saved as FK2000_translated.txt and GRAPHIC_translated.txt")
+print(f"Translated files saved to {_out_dir}")
